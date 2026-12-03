@@ -1,0 +1,5 @@
+.DS_Store
+.claude/settings.local.json
+roast-room/
+node_modules/
+.env

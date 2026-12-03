@@ -1,0 +1,21 @@
+<!-- @dsCard group="Formulaires" height=608 width=960 -->
+<!doctype html>
+<html lang="fr">
+<head><meta charset="utf-8"><title>Champ — aperçu</title><style>html, body { margin: 0; background: var(--fond); color: var(--encre); }</style></head>
+<body>
+<form class="em-apercu em-apercu--pile" style="gap:var(--espace-6)" onsubmit="return false">
+<div style="display:grid;grid-template-columns:1fr 1fr;gap:var(--gouttiere)">
+<div class="em-champ"><label class="em-champ__libelle" for="c1">Votre nom</label><input class="em-champ__saisie" id="c1" type="text" autocomplete="name"></div>
+<div class="em-champ em-champ--erreur"><label class="em-champ__libelle" for="c2">Votre e-mail</label><input class="em-champ__saisie" id="c2" type="email" value="contact@entreprise" aria-invalid="true" aria-describedby="c2e"><p class="em-message" id="c2e"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M9 5.2v4.4M9 12.4v.2"/></svg>Il manque la fin de l’adresse, par exemple « .fr ».</p></div>
+</div>
+<fieldset class="em-choix-groupe"><legend>Ce qui vous intéresse</legend>
+<label class="em-choix"><input type="checkbox" checked><span>Site web</span></label>
+<label class="em-choix"><input type="checkbox"><span>Vidéo</span></label>
+<label class="em-choix"><input type="checkbox"><span>Communication digitale</span></label>
+<label class="em-choix"><input type="checkbox"><span>Automatisation IA</span></label>
+</fieldset>
+<div class="em-champ"><label class="em-champ__libelle" for="c3">Votre projet <small>(facultatif)</small></label><textarea class="em-champ__saisie" id="c3" aria-describedby="c3a"></textarea><p class="em-champ__aide" id="c3a">Votre activité et ce que vous aimeriez obtenir : quelques lignes suffisent.</p></div>
+<div style="display:flex;align-items:center;gap:var(--espace-6);flex-wrap:wrap"><button class="em-btn em-btn--primaire" type="submit">Envoyer ma demande<span class="em-btn__puce"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8h10M9 4l4 4-4 4"/></svg></span></button><p class="em-message em-message--succes"><svg viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="9" cy="9" r="7.2"/><path d="M5.8 9.2l2.2 2.2 4.2-4.6"/></svg>Demande envoyée. Vous recevrez une réponse par e-mail.</p></div>
+</form>
+</body>
+</html>

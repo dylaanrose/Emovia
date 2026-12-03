@@ -1,0 +1,434 @@
+{
+  "manifestVersion": 3,
+  "name": "Emovia Agency",
+  "namespace": "Emovia",
+  "files": [
+    "assets/Archives/README.md",
+    "assets/Logos/README.md",
+    "components/Bandeau/README.md",
+    "components/BarreActionMobile/README.md",
+    "components/Bouton/README.md",
+    "components/CarteEquipe/README.md",
+    "components/CarteOffre/README.md",
+    "components/CartePilier/README.md",
+    "components/CarteService/README.md",
+    "components/Champ/README.md",
+    "components/EtapeMethode/README.md",
+    "components/Etiquette/README.md",
+    "components/LigneSolution/README.md",
+    "components/Logo/README.md",
+    "components/Media/README.md",
+    "components/Mouvement/README.md",
+    "components/Navigation/README.md",
+    "components/Ouverture/README.md",
+    "components/PiedDePage/README.md",
+    "components/Titre/README.md",
+    "components/bundle.css",
+    "components/bundle.js",
+    "fonts/FunnelSans-Variable.woff2",
+    "fonts/Unbounded-Variable.woff2",
+    "tokens.css"
+  ],
+  "libraries": [],
+  "components": [
+    {
+      "name": "Bandeau",
+      "group": "Sections",
+      "summary": "La grande carte qui clôt une page : un titre, une phrase, le bouton Principal."
+    },
+    {
+      "name": "BarreActionMobile",
+      "group": "Navigation",
+      "summary": "Sur téléphone, « Réserver un appel de 30 min » reste collé en bas de l'écran, à portée de pouce."
+    },
+    {
+      "name": "Bouton",
+      "group": "Actions",
+      "summary": "Une pilule de 52px de haut qui porte, à droite, une puce ronde avec la flèche."
+    },
+    {
+      "name": "CarteEquipe",
+      "group": "Agence",
+      "summary": "La section « L'équipe » : un portrait, le nom, le rôle et deux phrases."
+    },
+    {
+      "name": "CarteOffre",
+      "group": "Services",
+      "summary": "La section « Nos offres » : une carte par offre, avec son prix de départ, ce qu'elle contient et à qui elle s'adresse."
+    },
+    {
+      "name": "CartePilier",
+      "group": "Sections",
+      "summary": "Trois grandes cartes côte à côte, chacune portée par une valeur en très grand : ce qui distingue la façon de travailler d'Emovia."
+    },
+    {
+      "name": "CarteService",
+      "group": "Services",
+      "summary": "Les quatre expertises mises en avant, dans un bento de deux rangées : Sites web, Vidéo, Communication digitale, Automatisation IA."
+    },
+    {
+      "name": "Champ",
+      "group": "Formulaires",
+      "summary": "Les éléments du formulaire de contact : champ de texte, zone de texte, choix en pilules, messages d'erreur et de confirmation."
+    },
+    {
+      "name": "EtapeMethode",
+      "group": "Services",
+      "summary": "La méthode en quatre étapes numérotées : Échange, Conception, Production, Lancement."
+    },
+    {
+      "name": "Etiquette",
+      "group": "Texte",
+      "summary": "Un à trois mots dans une pilule : le nom d'une section, les prestations d'un service, un état provisoire."
+    },
+    {
+      "name": "LigneSolution",
+      "group": "Services",
+      "summary": "La liste « Créez la solution qui vous correspond » : les six prestations, une par ligne, chacune avec ce qu'elle permet d'obtenir."
+    },
+    {
+      "name": "Logo",
+      "group": "Marque",
+      "summary": "Le mot « emovia » en minuscules, composé en Unbounded, dont le o s'étire en pilule : un rond en mouvement."
+    },
+    {
+      "name": "Media",
+      "group": "Médias",
+      "summary": "Le cadre de toute image ou vidéo, et son emplacement en pointillés tant que le visuel n'existe pas."
+    },
+    {
+      "name": "Mouvement",
+      "group": "Mouvement",
+      "summary": "Un seul geste : le rond qui s'étire."
+    },
+    {
+      "name": "Navigation",
+      "group": "Navigation",
+      "summary": "Une barre en pilule, translucide, qui flotte en haut de la page : le logo, cinq liens et le bouton « Réserver un appel de 30 min »."
+    },
+    {
+      "name": "Ouverture",
+      "group": "Sections",
+      "summary": "Le premier écran : le mot emovia en très grand, le titre, une phrase, deux boutons, et les quatre expertises en étiquettes."
+    },
+    {
+      "name": "PiedDePage",
+      "group": "Navigation",
+      "summary": "La fin de chaque page : le logo et une phrase, les liens rapides, les expertises, le contact, puis les mentions."
+    },
+    {
+      "name": "Titre",
+      "group": "Texte",
+      "summary": "L'en-tête d'une section : une étiquette qui nomme la section, un titre en Unbounded, puis un chapeau facultatif."
+    }
+  ],
+  "assetGroups": [
+    {
+      "name": "Logos",
+      "tile": "l",
+      "order": [
+        "emovia-logo-clair.svg",
+        "emovia-logo-sombre.svg",
+        "emovia-symbole-clair.svg",
+        "emovia-symbole-sombre.svg",
+        "emovia-icone-app.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Logos/emovia-logo-clair.svg",
+          "id": "16aa7e1624eaeeed399369f0ab23a94c"
+        },
+        {
+          "path": "assets/Logos/emovia-logo-sombre.svg",
+          "id": "a8780405d11faed38e6d44a2a11acd62"
+        },
+        {
+          "path": "assets/Logos/emovia-symbole-clair.svg",
+          "id": "9bc51a8e99c74a2d40941467929c5eb8"
+        },
+        {
+          "path": "assets/Logos/emovia-symbole-sombre.svg",
+          "id": "27daa9381564ddba7cef23114269a1f4"
+        },
+        {
+          "path": "assets/Logos/emovia-icone-app.svg",
+          "id": "1fe7a41c1e4f894665d2a7aa2ccc50f7"
+        }
+      ]
+    },
+    {
+      "name": "Archives",
+      "tile": "xs",
+      "order": [
+        "v2-emovia-logo-clair.svg",
+        "v2-emovia-logo-sombre.svg",
+        "v2-emovia-logo-petit-clair.svg",
+        "v2-emovia-logo-petit-sombre.svg",
+        "v2-emovia-logo-mono-clair.svg",
+        "v2-emovia-logo-mono-sombre.svg",
+        "v2-emovia-symbole.svg",
+        "v2-emovia-symbole-petit.svg",
+        "v2-emovia-symbole-mono-clair.svg",
+        "v2-emovia-symbole-mono-sombre.svg",
+        "v2-emovia-icone-app.svg",
+        "v1-emovia-logo-clair.svg",
+        "v1-emovia-logo-sombre.svg",
+        "v1-emovia-logo-mono-clair.svg",
+        "v1-emovia-logo-mono-sombre.svg",
+        "v1-emovia-symbole-clair.svg",
+        "v1-emovia-symbole-sombre.svg",
+        "v1-piste-b-iris-clair.svg",
+        "v1-piste-b-iris-sombre.svg",
+        "v1-piste-c-ouverture-clair.svg",
+        "v1-piste-c-ouverture-sombre.svg"
+      ],
+      "files": [
+        {
+          "path": "assets/Archives/v2-emovia-logo-clair.svg",
+          "id": "a39a38ef383e49cf2fdc147d35553ff8"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-logo-sombre.svg",
+          "id": "216ff4af7d7de1ba30ac13e60d95950d"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-logo-petit-clair.svg",
+          "id": "d97df738fe4c27570cfb894597830a5d"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-logo-petit-sombre.svg",
+          "id": "2e29d5d56d4b3fdb07588d19f3fa7b20"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-logo-mono-clair.svg",
+          "id": "2c7d90f69cc42d04312ce8e532910fde"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-logo-mono-sombre.svg",
+          "id": "990218994ba21c4ed502469ec1d4957e"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-symbole.svg",
+          "id": "3a55f27dc56435bd218a2adf51542ece"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-symbole-petit.svg",
+          "id": "281f4c00bbb607529165930ee9506f40"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-symbole-mono-clair.svg",
+          "id": "d709b450a751a12c38a7dddea2355bc2"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-symbole-mono-sombre.svg",
+          "id": "279b46801d8e8e3488bed74355084b9d"
+        },
+        {
+          "path": "assets/Archives/v2-emovia-icone-app.svg",
+          "id": "3dc5552733434c5c0ba6f866e1ed0f83"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-logo-clair.svg",
+          "id": "68d277036af508200eadaabd8abbb2c0"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-logo-sombre.svg",
+          "id": "e4cd27ce0d3faf660d2e1d04c81c5ddb"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-logo-mono-clair.svg",
+          "id": "33cadd51eced384a1e71ba2598395aa4"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-logo-mono-sombre.svg",
+          "id": "96be48281b2e06459859495db1a3076d"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-symbole-clair.svg",
+          "id": "3fe460d92a71231d0924740ba67259e2"
+        },
+        {
+          "path": "assets/Archives/v1-emovia-symbole-sombre.svg",
+          "id": "8e0a242fd12abe197532e60192177608"
+        },
+        {
+          "path": "assets/Archives/v1-piste-b-iris-clair.svg",
+          "id": "52513800f5d2eec3dc2c97abd419fe44"
+        },
+        {
+          "path": "assets/Archives/v1-piste-b-iris-sombre.svg",
+          "id": "50af8f1f711c640bd5c9f74f87253722"
+        },
+        {
+          "path": "assets/Archives/v1-piste-c-ouverture-clair.svg",
+          "id": "79fbed9973f820b1bdcc97a3ac442702"
+        },
+        {
+          "path": "assets/Archives/v1-piste-c-ouverture-sombre.svg",
+          "id": "1096a4eaf04778c34a2408a756ae01e4"
+        }
+      ]
+    }
+  ],
+  "storage": {
+    "files": {
+      "assets/Archives/v1-emovia-logo-clair.svg": {
+        "store": "blob",
+        "id": "68d277036af508200eadaabd8abbb2c0",
+        "bytes": 1885,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-emovia-logo-mono-clair.svg": {
+        "store": "blob",
+        "id": "33cadd51eced384a1e71ba2598395aa4",
+        "bytes": 1885,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-emovia-logo-mono-sombre.svg": {
+        "store": "blob",
+        "id": "96be48281b2e06459859495db1a3076d",
+        "bytes": 1885,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-emovia-logo-sombre.svg": {
+        "store": "blob",
+        "id": "e4cd27ce0d3faf660d2e1d04c81c5ddb",
+        "bytes": 1885,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-emovia-symbole-clair.svg": {
+        "store": "blob",
+        "id": "3fe460d92a71231d0924740ba67259e2",
+        "bytes": 378,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-emovia-symbole-sombre.svg": {
+        "store": "blob",
+        "id": "8e0a242fd12abe197532e60192177608",
+        "bytes": 378,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-piste-b-iris-clair.svg": {
+        "store": "blob",
+        "id": "52513800f5d2eec3dc2c97abd419fe44",
+        "bytes": 2617,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-piste-b-iris-sombre.svg": {
+        "store": "blob",
+        "id": "50af8f1f711c640bd5c9f74f87253722",
+        "bytes": 2617,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-piste-c-ouverture-clair.svg": {
+        "store": "blob",
+        "id": "79fbed9973f820b1bdcc97a3ac442702",
+        "bytes": 1786,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v1-piste-c-ouverture-sombre.svg": {
+        "store": "blob",
+        "id": "1096a4eaf04778c34a2408a756ae01e4",
+        "bytes": 1786,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-icone-app.svg": {
+        "store": "blob",
+        "id": "3dc5552733434c5c0ba6f866e1ed0f83",
+        "bytes": 553,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-clair.svg": {
+        "store": "blob",
+        "id": "a39a38ef383e49cf2fdc147d35553ff8",
+        "bytes": 2306,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-mono-clair.svg": {
+        "store": "blob",
+        "id": "2c7d90f69cc42d04312ce8e532910fde",
+        "bytes": 1674,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-mono-sombre.svg": {
+        "store": "blob",
+        "id": "990218994ba21c4ed502469ec1d4957e",
+        "bytes": 1674,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-petit-clair.svg": {
+        "store": "blob",
+        "id": "d97df738fe4c27570cfb894597830a5d",
+        "bytes": 1742,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-petit-sombre.svg": {
+        "store": "blob",
+        "id": "2e29d5d56d4b3fdb07588d19f3fa7b20",
+        "bytes": 1742,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-logo-sombre.svg": {
+        "store": "blob",
+        "id": "216ff4af7d7de1ba30ac13e60d95950d",
+        "bytes": 2306,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-symbole-mono-clair.svg": {
+        "store": "blob",
+        "id": "d709b450a751a12c38a7dddea2355bc2",
+        "bytes": 432,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-symbole-mono-sombre.svg": {
+        "store": "blob",
+        "id": "279b46801d8e8e3488bed74355084b9d",
+        "bytes": 432,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-symbole-petit.svg": {
+        "store": "blob",
+        "id": "281f4c00bbb607529165930ee9506f40",
+        "bytes": 498,
+        "type": "image/svg+xml"
+      },
+      "assets/Archives/v2-emovia-symbole.svg": {
+        "store": "blob",
+        "id": "3a55f27dc56435bd218a2adf51542ece",
+        "bytes": 1029,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/emovia-icone-app.svg": {
+        "store": "blob",
+        "id": "1fe7a41c1e4f894665d2a7aa2ccc50f7",
+        "bytes": 388,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/emovia-logo-clair.svg": {
+        "store": "blob",
+        "id": "16aa7e1624eaeeed399369f0ab23a94c",
+        "bytes": 2420,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/emovia-logo-sombre.svg": {
+        "store": "blob",
+        "id": "a8780405d11faed38e6d44a2a11acd62",
+        "bytes": 2420,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/emovia-symbole-clair.svg": {
+        "store": "blob",
+        "id": "9bc51a8e99c74a2d40941467929c5eb8",
+        "bytes": 327,
+        "type": "image/svg+xml"
+      },
+      "assets/Logos/emovia-symbole-sombre.svg": {
+        "store": "blob",
+        "id": "27daa9381564ddba7cef23114269a1f4",
+        "bytes": 327,
+        "type": "image/svg+xml"
+      }
+    },
+    "blobBytesUsed": 37372
+  }
+}

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<section id="contact" data-screen-label="Bandeau" style="padding:0 clamp(20px,4.4vw,64px)">
+  <div style="position:relative;overflow:hidden;max-width:1312px;margin:0 auto;box-sizing:border-box;padding:clamp(40px,7vw,112px) clamp(28px,6vw,96px);border-radius:32px;background:#CCD0CF;color:#06141B" style-hover="--b:1.9">
+    <div style="position:absolute;right:clamp(-220px,-8vw,-60px);top:50%;height:clamp(220px,30vw,400px);aspect-ratio:var(--b,1.7);transform:translateY(-50%);box-sizing:border-box;border:clamp(36px,5vw,72px) solid #BCC3C3;border-radius:999px;transition:aspect-ratio 720ms cubic-bezier(.2,.8,.2,1);pointer-events:none"></div>
+    <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:680px">
+      <h2 style="margin:0;font:500 clamp(30px,4.3vw,62px)/1.08 Unbounded,sans-serif;letter-spacing:-.025em;color:#06141B;text-wrap:balance">Parlons de votre projet.</h2>
+      <p style="margin:0;font:400 clamp(17px,1.4vw,20px)/1.55 'Funnel Sans',sans-serif;color:#253745">Un appel de 30 minutes pour faire le point.</p>
+      <a href="#" data-todo="lien de réservation à fournir" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;margin-top:8px;padding:0 8px 0 28px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap" style-hover="--o:68px;color:#CCD0CF">Réserver un appel de 30 min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+    </div>
+  </div>
+</section>
+<footer data-screen-label="Pied de page" style="padding:clamp(64px,8vw,112px) clamp(20px,4.4vw,64px) 40px">
+  <div style="max-width:1312px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px 64px;padding-bottom:64px">
+      <div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:20px">
+        <a href="Emovia%20Accueil.dc.html" aria-label="emovia" style="display:inline-flex;align-items:baseline;font:500 40px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none" style-hover="--lo:1.4em;color:#CCD0CF">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
+        <p style="margin:0;max-width:320px;font:400 16px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB">Sites web, vidéo, communication digitale et automatisation IA.</p>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:140px">
+        <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Navigation</span>
+        <a href="Emovia%20Accueil.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Accueil</a>
+        <a href="Emovia%20Accueil.dc.html#services" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Services</a>
+        <a href="Emovia%20A%20propos.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">À propos</a>
+        <sc-if value="{{ showBlog }}" hint-placeholder-val="{{ true }}"><a href="Emovia%20Blog.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Blog</a></sc-if>
+        <a href="Emovia%20Accueil.dc.html#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:180px">
+        <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Expertises</span>
+        <a href="Emovia%20Sites%20web.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Sites web</a>
+        <a href="Emovia%20Video.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Vidéo</a>
+        <a href="Emovia%20Communication.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Communication digitale</a>
+        <a href="Emovia%20Automatisation%20IA.dc.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Automatisation IA</a>
+      </div>
+      <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:180px">
+        <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Contact</span>
+        <span style="padding:8px 12px;border-radius:12px;border:1px dashed #4A5C6A;font:400 13px/1.3 ui-monospace,Menlo,monospace;color:#9BA8AB">E-mail — à fournir</span>
+        <a href="Emovia%20Accueil.dc.html#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" style-hover="color:#9BA8AB">Réserver un appel de 30 min</a>
+      </div>
+    </div>
+    <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid #253745;font:400 14px/1.4 'Funnel Sans',sans-serif;color:#72828A">
+      <span>© 2026 Emovia Agency</span>
+      <a href="#" style="color:#72828A;text-decoration:none" style-hover="color:#CCD0CF">Mentions légales</a>
+    </div>
+    <sc-if value="{{ isMobile }}" hint-placeholder-val="{{ false }}"><div style="height:80px"></div></sc-if>
+  </div>
+</footer>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;$preview&quot;:{&quot;width&quot;:1440,&quot;height&quot;:900},&quot;afficherBlog&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { isMobile: false };
+  componentDidMount() {
+    this.mq = window.matchMedia('(max-width: 960px)');
+    this.onMq = () => this.setState({ isMobile: this.mq.matches });
+    this.mq.addEventListener('change', this.onMq);
+    this.onMq();
+  }
+  componentWillUnmount() { if (this.mq) this.mq.removeEventListener('change', this.onMq); }
+  renderVals() { return { isMobile: this.state.isMobile, showBlog: this.props.afficherBlog ?? true }; }
+}
+</script>
+</body>
+</html>

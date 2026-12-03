@@ -1,0 +1,26 @@
+/* Emovia Agency — styles partagés */
+html{scroll-behavior:smooth}
+[hidden]{display:none!important}
+body{margin:0;background:#06141B;color:#CCD0CF;font-family:'Funnel Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#CCD0CF}
+a:hover{color:#9BA8AB}
+a:focus-visible,button:focus-visible{outline:2px solid #9BA8AB;outline-offset:3px}
+button{cursor:pointer}
+::selection{background:#4A5C6A;color:#CCD0CF}
+@keyframes emoO{from{width:.6em}to{width:1.02em}}
+@keyframes emoIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+
+/* Navigation responsive */
+#nav-desktop{display:flex;align-items:center;flex:1;gap:24px;justify-content:space-between}
+#menu-btn{display:none}
+#nav-mobile-bar{display:none}
+.nav-puce{display:none}
+.nav-lien[aria-current="page"] .nav-puce{display:inline-block}
+.mobile-bar-spacer{display:none;height:80px}
+
+@media(max-width:960px){
+  #nav-desktop{display:none}
+  #menu-btn{display:inline-flex}
+  #nav-mobile-bar{display:block}
+  .mobile-bar-spacer{display:block}
+}

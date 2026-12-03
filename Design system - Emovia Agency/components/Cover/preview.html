@@ -1,0 +1,47 @@
+<!-- @dsCard height=320 -->
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<title>Emovia Agency</title>
+<style>
+  html, body { margin:0; height:100%; }
+  body { background:var(--fond); color:var(--encre); font-family:var(--font-texte); overflow:hidden; }
+  .cover { position:relative; width:960px; height:320px; overflow:hidden; }
+  .art { position:absolute; top:0; left:480px; width:480px; height:320px; overflow:hidden; }
+  .art svg { display:block; width:480px; height:320px; }
+  .encre { fill:var(--encre); }
+  .douce { fill:var(--encre-douce); }
+  .haute { fill:var(--surface-haute); }
+  .o { fill:none; stroke:var(--fond); stroke-width:var(--espace-2); }
+  .o2 { fill:none; stroke:var(--encre); stroke-width:var(--espace-2); }
+  .words { position:absolute; left:var(--espace-8); bottom:var(--espace-8); max-width:440px; }
+  .name { margin:0; font-family:var(--font-titre); font-size:76px; line-height:1; font-weight:400; letter-spacing:-.04em; color:var(--encre); }
+  .tag { margin:var(--espace-3) 0 0 4px; font-size:14px; line-height:20px; color:var(--encre-douce); }
+</style>
+</head>
+<body>
+<div class="cover">
+<div class="art" aria-hidden="true">
+<svg viewBox="0 0 480 320" width="480" height="320">
+<!--
+  blocs       trois pilules hautes de 80 (5 × espace-4), débordant à droite : encre 480 de large (le contraste de la marque, la plus grande) · encre-douce 384 · surface-haute 256 — environ 29 % de 960×320
+  disposition une pile en escalier, chaque pilule décalée vers la droite, bas de la pile à espace-8 du bord, écarts espace-4
+  motif       la pilule, tirée de « Le o du logo est un rond en mouvement, devenu pilule » : sur chaque bloc, quatre anneaux qui passent du rond à la pilule (rapports 1 · 1,35 · 1,7 · 2,2), découpés au fond sur les deux premiers blocs, en encre sur le troisième
+  échelles    hauteurs 80 et 32 (espace-8) ; écarts espace-4 ; trait espace-2 ; extrémités à mi-hauteur (pilules)
+-->
+<rect class="encre" x="0" y="16" width="520" height="80" rx="40"/>
+<rect class="douce" x="96" y="112" width="424" height="80" rx="40"/>
+<rect class="haute" x="224" y="208" width="296" height="80" rx="40"/>
+<g class="o"><rect x="28" y="40" width="32" height="32" rx="16"/><rect x="76" y="40" width="43" height="32" rx="16"/><rect x="135" y="40" width="54" height="32" rx="16"/><rect x="205" y="40" width="70" height="32" rx="16"/></g>
+<g class="o"><rect x="124" y="136" width="32" height="32" rx="16"/><rect x="172" y="136" width="43" height="32" rx="16"/><rect x="231" y="136" width="54" height="32" rx="16"/><rect x="301" y="136" width="70" height="32" rx="16"/></g>
+<g class="o2"><rect x="252" y="232" width="32" height="32" rx="16"/><rect x="300" y="232" width="43" height="32" rx="16"/><rect x="359" y="232" width="54" height="32" rx="16"/><rect x="429" y="232" width="70" height="32" rx="16"/></g>
+</svg>
+</div>
+<div class="words">
+<h1 class="name">Emovia Agency</h1>
+<p class="tag">Sites web, vidéo, communication digitale et automatisation IA.</p>
+</div>
+</div>
+</body>
+</html>
