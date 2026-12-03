@@ -9,23 +9,28 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Funnel+Sans:wght@300..800&family=Unbounded:wght@300..800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="assets/css/main.css">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#06141B;color:#CCD0CF;font-family:'Funnel Sans',sans-serif;-webkit-font-smoothing:antialiased}
+a{color:#CCD0CF}a:hover{color:#9BA8AB}
+a:focus-visible,button:focus-visible{outline:2px solid #9BA8AB;outline-offset:3px}
+::selection{background:#4A5C6A;color:#CCD0CF}
+@keyframes emoO{from{width:.6em}to{width:1.02em}}
+@keyframes emoIn{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+</style>
 </head>
 <body>
+<div id="accueil" style="position:relative;overflow-x:clip">
 
-<!-- ── Navigation ─────────────────────────────────────────────────────────── -->
+<!-- Navigation -->
 <header id="site-header" style="position:sticky;top:0;z-index:50;padding:16px clamp(12px,4.4vw,64px) 0">
   <nav style="max-width:1312px;margin:0 auto;height:64px;box-sizing:border-box;display:flex;align-items:center;justify-content:space-between;gap:24px;padding:0 8px 0 24px;border-radius:999px;background:rgba(17,33,45,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(204,208,207,.1)">
-
-    <!-- Logo -->
     <a href="index.html" aria-label="Emovia, accueil" data-hover="--lo:1.4em" style="display:inline-flex;align-items:baseline;font:500 22px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
-
-    <!-- Desktop nav -->
     <div id="nav-desktop">
       <div style="display:flex;align-items:center;gap:4px">
         <a href="index.html" class="nav-lien" aria-current="page" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Accueil</a>
-
         <div id="nav-services-wrap" style="position:relative">
-          <a href="#services" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF">Services</a>
+          <a href="index.html#services" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Services</a>
           <div id="nav-services-menu" hidden style="position:absolute;top:100%;left:-12px;padding-top:16px;z-index:10;animation:emoIn 320ms cubic-bezier(.2,.8,.2,1) both">
             <div style="display:flex;flex-direction:column;width:280px;padding:8px;border-radius:20px;background:#11212D;border:1px solid #253745">
               <a href="sites-web.html" data-hover="--o:24px;background:#253745" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;font:400 16px/1 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:background 160ms">Sites web<span style="width:var(--o,8px);height:8px;border-radius:999px;background:#9BA8AB;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span></a>
@@ -35,22 +40,17 @@
             </div>
           </div>
         </div>
-
         <a href="a-propos.html" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>À propos</a>
         <a href="blog.html" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Blog</a>
-        <a href="#contact" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF">Contact</a>
+        <a href="index.html#contact" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF">Contact</a>
       </div>
-      <a href="#contact" data-hover="--o:60px" style="display:inline-flex;align-items:center;gap:12px;height:48px;box-sizing:border-box;padding:0 6px 0 22px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,36px);height:36px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="index.html#contact" data-hover="--o:60px" style="display:inline-flex;align-items:center;gap:12px;height:48px;box-sizing:border-box;padding:0 6px 0 22px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap;flex-shrink:0">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,36px);height:36px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
     </div>
-
-    <!-- Bouton menu mobile -->
     <button id="menu-btn" aria-expanded="false" aria-controls="nav-mobile-menu" style="align-items:center;gap:10px;height:48px;padding:0 20px;border-radius:999px;border:1px solid #4A5C6A;background:transparent;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif"><span id="menu-label">Menu</span><span style="width:14px;height:8px;border-radius:999px;background:#CCD0CF;display:inline-block"></span></button>
   </nav>
-
-  <!-- Menu mobile -->
   <div id="nav-mobile-menu" hidden style="position:absolute;top:100%;left:clamp(12px,4.4vw,64px);right:clamp(12px,4.4vw,64px);margin-top:8px;padding:12px;border-radius:32px;background:rgba(17,33,45,.97);border:1px solid rgba(204,208,207,.1);display:flex;flex-direction:column;animation:emoIn 320ms cubic-bezier(.2,.8,.2,1) both;z-index:40">
     <a href="index.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Accueil</a>
-    <a href="#services" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Services</a>
+    <a href="index.html#services" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Services</a>
     <div style="display:flex;flex-direction:column;margin:0 0 8px 20px;padding-left:16px;border-left:1px solid #253745">
       <a href="sites-web.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Sites web</a>
       <a href="video.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Vidéo</a>
@@ -59,37 +59,34 @@
     </div>
     <a href="a-propos.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">À propos</a>
     <a href="blog.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Blog</a>
-    <a href="#contact" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Contact</a>
+    <a href="index.html#contact" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Contact</a>
   </div>
 </header>
-
-<!-- Barre d'action mobile fixe -->
 <div id="nav-mobile-bar" style="position:fixed;left:12px;right:12px;bottom:12px;z-index:60;padding:6px;border-radius:999px;background:rgba(17,33,45,.72);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(204,208,207,.1)">
-  <a href="#contact" style="display:flex;align-items:center;justify-content:space-between;height:52px;box-sizing:border-box;padding:0 6px 0 24px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:68px;height:40px;border-radius:999px;background:#06141B;color:#CCD0CF"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+  <a href="index.html#contact" style="display:flex;align-items:center;justify-content:space-between;height:52px;box-sizing:border-box;padding:0 6px 0 24px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:68px;height:40px;border-radius:999px;background:#06141B;color:#CCD0CF"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
 </div>
-
 <main>
 
-<!-- ── Ouverture ───────────────────────────────────────────────────────────── -->
+<!-- Ouverture -->
 <section style="position:relative;padding:clamp(48px,7vw,112px) clamp(20px,4.4vw,64px) clamp(64px,8vw,128px)">
   <div style="position:absolute;inset:-96px 0 auto 0;height:720px;background:radial-gradient(55% 60% at 50% 0%,rgba(37,55,69,.6),rgba(6,20,27,0) 72%);pointer-events:none"></div>
   <div style="position:relative;max-width:1312px;margin:0 auto;container-type:inline-size">
     <span style="display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border:1px solid #253745;border-radius:999px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9BA8AB"><span style="width:14px;height:8px;border-radius:999px;background:#9BA8AB"></span>Emovia Agency</span>
-    <div aria-label="emovia" data-hover="--lo:1.35em" style="display:flex;align-items:baseline;margin:clamp(24px,3vw,48px) 0 clamp(32px,5vw,80px);font:500 18.5cqw/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#CCD0CF;white-space:nowrap;cursor:default">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .05em;transition:width 720ms cubic-bezier(.2,.8,.2,1);animation:emoO 720ms cubic-bezier(.2,.8,.2,1) 400ms backwards"></span>via</div>
+    <div aria-label="emovia" style="display:flex;align-items:baseline;margin:clamp(24px,3vw,48px) 0 clamp(32px,5vw,80px);font:500 18.5cqw/1 Unbounded,sans-serif;letter-spacing:-.03em;color:#CCD0CF;white-space:nowrap;cursor:default" data-hover="--lo:1.35em">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .05em;transition:width 720ms cubic-bezier(.2,.8,.2,1);animation:emoO 720ms cubic-bezier(.2,.8,.2,1) 400ms backwards"></span>via</div>
     <div style="display:flex;flex-wrap:wrap;gap:32px clamp(32px,6vw,112px);align-items:flex-end;padding-top:clamp(24px,3vw,40px);border-top:1px solid #253745">
       <h1 style="flex:1.5 1 480px;margin:0;font:500 clamp(30px,4.3vw,62px)/1.08 Unbounded,sans-serif;letter-spacing:-.025em;color:#CCD0CF;text-wrap:balance">Donnez du mouvement à votre présence digitale.</h1>
       <div style="flex:1 1 340px;display:flex;flex-direction:column;gap:32px">
         <p style="margin:0;font:400 clamp(17px,1.4vw,20px)/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Sites web, vidéo, communication digitale et automatisation IA : Emovia réunit quatre expertises autour d'un seul interlocuteur.</p>
         <div style="display:flex;flex-wrap:wrap;gap:12px">
-          <a href="#contact" data-hover="--o:68px" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;padding:0 8px 0 28px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-          <a href="#services" data-hover="padding:0 40px;border-color:#CCD0CF" style="display:inline-flex;align-items:center;height:56px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap;transition:padding 320ms cubic-bezier(.2,.8,.2,1),border-color 160ms">Voir les services</a>
+          <a href="#contact" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;padding:0 8px 0 28px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap" data-hover="--o:68px;color:#06141B">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
+          <a href="#services" style="display:inline-flex;align-items:center;height:56px;box-sizing:border-box;padding:0 28px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap;transition:padding 320ms cubic-bezier(.2,.8,.2,1),border-color 160ms" data-hover="padding:0 40px;border-color:#CCD0CF;color:#CCD0CF">Voir les services</a>
         </div>
       </div>
     </div>
   </div>
 </section>
 
-<!-- ── Trois piliers ───────────────────────────────────────────────────────── -->
+<!-- Trois piliers -->
 <section style="padding:0 clamp(20px,4.4vw,64px) clamp(80px,10vw,160px)">
   <div style="max-width:1312px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(clamp(280px,calc((900px - 100%) * 999),100%),1fr));gap:24px">
     <article style="display:flex;flex-direction:column;gap:40px;padding:clamp(28px,3vw,40px);border-radius:32px;background:#11212D;border:1px solid #253745">
@@ -107,7 +104,7 @@
   </div>
 </section>
 
-<!-- ── Quatre expertises ───────────────────────────────────────────────────── -->
+<!-- Quatre expertises -->
 <section id="services" style="scroll-margin-top:96px;padding:0 clamp(20px,4.4vw,64px) clamp(80px,10vw,160px)">
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:880px;margin-bottom:clamp(40px,5vw,72px)">
@@ -115,27 +112,27 @@
       <h2 style="margin:0;font:500 clamp(28px,3.6vw,52px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-wrap:balance">Quatre expertises, une seule agence.</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,440px),1fr));gap:24px">
-      <a href="sites-web.html" data-hover="--o:82px;background:#253745" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms">
-        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">01</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <a href="sites-web.html" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms" data-hover="--o:82px;background:#253745;color:#CCD0CF">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">01</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
         <div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;font:500 clamp(24px,2.4vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Sites web</h3><p style="margin:0;max-width:480px;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Un site vitrine qui présente clairement votre activité, ou un tunnel de vente qui conduit le visiteur jusqu'à l'achat.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Site vitrine</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Tunnel de vente</span></div></div>
       </a>
-      <a href="video.html" data-hover="--o:82px;background:#253745" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms">
-        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">02</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <a href="video.html" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms" data-hover="--o:82px;background:#253745;color:#CCD0CF">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">02</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
         <div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;font:500 clamp(24px,2.4vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Vidéo</h3><p style="margin:0;max-width:480px;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Du motion design pour expliquer, des prises de vue drone pour montrer.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Motion design</span><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prise de vue drone</span></div></div>
       </a>
-      <a href="communication.html" data-hover="--o:82px;background:#253745" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms">
-        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">03</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <a href="communication.html" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms" data-hover="--o:82px;background:#253745;color:#CCD0CF">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">03</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
         <div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;font:500 clamp(24px,2.4vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Communication digitale</h3><p style="margin:0;max-width:480px;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Des contenus réguliers et cohérents sur les canaux où se trouvent vos clients.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Communication digitale</span></div></div>
       </a>
-      <a href="automatisation-ia.html" data-hover="--o:82px;background:#253745" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms">
-        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">04</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div>
+      <a href="automatisation-ia.html" style="display:flex;flex-direction:column;justify-content:space-between;gap:72px;min-height:360px;box-sizing:border-box;padding:clamp(28px,3vw,48px);border-radius:32px;background:#11212D;border:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:background 320ms" data-hover="--o:82px;background:#253745;color:#CCD0CF">
+        <div style="display:flex;align-items:center;justify-content:space-between"><span style="font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">04</span><span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></div>
         <div style="display:flex;flex-direction:column;gap:16px"><h3 style="margin:0;font:500 clamp(24px,2.4vw,34px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Automatisation IA</h3><p style="margin:0;max-width:480px;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Les tâches répétitives confiées à des outils d'IA, pour libérer du temps à vos équipes.</p><div style="display:flex;flex-wrap:wrap;gap:8px;margin-top:8px"><span style="display:inline-flex;align-items:center;height:32px;padding:0 14px;border:1px solid #4A5C6A;border-radius:999px;font:400 14px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Automatisation IA</span></div></div>
       </a>
     </div>
   </div>
 </section>
 
-<!-- ── Méthode (thème Jour) ────────────────────────────────────────────────── -->
+<!-- Méthode (thème Jour) -->
 <section style="background:#CCD0CF;color:#06141B;padding:clamp(80px,10vw,160px) clamp(20px,4.4vw,64px)">
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:880px;margin-bottom:clamp(48px,6vw,96px)">
@@ -143,19 +140,19 @@
       <h2 style="margin:0;font:500 clamp(28px,3.6vw,52px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B;text-wrap:balance">Une méthode en quatre étapes.</h2>
     </div>
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(clamp(240px,calc((1056px - 100%) * 999),calc(50% - 12px)),min(100%,calc((560px - 100%) * 999))),1fr));gap:40px 24px">
-      <article data-hover="--o:95px" style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB">
+      <article style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB" data-hover="--o:95px">
         <span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,56px);height:56px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 Unbounded,sans-serif;transition:width 320ms cubic-bezier(.2,.8,.2,1)">1</span>
-        <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B">Échange</h3><p style="margin:0;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#253745;text-wrap:pretty">Un appel de 30 minutes pour cerner votre besoin et vos objectifs.</p></div>
+        <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B">Échange</h3><p style="margin:0;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#253745;text-wrap:pretty">Un appel de 30&nbsp;minutes pour cerner votre besoin et vos objectifs.</p></div>
       </article>
-      <article data-hover="--o:95px" style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB">
+      <article style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB" data-hover="--o:95px">
         <span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,56px);height:56px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 Unbounded,sans-serif;transition:width 320ms cubic-bezier(.2,.8,.2,1)">2</span>
         <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B">Conception</h3><p style="margin:0;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#253745;text-wrap:pretty">Nous définissons la structure, le ton et l'identité visuelle du projet.</p></div>
       </article>
-      <article data-hover="--o:95px" style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB">
+      <article style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB" data-hover="--o:95px">
         <span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,56px);height:56px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 Unbounded,sans-serif;transition:width 320ms cubic-bezier(.2,.8,.2,1)">3</span>
         <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B">Production</h3><p style="margin:0;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#253745;text-wrap:pretty">Nous réalisons le site, la vidéo ou l'automatisation, avec des points d'étape réguliers.</p></div>
       </article>
-      <article data-hover="--o:95px" style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB">
+      <article style="display:flex;flex-direction:column;gap:32px;padding-top:24px;border-top:1px solid #9BA8AB" data-hover="--o:95px">
         <span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,56px);height:56px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 Unbounded,sans-serif;transition:width 320ms cubic-bezier(.2,.8,.2,1)">4</span>
         <div style="display:flex;flex-direction:column;gap:12px"><h3 style="margin:0;font:500 24px/1.2 Unbounded,sans-serif;letter-spacing:-.02em;color:#06141B">Lancement</h3><p style="margin:0;font:400 17px/1.55 'Funnel Sans',sans-serif;color:#253745;text-wrap:pretty">Mise en ligne, diffusion et suivi des premiers résultats.</p></div>
       </article>
@@ -163,7 +160,7 @@
   </div>
 </section>
 
-<!-- ── Six prestations ────────────────────────────────────────────────────── -->
+<!-- Six prestations -->
 <section id="prestations" style="scroll-margin-top:96px;padding:clamp(80px,10vw,160px) clamp(20px,4.4vw,64px)">
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:880px;margin-bottom:clamp(40px,5vw,72px)">
@@ -171,17 +168,47 @@
       <h2 style="margin:0;font:500 clamp(28px,3.6vw,52px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-wrap:balance">Six prestations, à la carte.</h2>
     </div>
     <div style="display:flex;flex-direction:column;border-bottom:1px solid #253745">
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">01</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Site vitrine</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Votre activité présentée clairement, sur ordinateur et sur mobile.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">02</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Tunnel de vente</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Un parcours pensé pour transformer un visiteur en client.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">03</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Vidéo motion design</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Une animation pour expliquer une offre en quelques secondes.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">04</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Prise de vue drone</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Des images aériennes de vos lieux, chantiers et événements.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">05</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Communication digitale</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Une présence régulière sur vos réseaux et vos supports.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
-      <a href="#contact" data-hover="--o:82px;padding:28px 16px" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)"><span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">06</span><h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Automatisation IA</h3><p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Des tâches répétitives prises en charge par des outils d'IA.</p><span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">01</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Site vitrine</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Votre activité présentée clairement, sur ordinateur et sur mobile.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">02</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Tunnel de vente</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Un parcours pensé pour transformer un visiteur en client.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">03</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Vidéo motion design</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Une animation pour expliquer une offre en quelques secondes.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">04</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Prise de vue drone</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Des images aériennes de vos lieux, chantiers et événements.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">05</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Communication digitale</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Une présence régulière sur vos réseaux et vos supports.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
+      <a href="#contact" style="display:flex;flex-wrap:wrap;align-items:center;gap:12px 32px;padding:28px 0;border-top:1px solid #253745;color:#CCD0CF;text-decoration:none;transition:padding 320ms cubic-bezier(.2,.8,.2,1)" data-hover="--o:82px;padding:28px 16px;color:#CCD0CF">
+        <span style="flex:0 0 40px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB">06</span>
+        <h3 style="flex:1.2 1 320px;margin:0;font:500 clamp(22px,2.6vw,36px)/1.15 Unbounded,sans-serif;letter-spacing:-.02em">Automatisation IA</h3>
+        <p style="flex:1 1 280px;margin:0;font:400 17px/1.5 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Des tâches répétitives prises en charge par des outils d'IA.</p>
+        <span style="flex:none;display:inline-flex;align-items:center;justify-content:center;width:var(--o,48px);height:48px;border-radius:999px;border:1px solid #4A5C6A;box-sizing:border-box;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span>
+      </a>
     </div>
   </div>
 </section>
 
-<!-- ── Équipe ──────────────────────────────────────────────────────────────── -->
+<!-- Équipe -->
 <section id="a-propos" style="scroll-margin-top:0;background:#11212D;padding:clamp(80px,10vw,160px) clamp(20px,4.4vw,64px)">
   <div style="max-width:1312px;margin:0 auto;display:flex;flex-wrap:wrap;align-items:center;gap:48px clamp(40px,7vw,112px)">
     <div style="flex:1 1 320px;max-width:480px;aspect-ratio:4/5;border-radius:32px;border:1px solid #253745;background:repeating-linear-gradient(135deg,#253745 0 1px,#11212D 1px 14px);display:flex;align-items:flex-end;padding:24px;box-sizing:border-box"><span style="padding:8px 12px;border-radius:12px;background:#06141B;font:400 13px/1.3 ui-monospace,Menlo,monospace;color:#9BA8AB">Portrait de Dylan Rosé — à fournir</span></div>
@@ -189,12 +216,12 @@
       <span style="display:inline-flex;align-items:center;gap:10px;height:32px;padding:0 14px;border:1px solid #253745;border-radius:999px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#9BA8AB"><span style="width:14px;height:8px;border-radius:999px;background:#9BA8AB"></span>Équipe</span>
       <h2 style="margin:0;font:500 clamp(28px,3.6vw,52px)/1.1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-wrap:balance">Dylan Rosé, votre interlocuteur.</h2>
       <p style="margin:0;max-width:520px;font:400 clamp(17px,1.4vw,20px)/1.55 'Funnel Sans',sans-serif;color:#9BA8AB;text-wrap:pretty">Dylan est votre contact unique chez Emovia, de l'appel de découverte à la mise en ligne.</p>
-      <a href="#contact" data-hover="--o:68px" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;margin-top:8px;padding:0 8px 0 28px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <a href="#contact" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;margin-top:8px;padding:0 8px 0 28px;border-radius:999px;background:#CCD0CF;color:#06141B;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap" data-hover="--o:68px;color:#06141B">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#06141B;color:#CCD0CF;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
     </div>
   </div>
 </section>
 
-<!-- ── Offres ──────────────────────────────────────────────────────────────── -->
+<!-- Offres -->
 <section style="padding:clamp(80px,10vw,160px) clamp(20px,4.4vw,64px)">
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:880px;margin-bottom:clamp(40px,5vw,72px)">
@@ -204,85 +231,85 @@
     <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(max(clamp(264px,calc((1130px - 100%) * 999),calc(50% - 12px)),min(100%,calc((560px - 100%) * 999))),1fr));gap:24px">
       <article style="display:flex;flex-direction:column;gap:32px;padding:32px;border-radius:32px;background:#11212D;border:1px solid #253745">
         <h3 style="margin:0;font:500 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;color:#CCD0CF">Sites web</h3>
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— €&nbsp;HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— € HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
         <ul style="flex:1;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid #253745;display:flex;flex-direction:column;gap:12px;font:400 16px/1.4 'Funnel Sans',sans-serif;color:#9BA8AB"><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Site vitrine</li><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Tunnel de vente</li></ul>
-        <a href="#contact" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms">Réserver un appel</a>
+        <a href="#contact" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF">Réserver un appel</a>
       </article>
       <article style="display:flex;flex-direction:column;gap:32px;padding:32px;border-radius:32px;background:#11212D;border:1px solid #253745">
         <h3 style="margin:0;font:500 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;color:#CCD0CF">Vidéo</h3>
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— €&nbsp;HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— € HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
         <ul style="flex:1;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid #253745;display:flex;flex-direction:column;gap:12px;font:400 16px/1.4 'Funnel Sans',sans-serif;color:#9BA8AB"><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Motion design</li><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Prise de vue drone</li></ul>
-        <a href="#contact" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms">Réserver un appel</a>
+        <a href="#contact" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF">Réserver un appel</a>
       </article>
       <article style="display:flex;flex-direction:column;gap:32px;padding:32px;border-radius:32px;background:#11212D;border:1px solid #253745">
         <h3 style="margin:0;font:500 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;color:#CCD0CF">Communication</h3>
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— €&nbsp;HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— € HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
         <ul style="flex:1;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid #253745;display:flex;flex-direction:column;gap:12px;font:400 16px/1.4 'Funnel Sans',sans-serif;color:#9BA8AB"><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Communication digitale</li><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Contenu à définir</li></ul>
-        <a href="#contact" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms">Réserver un appel</a>
+        <a href="#contact" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF">Réserver un appel</a>
       </article>
       <article style="display:flex;flex-direction:column;gap:32px;padding:32px;border-radius:32px;background:#11212D;border:1px solid #253745">
         <h3 style="margin:0;font:500 20px/1.2 Unbounded,sans-serif;letter-spacing:-.01em;color:#CCD0CF">Automatisation IA</h3>
-        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— €&nbsp;HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
+        <div style="display:flex;flex-direction:column;align-items:flex-start;gap:12px"><div style="font:500 36px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF">— € HT</div><span style="display:inline-flex;align-items:center;height:28px;padding:0 12px;border-radius:999px;background:#253745;font:400 13px/1 'Funnel Sans',sans-serif;color:#CCD0CF">Prix à définir</span></div>
         <ul style="flex:1;list-style:none;margin:0;padding:24px 0 0;border-top:1px solid #253745;display:flex;flex-direction:column;gap:12px;font:400 16px/1.4 'Funnel Sans',sans-serif;color:#9BA8AB"><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Automatisation IA</li><li style="display:flex;align-items:center;gap:12px"><span style="flex:none;width:14px;height:8px;border-radius:999px;background:#4A5C6A"></span>Contenu à définir</li></ul>
-        <a href="#contact" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms">Réserver un appel</a>
+        <a href="#contact" style="display:flex;align-items:center;justify-content:center;height:52px;border-radius:999px;border:1px solid #4A5C6A;color:#CCD0CF;font:500 15px/1 'Funnel Sans',sans-serif;text-decoration:none;transition:background 160ms,color 160ms,border-color 160ms" data-hover="background:#CCD0CF;color:#06141B;border-color:#CCD0CF">Réserver un appel</a>
       </article>
     </div>
   </div>
 </section>
 
-<!-- ── Bandeau d'appel (thème Jour) ──────────────────────────────────────── -->
+<!-- Bandeau d'appel (thème Jour) -->
+</main>
 <section id="contact" style="scroll-margin-top:96px;padding:0 clamp(20px,4.4vw,64px)">
-  <div data-hover="--b:1.9" style="position:relative;overflow:hidden;max-width:1312px;margin:0 auto;box-sizing:border-box;padding:clamp(40px,7vw,112px) clamp(28px,6vw,96px);border-radius:32px;background:#CCD0CF;color:#06141B">
+  <div style="position:relative;overflow:hidden;max-width:1312px;margin:0 auto;box-sizing:border-box;padding:clamp(40px,7vw,112px) clamp(28px,6vw,96px);border-radius:32px;background:#CCD0CF;color:#06141B" data-hover="--b:1.9">
     <div style="position:absolute;right:clamp(-220px,-8vw,-60px);top:50%;height:clamp(220px,30vw,400px);aspect-ratio:var(--b,1.7);transform:translateY(-50%);box-sizing:border-box;border:clamp(36px,5vw,72px) solid #BCC3C3;border-radius:999px;transition:aspect-ratio 720ms cubic-bezier(.2,.8,.2,1);pointer-events:none"></div>
     <div style="position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:24px;max-width:680px">
       <h2 style="margin:0;font:500 clamp(30px,4.3vw,62px)/1.08 Unbounded,sans-serif;letter-spacing:-.025em;color:#06141B;text-wrap:balance">Parlons de votre projet.</h2>
-      <p style="margin:0;font:400 clamp(17px,1.4vw,20px)/1.55 'Funnel Sans',sans-serif;color:#253745">Un appel de 30 minutes pour faire le point.</p>
-      <a href="#" data-todo="lien de réservation à fournir" data-hover="--o:68px" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;margin-top:8px;padding:0 8px 0 28px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span></a>
+      <p style="margin:0;font:400 clamp(17px,1.4vw,20px)/1.55 'Funnel Sans',sans-serif;color:#253745">Un appel de 30&nbsp;minutes pour faire le point.</p>
+      <a href="#" data-todo="lien de réservation à fournir" style="display:inline-flex;align-items:center;gap:16px;height:56px;box-sizing:border-box;margin-top:8px;padding:0 8px 0 28px;border-radius:999px;background:#06141B;color:#CCD0CF;font:500 16px/1 'Funnel Sans',sans-serif;text-decoration:none;white-space:nowrap" data-hover="--o:68px;color:#CCD0CF">Réserver un appel de 30&nbsp;min<span style="display:inline-flex;align-items:center;justify-content:center;width:var(--o,40px);height:40px;border-radius:999px;background:#CCD0CF;color:#06141B;transition:width 320ms cubic-bezier(.2,.8,.2,1)"><svg width="16" height="16" viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"></path></svg></span></a>
     </div>
   </div>
 </section>
 
-</main>
-
-<!-- ── Pied de page ───────────────────────────────────────────────────────── -->
+<!-- Pied de page -->
 <footer style="padding:clamp(64px,8vw,112px) clamp(20px,4.4vw,64px) 40px">
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px 64px;padding-bottom:64px">
       <div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:20px">
-        <a href="index.html" aria-label="emovia" data-hover="--lo:1.4em" style="display:inline-flex;align-items:baseline;font:500 40px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
+        <a href="#accueil" aria-label="emovia" style="display:inline-flex;align-items:baseline;font:500 40px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none" data-hover="--lo:1.4em;color:#CCD0CF">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
         <p style="margin:0;max-width:320px;font:400 16px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB">Sites web, vidéo, communication digitale et automatisation IA.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;min-width:140px">
         <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Navigation</span>
-        <a href="index.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Accueil</a>
-        <a href="#services" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Services</a>
-        <a href="a-propos.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">À propos</a>
-        <a href="blog.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Blog</a>
-        <a href="#contact" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Contact</a>
+        <a href="#accueil" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Accueil</a>
+        <a href="#services" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Services</a>
+        <a href="a-propos.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">À propos</a>
+        <a href="blog.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Blog</a>
+        <a href="#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Contact</a>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;min-width:180px">
         <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Prestations</span>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Site vitrine</a>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Tunnel de vente</a>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Vidéo motion design</a>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Prise de vue drone</a>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Communication digitale</a>
-        <a href="#prestations" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Automatisation IA</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Site vitrine</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Tunnel de vente</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Vidéo motion design</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Prise de vue drone</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Communication digitale</a>
+        <a href="#prestations" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Automatisation IA</a>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:180px">
         <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Contact</span>
         <span style="padding:8px 12px;border-radius:12px;border:1px dashed #4A5C6A;font:400 13px/1.3 ui-monospace,Menlo,monospace;color:#9BA8AB">E-mail — à fournir</span>
-        <a href="#contact" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Réserver un appel de 30&nbsp;min</a>
+        <a href="#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Réserver un appel de 30&nbsp;min</a>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid #253745;font:400 14px/1.4 'Funnel Sans',sans-serif;color:#72828A">
       <span>© 2026 Emovia Agency</span>
-      <a href="mentions-legales.html" data-hover="color:#CCD0CF" style="color:#72828A;text-decoration:none;transition:color 160ms">Mentions légales</a>
+      <a href="mentions-legales.html" style="color:#72828A;text-decoration:none" data-hover="color:#CCD0CF">Mentions légales</a>
     </div>
     <div class="mobile-bar-spacer"></div>
   </div>
 </footer>
 
+</div>
 <script src="assets/js/main.js"></script>
 </body>
 </html>

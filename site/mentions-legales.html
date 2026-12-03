@@ -18,7 +18,17 @@
     <div id="nav-desktop">
       <div style="display:flex;align-items:center;gap:4px">
         <a href="index.html" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Accueil</a>
-        <a href="index.html#services" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF">Services</a>
+        <div id="nav-services-wrap" style="position:relative">
+          <a href="index.html#services" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Services</a>
+          <div id="nav-services-menu" hidden style="position:absolute;top:100%;left:-12px;padding-top:16px;z-index:10;animation:emoIn 320ms cubic-bezier(.2,.8,.2,1) both">
+            <div style="display:flex;flex-direction:column;width:280px;padding:8px;border-radius:20px;background:#11212D;border:1px solid #253745">
+              <a href="sites-web.html" data-hover="--o:24px;background:#253745" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;font:400 16px/1 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:background 160ms">Sites web<span style="width:var(--o,8px);height:8px;border-radius:999px;background:#9BA8AB;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span></a>
+              <a href="video.html" data-hover="--o:24px;background:#253745" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;font:400 16px/1 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:background 160ms">Vidéo<span style="width:var(--o,8px);height:8px;border-radius:999px;background:#9BA8AB;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span></a>
+              <a href="communication.html" data-hover="--o:24px;background:#253745" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;font:400 16px/1 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:background 160ms">Communication digitale<span style="width:var(--o,8px);height:8px;border-radius:999px;background:#9BA8AB;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span></a>
+              <a href="automatisation-ia.html" data-hover="--o:24px;background:#253745" style="display:flex;align-items:center;justify-content:space-between;padding:14px 16px;border-radius:12px;font:400 16px/1 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:background 160ms">Automatisation IA<span style="width:var(--o,8px);height:8px;border-radius:999px;background:#9BA8AB;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span></a>
+            </div>
+          </div>
+        </div>
         <a href="a-propos.html" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>À propos</a>
         <a href="blog.html" class="nav-lien" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF"><span class="nav-puce" style="width:14px;height:8px;border-radius:999px;background:#CCD0CF"></span>Blog</a>
         <a href="index.html#contact" style="display:inline-flex;align-items:center;gap:8px;padding:10px 16px;border-radius:999px;font:400 15px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none;transition:background 160ms,color 160ms" data-hover="background:rgba(204,208,207,.08);color:#CCD0CF">Contact</a>
@@ -30,6 +40,12 @@
   <div id="nav-mobile-menu" hidden style="position:absolute;top:100%;left:clamp(12px,4.4vw,64px);right:clamp(12px,4.4vw,64px);margin-top:8px;padding:12px;border-radius:32px;background:rgba(17,33,45,.97);border:1px solid rgba(204,208,207,.1);display:flex;flex-direction:column;animation:emoIn 320ms cubic-bezier(.2,.8,.2,1) both;z-index:40">
     <a href="index.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Accueil</a>
     <a href="index.html#services" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Services</a>
+    <div style="display:flex;flex-direction:column;margin:0 0 8px 20px;padding-left:16px;border-left:1px solid #253745">
+      <a href="sites-web.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Sites web</a>
+      <a href="video.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Vidéo</a>
+      <a href="communication.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Communication digitale</a>
+      <a href="automatisation-ia.html" style="padding:12px 0;font:400 17px/1 'Funnel Sans',sans-serif;color:#9BA8AB;text-decoration:none">Automatisation IA</a>
+    </div>
     <a href="a-propos.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">À propos</a>
     <a href="blog.html" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Blog</a>
     <a href="index.html#contact" style="padding:14px 20px;border-radius:20px;font:500 20px/1 Unbounded,sans-serif;color:#CCD0CF;text-decoration:none">Contact</a>
@@ -87,26 +103,33 @@
   <div style="max-width:1312px;margin:0 auto">
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:48px 64px;padding-bottom:64px">
       <div style="flex:1 1 300px;display:flex;flex-direction:column;align-items:flex-start;gap:20px">
-        <a href="index.html" aria-label="emovia" data-hover="--lo:1.4em" style="display:inline-flex;align-items:baseline;font:500 40px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
+        <a href="index.html" aria-label="emovia" style="display:inline-flex;align-items:baseline;font:500 40px/1 Unbounded,sans-serif;letter-spacing:-.02em;color:#CCD0CF;text-decoration:none" data-hover="--lo:1.4em;color:#CCD0CF">em<span style="display:inline-block;box-sizing:border-box;position:relative;top:.01em;width:var(--lo,1.02em);height:.6em;border-style:solid;border-color:currentColor;border-width:.13em .17em;border-radius:999px;margin:0 .04em;transition:width 320ms cubic-bezier(.2,.8,.2,1)"></span>via</a>
         <p style="margin:0;max-width:320px;font:400 16px/1.55 'Funnel Sans',sans-serif;color:#9BA8AB">Sites web, vidéo, communication digitale et automatisation IA.</p>
       </div>
       <div style="display:flex;flex-direction:column;gap:14px;min-width:140px">
         <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Navigation</span>
-        <a href="index.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Accueil</a>
-        <a href="index.html#services" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Services</a>
-        <a href="a-propos.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">À propos</a>
-        <a href="blog.html" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Blog</a>
-        <a href="index.html#contact" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Contact</a>
+        <a href="index.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Accueil</a>
+        <a href="index.html#services" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Services</a>
+        <a href="a-propos.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">À propos</a>
+        <a href="blog.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Blog</a>
+        <a href="index.html#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Contact</a>
+      </div>
+      <div style="display:flex;flex-direction:column;gap:14px;min-width:180px">
+        <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Expertises</span>
+        <a href="sites-web.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Sites web</a>
+        <a href="video.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Vidéo</a>
+        <a href="communication.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Communication digitale</a>
+        <a href="automatisation-ia.html" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Automatisation IA</a>
       </div>
       <div style="display:flex;flex-direction:column;align-items:flex-start;gap:14px;min-width:180px">
         <span style="margin-bottom:6px;font:500 13px/1 'Funnel Sans',sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#72828A">Contact</span>
         <span style="padding:8px 12px;border-radius:12px;border:1px dashed #4A5C6A;font:400 13px/1.3 ui-monospace,Menlo,monospace;color:#9BA8AB">E-mail — à fournir</span>
-        <a href="index.html#contact" data-hover="color:#9BA8AB" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none;transition:color 160ms">Réserver un appel de 30&nbsp;min</a>
+        <a href="index.html#contact" style="font:400 16px/1.2 'Funnel Sans',sans-serif;color:#CCD0CF;text-decoration:none" data-hover="color:#9BA8AB">Réserver un appel de 30&nbsp;min</a>
       </div>
     </div>
     <div style="display:flex;flex-wrap:wrap;justify-content:space-between;gap:12px 32px;padding-top:24px;border-top:1px solid #253745;font:400 14px/1.4 'Funnel Sans',sans-serif;color:#72828A">
       <span>© 2026 Emovia Agency</span>
-      <a href="mentions-legales.html" data-hover="color:#CCD0CF" style="color:#CCD0CF;text-decoration:none;transition:color 160ms">Mentions légales</a>
+      <a href="mentions-legales.html" style="color:#72828A;text-decoration:none" data-hover="color:#CCD0CF">Mentions légales</a>
     </div>
     <div class="mobile-bar-spacer"></div>
   </div>
