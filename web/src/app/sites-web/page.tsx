@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
-import Link from "next/link";
-import { BoutonAppel, Coche, Fleche } from "@/components/ds/Bouton";
+import { CartePrestation, Etapes, Faq, Illustration, Piliers, Solutions } from "@/components/ds/Blocs";
+import { BoutonAppel } from "@/components/ds/Bouton";
 import { Entete } from "@/components/ds/Entete";
 import { Contact } from "@/components/ds/Pied";
 import { Chantier, FenetreAccueil, FenetreContact, FenetreRealisations, Parcours, Redimensionnement } from "@/components/interfaces/SitesWeb";
@@ -11,6 +10,7 @@ import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
 import { OFFRES } from "@/data/offres";
 import { LIEN_APPEL } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
+import { typo } from "@/lib/typo";
 
 const prixMin = euros(minimum(["vitrine", "tunnel"]));
 
@@ -20,9 +20,9 @@ export const metadata: Metadata = {
 };
 
 const BENEFICES = [
-  { titre: "Il dit ce que vous faites en dix secondes.", texte: "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher.", fenetre: <FenetreAccueil /> },
-  { titre: "Il montre votre travail.", texte: "Des réalisations, des photos, des cas concrets, plutôt que des promesses.", fenetre: <FenetreRealisations /> },
-  { titre: "Il rend le contact évident.", texte: "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi.", fenetre: <FenetreContact /> },
+  { titre: "Il dit ce que vous faites en dix secondes.", texte: "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher.", visuel: <FenetreAccueil /> },
+  { titre: "Il montre votre travail.", texte: "Des réalisations, des photos, des cas concrets, plutôt que des promesses.", visuel: <FenetreRealisations /> },
+  { titre: "Il rend le contact évident.", texte: "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi.", visuel: <FenetreContact /> },
 ];
 
 const PRESTATIONS = [
@@ -74,9 +74,9 @@ const METHODE = [
 ];
 
 const PLUS_LOIN = [
-  { href: "/video", titre: "Site et images", lien: "Voir la page Vidéo" },
-  { href: "/automatisation-ia", titre: "Site et automatisation", lien: "Voir la page Automatisation IA" },
-  { href: "/video", titre: "Tunnel et vidéo", lien: "Voir la page Vidéo" },
+  { href: "/video", titre: "Site et images", texte: "Voir la page Vidéo" },
+  { href: "/automatisation-ia", titre: "Site et automatisation", texte: "Voir la page Automatisation IA" },
+  { href: "/video", titre: "Tunnel et vidéo", texte: "Voir la page Vidéo" },
 ];
 
 const FAQ = [
@@ -107,9 +107,6 @@ const FAQ = [
     `Vous pouvez modifier vos textes vous-même. L’hébergement et la maintenance sont proposés à partir de ${euros(OFFRES.maintenanceParMois)} par mois.`,
   ],
 ];
-
-// Espace insécable avant : ; ? ! et avant « h » dans « 48 h ».
-const typo = (s: string) => s.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h\b/g, "$1\u00a0h");
 
 // Page pilote. Le film d'ouverture (v1) est généré : sources dans films-src/sites-web, découpe par scripts/extraire-film.sh.
 export default function SitesWeb() {
@@ -144,43 +141,14 @@ export default function SitesWeb() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Ce que votre site doit faire" titre="Un bon site fait trois choses." />
-        <ol className="em-piliers">
-          {BENEFICES.map(({ titre, texte, fenetre }, i) => (
-            <li key={titre} className={i === 1 ? "em-pilier em-pilier--haute" : "em-pilier"}>
-              {fenetre}
-              <span className="em-etiquette mt-4 self-start">{i + 1}</span>
-              <h3 className="em-titre-3">{titre}</h3>
-              <p className="em-corps-s">{typo(texte)}</p>
-            </li>
-          ))}
-        </ol>
+        <Piliers items={BENEFICES} />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
         <Entete etiquette="Site vitrine ou tunnel de vente" titre={typo("Site vitrine ou tunnel de vente : lequel vous faut-il ?")} />
         <Scene className="v2-deux">
           {PRESTATIONS.map((p) => (
-            <article key={p.nom} className="em-offre">
-              {p.visuel}
-              <div>
-                <h3 className="em-titre-2">{p.nom}</h3>
-                <p className="em-chapeau" style={{ marginTop: "var(--espace-2)" }}>
-                  {p.pour}
-                </p>
-              </div>
-              <ul className="em-liste">
-                {p.points.map((point) => (
-                  <li key={point}>
-                    <Coche />
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-              <p className="em-offre__pour">
-                <strong>Le bon choix</strong>
-                {p.choix}
-              </p>
-            </article>
+            <CartePrestation key={p.nom} {...p} />
           ))}
         </Scene>
       </section>
@@ -211,23 +179,11 @@ export default function SitesWeb() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
-        {/* Image générée (Higgsfield) : une ambiance de travail, pas une réalisation. */}
-        <figure className="em-media mb-4 aspect-[16/10] md:aspect-[21/9]">
-          <Image
-            src="/illustrations/sites-web-methode.webp"
-            alt="Un bureau vu de dessus : un carnet de croquis de pages web, un nuancier bleu-noir et ambre, un ordinateur."
-            fill
-            sizes="(max-width: 1380px) 92vw, 1300px"
-          />
-        </figure>
-        <ol className="em-etapes">
-          {METHODE.map(([titre, texte]) => (
-            <li key={titre} className="em-etape">
-              <h3 className="em-titre-3">{titre}</h3>
-              <p className="em-corps-s">{typo(texte)}</p>
-            </li>
-          ))}
-        </ol>
+        <Illustration
+          src="/illustrations/sites-web-methode.webp"
+          alt="Un bureau vu de dessus : un carnet de croquis de pages web, un nuancier bleu-noir et ambre, un ordinateur."
+        />
+        <Etapes items={METHODE} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
@@ -235,31 +191,12 @@ export default function SitesWeb() {
           Photos et vidéos tournées chez vous, publications régulières, demandes traitées automatiquement&nbsp;: tout peut être réuni dans la
           même proposition.
         </Entete>
-        <ul className="em-solutions">
-          {PLUS_LOIN.map((l) => (
-            <li key={l.titre}>
-              <Link className="em-solution" href={l.href}>
-                <h3 className="em-titre-3">{l.titre}</h3>
-                <p className="em-corps-s">{l.lien}</p>
-                <span className="em-solution__puce">
-                  <Fleche />
-                </span>
-              </Link>
-            </li>
-          ))}
-        </ul>
+        <Solutions items={PLUS_LOIN} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="FAQ" titre="Questions fréquentes." />
-        <div className="v2-faq">
-          {FAQ.map(([question, reponse]) => (
-            <details key={question} name="faq">
-              <summary>{typo(question)}</summary>
-              <p className="em-corps">{typo(reponse)}</p>
-            </details>
-          ))}
-        </div>
+        <Faq items={FAQ} />
       </section>
 
       <Contact

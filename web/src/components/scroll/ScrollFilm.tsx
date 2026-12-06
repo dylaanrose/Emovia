@@ -9,13 +9,14 @@ import { gsap } from "@/lib/gsap";
 // sert de fond et les calques se lisent l'un sous l'autre (voir .v2-film dans globals.css).
 // Un seul film par page.
 
-// Sur mobile en portrait, le film charge une image sur deux. Le cadrage de ce format est en CSS (.v2-film dans globals.css).
+// Sur mobile en portrait, le film charge le jeu allégé du sous-dossier m (une image sur deux, plus petites).
+// Le cadrage de ce format est en CSS (.v2-film dans globals.css).
 const MOBILE = "(max-width: 768px) and (orientation: portrait)";
 const adresse = (dossier: string, i: number) => `${dossier}/${String(i + 1).padStart(4, "0")}.webp`;
 
 type Props = {
   dossier: string; // par exemple /films/sites-web-v1
-  images: number; // nombre d'images du dossier
+  images: number; // nombre d'images du dossier, hors sous-dossier m
   alt: string; // décrit la première image
   longueur?: number; // hauteur de défilement, en hauteurs d'écran × 100 (250 au plus)
   children: ReactNode; // des <Calque>
@@ -31,8 +32,9 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const pas = matchMedia(MOBILE).matches ? 2 : 1;
-      const n = Math.ceil(images / pas);
+      const mobile = matchMedia(MOBILE).matches;
+      const source = mobile ? `${dossier}/m` : dossier;
+      const n = mobile ? Math.ceil(images / 2) : images;
       const ctx = canvas.getContext("2d")!;
       const cadres: HTMLImageElement[] = [];
       const prete = (i: number) => cadres[i]?.complete && cadres[i].naturalWidth > 0;
@@ -62,7 +64,7 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
         if (cadres[i]) return;
         cadres[i] = new Image();
         cadres[i].onload = dessiner;
-        cadres[i].src = adresse(dossier, i * pas);
+        cadres[i].src = adresse(source, i);
       };
       // La première image tout de suite, une sur quatre au repos, le reste au premier défilement.
       charger(0);

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Contact } from "@/components/ds/Pied";
+import { typo } from "@/lib/typo";
 
 export const metadata: Metadata = {
   title: "Blog",
@@ -19,8 +20,6 @@ const ARTICLES: { cat: Categorie; titre: string; texte: string }[] = [
   { cat: "video", titre: "Préparer une prise de vue drone", texte: "Repérage, autorisations et météo : ce qui se décide avant le vol." },
   { cat: "sites", titre: "Cinq points à vérifier avant la mise en ligne", texte: "Contenus, affichage mobile, formulaires, liens et mentions légales." },
 ];
-
-const typo = (s: string) => s.replace(/ ([:;?!])/g, "\u00a0$1");
 
 // Le filtre est en CSS : chaque bouton radio masque les articles des autres catégories (voir .v2-blog dans globals.css).
 export default function Blog() {
