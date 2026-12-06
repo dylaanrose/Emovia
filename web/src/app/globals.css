@@ -235,6 +235,20 @@
   .v2-plan i:nth-child(1) { left: calc(8cqi + var(--n) * 9cqi + var(--t, 0) * 34cqi); top: 22%; width: 30cqi; height: 12cqi; border-radius: 12cqi; background: var(--ambre); }
   .v2-plan i:nth-child(2) { right: calc(9cqi + var(--n) * 4cqi); bottom: 14%; width: 17cqi; aspect-ratio: 1; border: 2.4cqi solid var(--givre); border-radius: 50%; scale: calc(0.75 + var(--t, 0) * 0.5); }
   .v2-plan i:nth-child(3) { left: 8cqi; bottom: 26%; width: calc(34cqi - var(--n) * 4cqi); height: 3.4cqi; border-radius: 3cqi; background: var(--givre); box-shadow: 0 6.4cqi 0 var(--acier); }
+  /* La vue du ciel (carte « Drone immobilier ») : l'image recule pendant que le drone monte, de 12 à 48 mètres.
+     L'affichage de vol est dessiné par-dessus : coins du cadre, viseur, enregistrement, batterie, altitude et vitesse. */
+  .v2-ciel { container-type: inline-size; counter-reset: altitude calc(12 + var(--p, 1) * 36); }
+  .v2-ciel > img { scale: calc(1.3 - var(--p, 1) * 0.3); }
+  .v2-ciel figcaption { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 5cqi; background: radial-gradient(transparent 45%, rgb(6 20 27 / 0.6)); font: 500 clamp(10px, 2.3cqi, 14px)/1.5 var(--font-texte); letter-spacing: 0.08em; color: var(--givre); }
+  .v2-ciel figcaption::before { content: ""; position: absolute; inset: 3cqi; border: 2px solid var(--givre); -webkit-mask: linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0, linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%; mask: linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0, linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%; -webkit-mask-size: 4.5cqi 4.5cqi; mask-size: 4.5cqi 4.5cqi; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: 0.8; }
+  .v2-ciel figcaption::after { content: ""; position: absolute; top: 50%; left: 50%; width: 7cqi; aspect-ratio: 1; translate: -50% -50%; border: 1.5px solid var(--givre); border-radius: 50%; background: radial-gradient(var(--givre) 0 0.5cqi, transparent 0); opacity: 0.7; }
+  .v2-ciel figcaption > :nth-child(even) { justify-self: end; }
+  .v2-ciel figcaption > :nth-child(n + 3) { align-self: end; }
+  .v2-ciel__rec::before { content: ""; display: inline-block; width: 0.7em; aspect-ratio: 1; margin-right: 0.6em; border-radius: 50%; background: var(--ambre); }
+  .v2-ciel__batterie::before { content: ""; display: inline-block; width: 1.9em; height: 0.9em; margin-right: 0.6em; vertical-align: -0.08em; border: 1.5px solid var(--givre); border-radius: 0.2em; background: linear-gradient(90deg, var(--givre) 86%, transparent 0) content-box; padding: 1.5px; }
+  .v2-ciel__vol b::before { content: counter(altitude); }
+  .v2-ciel__vol i { display: block; }
+  .v2-ciel .em-etiquette { border-color: var(--givre); background: rgb(6 20 27 / 0.5); color: var(--givre); letter-spacing: 0; }
   /* 1. Le brief : les réponses s'inscrivent l'une après l'autre (--n). */
   .v2-brief { display: flex; flex-direction: column; justify-content: center; padding: 4cqi 7cqi; background: var(--nuit); font: 400 2.1cqi/1.4 var(--font-texte); color: var(--encre-douce); }
   .v2-brief p { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 2cqi; margin: 0; padding: 2.4cqi 0; border-bottom: 1px solid var(--trait); }
@@ -283,7 +297,10 @@
   .v2-film__image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
   .v2-film__toile, .v2-film__passer { display: none; }
   /* Le portail de l'accueil et les calques qui n'ont de sens que pendant le film. */
-  .v2-portail, .v2-film__calque--film { display: none; }
+  .v2-portail, .v2-film__calque--film, .v2-survol { display: none; }
+  /* Le drone ne tient jamais tout à fait en place ; posé (--q à 1), il ne bouge plus. */
+  @keyframes v2-enregistre { to { opacity: 0.2; } }
+  @keyframes v2-stationnaire { to { transform: translateY(calc((1 - var(--q, 0)) * -7px)); } }
   /* Le voile assombrit le côté du texte ; son grain masque les bandes dans les dégradés sombres. */
   /* Le titre tient à gauche du sujet du film, qui occupe la moitié droite de l'image. */
   .v2-film__calque .em-affichage { max-width: 8em; font-size: clamp(40px, 5.2vw, 76px); }
@@ -353,6 +370,22 @@
       .v2-film__passer:not(:focus-visible) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
 
+    /* Le drone (page Vidéo, composant Survol) : il traverse l'écran dans la marge entre deux sections, sur une ligne à mi-hauteur
+       de cette marge (--saut). --p va de 0 (la ligne entre en bas de l'écran) à 1 (elle arrive en haut) ; --dx est le bord gauche du drone.
+       Sa trace le suit et s'efface derrière lui. La scène n'a pas de hauteur : elle ne déplace rien dans la page. */
+    .v2-ciel__rec::before { animation: v2-enregistre 1.2s steps(2, jump-none) infinite; }
+    @supports (overflow-x: clip) {
+      .v2-survol { --saut: var(--espace-40); --dw: clamp(110px, 15vw, 230px); --dx: calc(var(--p, 0) * (100vw + var(--dw)) - var(--dw)); display: block; position: relative; z-index: 1; top: calc(var(--saut) / 2); height: 0; overflow-x: clip; pointer-events: none; }
+      .v2-survol__drone { position: absolute; top: 0; left: 0; width: var(--dw); height: auto; translate: var(--dx) -50%; rotate: 5deg; scale: calc(0.8 + sin(var(--p, 0) * 0.5turn) * 0.25); animation: v2-stationnaire 2.2s ease-in-out infinite alternate; }
+      .v2-survol__sillage { --cx: calc(var(--dx) + var(--dw) * 0.3); position: absolute; top: -1px; right: 0; left: 0; height: 2px; background: repeating-linear-gradient(90deg, var(--ambre) 0 10px, transparent 0 22px); -webkit-mask: linear-gradient(90deg, transparent calc(var(--cx) - 36vw), #000 var(--cx), transparent 0); mask: linear-gradient(90deg, transparent calc(var(--cx) - 36vw), #000 var(--cx), transparent 0); }
+      /* Retour : toute la scène est retournée, le drone vole de droite à gauche. */
+      .v2-survol--retour { scale: -1 1; }
+      /* Atterrissage : --q va de 0 à 1 pendant qu'il arrive ; il se redresse, descend et se pose sur le bord du bloc suivant. */
+      .v2-survol--pose { --q: min(var(--p, 0) * 1.7, 1); --dx: calc(var(--q) * (62vw + var(--dw)) - var(--dw)); }
+      .v2-survol--pose .v2-survol__drone { translate: var(--dx) calc(-50% + var(--q) * (var(--saut) / 2 - var(--dw) * 0.264)); rotate: calc((1 - var(--q)) * 5deg); scale: calc(0.8 + var(--q) * 0.2); }
+      .v2-survol--pose .v2-survol__sillage { opacity: calc(1 - var(--q)); }
+    }
+
     /* Scène pas à pas : elle reste à l'écran, une étape (texte et calque) par pas du défilement. */
     .v2-chantier { height: 320svh; }
     .v2-chantier--4 { height: 270svh; }
@@ -385,6 +418,7 @@
     .v2-tete .em-logo { height: 18px; }
     .v2-section { margin-top: var(--espace-24); padding-block: var(--espace-24); }
     .v2-contact { margin-top: var(--espace-24); }
+    .v2-survol { --saut: var(--espace-24); }
     .v2-bloc { gap: var(--espace-12); margin-top: var(--espace-24); }
     .v2-deux { grid-template-columns: 1fr; gap: var(--espace-3); }
     .v2-rea { grid-template-columns: 1fr; gap: var(--espace-8); }

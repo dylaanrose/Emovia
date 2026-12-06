@@ -3,7 +3,7 @@ import { BoutonAppel } from "@/components/ds/Bouton";
 import { CartePrestation, Faq, Illustration, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
 import { Contact } from "@/components/ds/Pied";
-import { Montage } from "@/components/interfaces/Video";
+import { Montage, Survol, VueDuCiel } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
@@ -24,7 +24,7 @@ const SITUATIONS = [
   { titre: "Votre lieu se raconte mal en photo.", texte: "Un tournage au drone montre l’ensemble : un bâtiment, un chantier, un domaine, un stade." },
 ];
 
-// Images générées (Higgsfield) : elles montrent l'outil, pas une réalisation.
+// Images générées (Higgsfield) : l'outil pour le motion design, un exemple de vue du ciel étiqueté « Exemple » pour le drone. Aucune n'est une réalisation.
 const PRESTATIONS: Prestation[] = [
   {
     nom: "Motion design",
@@ -44,7 +44,7 @@ const PRESTATIONS: Prestation[] = [
     pour: "Pour donner envie de visiter.",
     points: ["Photos et vidéo, au sol et vues du ciel", "Tout est retouché et monté, prêt à publier", "Format portrait et format paysage pour vos réseaux"],
     choix: "Pour une annonce qui se remarque et un mandat qui se signe.",
-    visuel: <Illustration src="/illustrations/video-drone.webp" alt="Un drone de prise de vue en vol stationnaire, caméra face à vous." className="em-media--m" />,
+    visuel: <VueDuCiel />,
   },
 ];
 
@@ -115,6 +115,9 @@ export default function Video() {
         </Scene>
       </section>
 
+      {/* Le drone traverse la page dans la marge entre deux sections, puis se pose sur le contact. */}
+      <Survol />
+
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
           <Entete etiquette="Offres et prix" titre="Des prix annoncés avant le premier appel.">
@@ -124,11 +127,15 @@ export default function Video() {
         </div>
       </section>
 
+      <Survol className="v2-survol--retour" />
+
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
         {/* Les quatre rendez-vous, une étape à la fois, pendant qu'une vidéo d'exemple se fabrique dans la fenêtre. */}
         <Montage etapes={METHODE} />
       </section>
+
+      <Survol />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Pour aller plus loin" titre="Une vidéo sert mieux sur une page faite pour elle.">
@@ -137,10 +144,14 @@ export default function Video() {
         <Solutions items={PLUS_LOIN} />
       </section>
 
+      <Survol className="v2-survol--retour" />
+
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="FAQ" titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
+
+      <Survol className="v2-survol--pose" />
 
       <Contact titre="Trente minutes pour cadrer votre vidéo.">
         Au programme&nbsp;: ce que vous voulez montrer, à qui, et la formule qui convient. Sans engagement.

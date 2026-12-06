@@ -1,5 +1,7 @@
+import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Coche } from "@/components/ds/Bouton";
+import { Scene } from "@/components/scroll/Scene";
 import { PasAPas, rang } from "./PasAPas";
 
 // L'illustration de la page Vidéo : une vidéo d'exemple (« votre-video.mp4 ») se fabrique pendant le défilement,
@@ -130,5 +132,43 @@ export function Montage({ etapes }: { etapes: ReactNode[][] }) {
         </p>
       </div>
     </PasAPas>
+  );
+}
+
+// Le drone de la page : à placer entre deux sections. Il traverse l'écran dans la marge qui les sépare, pendant que
+// cette marge monte dans l'écran : il ne recouvre donc aucun texte. Image générée (Higgsfield), détourée, décorative.
+// Variantes : « v2-survol--retour » (il revient de droite à gauche) et « v2-survol--pose » (il se pose sur le bloc suivant).
+// Sans JavaScript ou en mouvement réduit, il n'est pas affiché (voir « Le drone » dans globals.css).
+export function Survol({ className = "" }: { className?: string }) {
+  return (
+    <Scene className={`v2-survol ${className}`} debut="top 96%" fin="top 14%">
+      <span className="v2-survol__sillage" />
+      <Image className="v2-survol__drone" src="/illustrations/drone.webp" alt="" width={640} height={338} sizes="(max-width: 768px) 120px, 260px" />
+    </Scene>
+  );
+}
+
+// Le visuel de la carte « Drone immobilier » : ce que voit le drone, avec son affichage de vol. L'image est générée
+// (Higgsfield) et étiquetée « Exemple » : ce n'est pas une réalisation. Pendant le défilement (--p de la scène qui
+// contient la carte), le drone prend de l'altitude : l'image recule et le compteur monte. Au repos : l'état final.
+export function VueDuCiel() {
+  return (
+    <figure className="em-media em-media--m v2-ciel">
+      <Image
+        src="/illustrations/video-vue-du-ciel.webp"
+        alt="Exemple de retour vidéo d’un drone : une maison et son jardin vus du ciel, à la tombée du jour."
+        fill
+        sizes="(max-width: 1380px) 92vw, 1300px"
+      />
+      <figcaption aria-hidden="true">
+        <span className="v2-ciel__rec">REC</span>
+        <span className="v2-ciel__batterie">86&nbsp;%</span>
+        <span className="v2-ciel__vol">
+          ALT <b /> m<i />
+          18 km/h
+        </span>
+        <span className="em-etiquette">Exemple</span>
+      </figcaption>
+    </figure>
   );
 }
