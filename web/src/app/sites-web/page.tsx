@@ -113,9 +113,9 @@ export default function SitesWeb() {
   return (
     <>
       <ScrollFilm
-        dossier="/films/sites-web-v1"
-        images={154}
-        alt="Un ordinateur portable ouvert dans la pénombre ; son écran montre des panneaux lumineux en profondeur."
+        dossier="/films/sites-web-v2"
+        images={158}
+        alt="Un ordinateur portable ouvert dans la pénombre ; les éléments d’un site, en blocs de verre, se détachent de son écran."
       >
         <Calque de={-1} a={0.18}>
           <p className="em-etiquette em-etiquette--image">Sites web et tunnels de vente</p>
@@ -132,7 +132,8 @@ export default function SitesWeb() {
             </a>
           </div>
         </Calque>
-        <Calque de={0.5} a={0.84} centre>
+        {/* Tard dans le film : avant 0,74 la caméra traverse une grande photo claire où le texte ne se lit pas. */}
+        <Calque de={0.74} a={0.96} centre>
           <p className="em-titre-2" style={{ maxWidth: "24ch", textWrap: "balance" }}>
             Vous avez déjà un site&nbsp;? Son audit est offert, avec un compte rendu sous 48&nbsp;h.
           </p>
