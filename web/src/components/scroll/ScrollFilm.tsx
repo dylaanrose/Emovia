@@ -18,11 +18,13 @@ type Props = {
   dossier: string; // par exemple /films/sites-web-v1
   images: number; // nombre d'images du dossier, hors sous-dossier m
   alt: string; // décrit la première image
-  longueur?: number; // hauteur de défilement, en hauteurs d'écran × 100 (250 au plus)
+  longueur?: number; // hauteur de défilement, en hauteurs d'écran × 100 (250 par défaut, 400 au plus)
+  depart?: number; // moment (0 à 1) où le film commence à avancer ; avant, il reste sur sa première image
+  className?: string;
   children: ReactNode; // des <Calque>
 };
 
-export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: Props) {
+export function ScrollFilm({ dossier, images, alt, longueur = 250, depart = 0, className, children }: Props) {
   const section = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
 
@@ -38,12 +40,12 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
       const ctx = canvas.getContext("2d")!;
       const cadres: HTMLImageElement[] = [];
       const prete = (i: number) => cadres[i]?.complete && cadres[i].naturalWidth > 0;
-      const tete = { image: 0, p: 0 };
+      const tete = { p: 0 };
       let affichee = -1;
 
       // Dessine l'image voulue si elle est chargée, sinon la plus proche déjà chargée.
       const dessiner = () => {
-        const voulue = Math.round(tete.image);
+        const voulue = Math.round(Math.max(0, (tete.p - depart) / (1 - depart)) * (n - 1));
         let i = -1;
         for (let k = 0; k < n && i < 0; k++) {
           if (prete(voulue - k)) i = voulue - k;
@@ -92,10 +94,8 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
         }
       };
       gsap.to(tete, {
-        image: n - 1,
         p: 1,
         ease: "none",
-        snap: { image: 1 },
         scrollTrigger: { trigger: el, start: "top top", end: "bottom bottom", scrub: 0.5 },
         onUpdate: suivre,
       });
@@ -109,11 +109,11 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
     });
 
     return () => mm.revert();
-  }, [dossier, images]);
+  }, [dossier, images, depart]);
 
   return (
     <>
-      <section ref={section} className="v2-film" style={{ "--film-longueur": Math.min(longueur, 250) } as CSSProperties}>
+      <section ref={section} className={className ? `v2-film ${className}` : "v2-film"} style={{ "--film-longueur": Math.min(longueur, 400) } as CSSProperties}>
         <div className="v2-film__cadre">
           {/* Jamais next/image ici : les images du film sont déjà à la bonne taille et servies telles quelles. */}
           <img className="v2-film__image" src={adresse(dossier, 0)} alt={alt} fetchPriority="high" />
@@ -133,9 +133,9 @@ export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: P
 // Un calque de texte, visible entre deux moments du film (0 = début, 1 = fin).
 // Le premier calque porte le titre de la page : lui donner de={-1} pour qu'il soit visible dès l'arrivée.
 // centre : texte centré, pour un moment du film dont le milieu de l'image est vide.
-export function Calque({ de, a, centre, children }: { de: number; a: number; centre?: boolean; children: ReactNode }) {
+export function Calque({ de, a, centre, className = "", children }: { de: number; a: number; centre?: boolean; className?: string; children: ReactNode }) {
   return (
-    <div className={centre ? "v2-film__calque v2-film__calque--centre" : "v2-film__calque"} style={{ "--de": de, "--a": a } as CSSProperties}>
+    <div className={`v2-film__calque ${centre ? "v2-film__calque--centre" : ""} ${className}`} style={{ "--de": de, "--a": a } as CSSProperties}>
       <div className={`v2-conteneur flex flex-col gap-4 md:gap-8 ${centre ? "items-center text-center" : "items-start"}`}>{children}</div>
     </div>
   );

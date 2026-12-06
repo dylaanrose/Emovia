@@ -69,6 +69,14 @@
   /* Une section ordinaire : en-tête, puis contenu. */
   .v2-bloc { display: flex; flex-direction: column; gap: var(--espace-16); margin-top: var(--espace-40); }
   .v2-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-4); }
+  /* Accueil, réalisations : le texte et l'écran côte à côte, en alternance. L'écran se redresse en entrant dans la page
+     (--p vient du composant Scene ; sans lui, l'écran est à plat). */
+  .v2-rea { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--espace-16); }
+  .v2-rea:nth-of-type(even) > :first-child { order: 1; }
+  .v2-rea__ecran { perspective: 1600px; }
+  .v2-rea__ecran > .v2-navig { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--p, 1)) * 26deg)) scale(calc(0.9 + var(--p, 1) * 0.1)); }
+  /* Accueil, méthode : un trait ambre se trace au-dessus des étapes. */
+  .v2-fil::before { content: ""; display: block; height: 3px; margin-bottom: var(--espace-8); border-radius: var(--rayon-rond); background: linear-gradient(90deg, var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
 
   /* Questions fréquentes : des <details> natifs. Le rond s'étire en pilule orange quand la réponse est ouverte. */
   .v2-faq { max-width: 920px; border-top: 1px solid var(--trait); }
@@ -223,6 +231,8 @@
   .v2-film__cadre { position: relative; isolation: isolate; overflow: hidden; display: flex; flex-direction: column; justify-content: center; gap: var(--espace-8); min-height: 100svh; padding-block: calc(var(--tete-haut) + var(--tete-h) + var(--espace-12)) var(--espace-24); }
   .v2-film__image { position: absolute; inset: 0; z-index: -2; width: 100%; height: 100%; object-fit: cover; }
   .v2-film__toile, .v2-film__passer { display: none; }
+  /* Le portail de l'accueil et les calques qui n'ont de sens que pendant le film. */
+  .v2-portail, .v2-film__calque--film { display: none; }
   /* Le voile assombrit le côté du texte ; son grain masque les bandes dans les dégradés sombres. */
   /* Le titre tient à gauche du sujet du film, qui occupe la moitié droite de l'image. */
   .v2-film__calque .em-affichage { max-width: 8em; font-size: clamp(40px, 5.2vw, 76px); }
@@ -264,8 +274,29 @@
     .v2-film__calque > .v2-conteneur { transform: scale(calc(1 + (var(--p, 0) - max(var(--de), 0)) * 0.4)); transform-origin: 0 50%; }
     .v2-film__calque--centre > .v2-conteneur { transform-origin: 50% 50%; }
     .v2-film__passer { display: inline-flex; position: absolute; right: var(--marge); bottom: var(--espace-8); }
+    /* Sur l'accueil, les textes se relaient vite : ils apparaissent et s'effacent plus franchement qu'ailleurs. */
+    .v2-film--accueil .v2-film__calque { opacity: clamp(0, min((var(--p, 0) - var(--de)) * 30, (var(--a) - var(--p, 0)) * 30), 1); }
+    /* Les objets du film commencent vers 43 % de la largeur : le titre de chaque texte s'arrête avant. */
+    .v2-film--accueil .v2-film__calque--film .em-titre-1 { max-width: 11em; font-size: clamp(30px, 3.2vw, 48px); text-wrap: balance; }
+    /* Accueil : le portail (composant Portail). Le rideau, percé du trou du o, grossit autour du o de --s0 à --s1
+       entre --portail-debut et --portail-fin (le temps, avant, que le titre s'efface). L'échelle est exponentielle : la vitesse paraît constante.
+       --s1 est l'échelle où le trou dépasse l'écran, quel que soit son format ; au-delà, le rideau s'efface. */
+    .v2-film--accueil { --portail-debut: 0.04; --portail-fin: 0.2; --portail-x: 70%; --portail-y: 50%; --portail-cote: 200vw; --s0: 0.85; --s1: 46; }
+    @supports (transform: scale(pow(2, 0.5))) {
+      .v2-portail { display: block; position: absolute; z-index: -1; left: var(--portail-x); top: var(--portail-y); width: var(--portail-cote); max-width: none; height: var(--portail-cote); translate: -50% -50%; color: var(--encre); pointer-events: none; opacity: clamp(0, (var(--portail-fin) + 0.03 - var(--p, 0)) * 40, 1); }
+      .v2-portail__zoom { transform: scale(calc(var(--s0) * pow(var(--s1) / var(--s0), clamp(0, (var(--p, 0) - var(--portail-debut)) / (var(--portail-fin) - var(--portail-debut)), 1)))); }
+      .v2-portail__rideau { fill: var(--fond); }
+      .v2-portail__o { fill: var(--ambre); }
+    }
     @media (max-width: 768px) and (orientation: portrait) {
       .v2-film { --z: clamp(0, (var(--p, 0) - 0.1) / 0.28, 1); }
+      /* Accueil : le film reste en bandeau, pour que les quatre objets restent visibles ; le portail s'ouvre au milieu du bandeau. */
+      .v2-film.v2-film--accueil { --z: 0; --portail-x: 50%; --portail-y: calc(var(--film-haut) + 42vw); --portail-cote: 400vw; --s0: 0.95; --s1: 80; }
+      /* Le portail est rogné au bandeau (158vw : du haut de son dessin au haut du bandeau), qui s'arrête juste au-dessus du texte :
+         l'anneau du o ne balaie pas le reste de l'écran, et le titre peut rester jusqu'à l'ouverture. */
+      .v2-film--accueil .v2-film__image { -webkit-mask: linear-gradient(transparent, #000 15%, #000 66%, transparent 87%); mask: linear-gradient(transparent, #000 15%, #000 66%, transparent 87%); }
+      .v2-film--accueil .v2-portail { clip-path: inset(158vw 150vw 168.5vw); }
+      .v2-film--accueil .v2-film__calque--titre { opacity: clamp(0, (var(--portail-fin) - 0.03 - var(--p, 0)) * 30, 1); }
       .v2-film__calque { justify-content: flex-start; padding-top: calc(var(--film-haut) + 74vw); }
       .v2-film__calque--centre { justify-content: center; padding-top: var(--tete-h); }
       .v2-film__passer:not(:focus-visible) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
@@ -304,6 +335,8 @@
     .v2-contact { margin-top: var(--espace-24); }
     .v2-bloc { gap: var(--espace-12); margin-top: var(--espace-24); }
     .v2-deux { grid-template-columns: 1fr; gap: var(--espace-3); }
+    .v2-rea { grid-template-columns: 1fr; gap: var(--espace-8); }
+    .v2-rea > :first-child { order: 1; }
     .em-pied { margin-top: var(--espace-16); }
   }
 }

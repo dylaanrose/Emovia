@@ -11,21 +11,23 @@ function pilule(x: number, y: number, w: number, h: number, t: number) {
   const r = h / 2;
   const tour = (yy: number, rr: number, hh: number) =>
     `M${n(x + r)} ${n(yy)}H${n(x + w - r)}A${n(rr)} ${n(rr)} 0 0 1 ${n(x + w - r)} ${n(yy + hh)}H${n(x + r)}A${n(rr)} ${n(rr)} 0 0 1 ${n(x + r)} ${n(yy)}Z`;
-  return tour(y, r, h) + tour(y + t, r - t, h - 2 * t);
+  return [tour(y, r, h), tour(y + t, r - t, h - 2 * t)]; // le bord, puis le creux
 }
 
 export function tracerLogo(etirement = 1.7) {
   const k = Math.max(1, etirement);
   let x = -G[0].l;
+  let creux = { d: "", cx: 0, cy: 0 }; // le trou du o et son centre, pour le portail de l'accueil
   const traces = G.map((g) => {
     if (g.n === "o") {
-      const d = pilule(x + g.l, ASC - O.haut, O.h * k, O.h, O.t);
+      const [bord, d] = pilule(x + g.l, ASC - O.haut, O.h * k, O.h, O.t);
+      creux = { d, cx: x + g.l + (O.h * k) / 2, cy: ASC - O.haut + O.h / 2 };
       x += g.l + O.h * k + g.r + APPROCHE;
-      return { n: g.n, d, transform: undefined };
+      return { n: g.n, d: bord + d, transform: undefined };
     }
     const transform = `translate(${n(x)} ${ASC}) scale(1 -1)`;
     x += g.a + APPROCHE;
     return { n: g.n, d: g.d, transform };
   });
-  return { viewBox: `0 0 ${n(x - APPROCHE - G[G.length - 1].r)} ${ASC + DESC}`, traces };
+  return { viewBox: `0 0 ${n(x - APPROCHE - G[G.length - 1].r)} ${ASC + DESC}`, traces, creux };
 }
