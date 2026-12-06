@@ -13,10 +13,10 @@ test("les offres sont identiques à celles de la V1", () => {
 });
 
 test("mise en forme des prix", () => {
-  assert.equal(nombre(1500), "1 500");
+  assert.equal(nombre(1500), "1\u00a0500");
   assert.equal(nombre(298.3333), "298,33");
-  assert.equal(euros(1500), "1 500 € HT");
-  assert.equal(eurosSeuls(90), "90 €");
+  assert.equal(euros(1500), "1\u00a0500\u00a0€\u00a0HT");
+  assert.equal(eurosSeuls(90), "90\u00a0€");
 });
 
 test("prix minimum", () => {
@@ -36,10 +36,10 @@ test("forfaits drone", () => {
   assert.equal(forfait(un, OFFRES.drone).parBien, 0);
   assert.equal(forfait(un, OFFRES.drone).economie, 0);
   const f3 = forfait(trois, OFFRES.drone);
-  assert.deepEqual([f3.parBien, f3.economie, f3.pourcentage], [330, 210, "17,5 %"]);
-  assert.equal(f3.remplir(trois.accroche), "Trois biens, 210 € d'économie.");
+  assert.deepEqual([f3.parBien, f3.economie, f3.pourcentage], [330, 210, "17,5\u00a0%"]);
+  assert.equal(f3.remplir(trois.accroche), "Trois biens, 210\u00a0€ d'économie.");
   const f6 = forfait(six, OFFRES.drone);
-  assert.deepEqual([eurosSeuls(f6.parBien), f6.economie, f6.pourcentage], ["298,33 €", 610, "25,4 %"]);
+  assert.deepEqual([eurosSeuls(f6.parBien), f6.economie, f6.pourcentage], ["298,33\u00a0€", 610, "25,4\u00a0%"]);
   // Une offre sans forfait ne déclenche aucun calcul.
   assert.equal(forfait(OFFRES.vitrine.offres[0], OFFRES.vitrine).economie, 0);
 });

@@ -1,4 +1,5 @@
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { APPEL, EMAIL, LIEN_APPEL, PAGES, SERVICES } from "@/data/site";
 import { BoutonAppel, Fleche } from "./Bouton";
 import { Logo } from "./Logo";
@@ -6,7 +7,14 @@ import { Logo } from "./Logo";
 const email = EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : "E-mail à fournir";
 
 // Le bandeau de contact ferme chaque page : c'est la cible de tous les liens « #contact ».
-export function Contact() {
+// Sans propriété, il porte le texte de l'accueil ; chaque page service donne le sien.
+type ContactProps = { titre?: string; children?: ReactNode; action?: ReactNode };
+
+export function Contact({
+  titre = "Trente minutes pour faire le point.",
+  children = <>Au programme&nbsp;: votre activité, ce que vous voulez montrer ou gagner, et la formule qui convient. Sans engagement.</>,
+  action = <span className="em-corps-s">{email}</span>,
+}: ContactProps) {
   return (
     <section id="contact" className="v2-conteneur v2-contact" aria-labelledby="contact-titre">
       <div className="em-bandeau">
@@ -18,14 +26,12 @@ export function Contact() {
           />
         </svg>
         <h2 id="contact-titre" className="em-titre-1" style={{ maxWidth: "16ch" }}>
-          Trente minutes pour faire le point.
+          {titre}
         </h2>
-        <p className="em-chapeau">
-          Au programme&nbsp;: votre activité, ce que vous voulez montrer ou gagner, et la formule qui convient. Sans engagement.
-        </p>
+        <p className="em-chapeau">{children}</p>
         <div className="em-bandeau__actions">
           <BoutonAppel />
-          <span className="em-corps-s">{email}</span>
+          {action}
         </div>
       </div>
     </section>

@@ -5,7 +5,7 @@ export const EMAIL = ""; // à fournir
 
 // Tant que le lien de réservation manque, le bouton mène au bandeau de contact de la page.
 export const LIEN_APPEL = RESERVATION || "#contact";
-export const APPEL = "Réserver un appel de 30 min";
+export const APPEL = "Réserver un appel de 30\u00a0min";
 
 export const SERVICES = [
   { href: "/sites-web", nom: "Sites web" },

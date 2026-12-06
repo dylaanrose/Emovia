@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Navigation } from "@/components/ds/Navigation";
-import { BarreActionMobile, Contact, PiedDePage } from "@/components/ds/Pied";
+import { BarreActionMobile, PiedDePage } from "@/components/ds/Pied";
 import { euros, minimum } from "@/lib/prix";
 import "./globals.css";
 
@@ -27,10 +27,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
           Aller au contenu
         </a>
         <Navigation />
-        <main id="contenu">
-          {children}
-          <Contact />
-        </main>
+        <main id="contenu">{children}</main>
         <PiedDePage />
         <BarreActionMobile />
       </body>

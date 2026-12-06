@@ -66,6 +66,22 @@
   main { padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-12)); }
   .v2-section { margin-top: var(--espace-40); padding-block: var(--espace-40); }
   .v2-contact { margin-top: var(--espace-40); }
+  /* Une section ordinaire : en-tête, puis contenu. */
+  .v2-bloc { display: flex; flex-direction: column; gap: var(--espace-16); margin-top: var(--espace-40); }
+  .v2-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-4); }
+  @media (min-width: 1081px) {
+    .v2-etapes--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
+  }
+
+  /* Questions fréquentes : des <details> natifs. Le rond s'étire en pilule orange quand la réponse est ouverte. */
+  .v2-faq { max-width: 920px; border-top: 1px solid var(--trait); }
+  .v2-faq details { border-bottom: 1px solid var(--trait); }
+  .v2-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-6); min-height: 72px; padding-block: var(--espace-4); border-radius: var(--rayon-s); font: 500 clamp(17px, 1.6vw, 20px)/1.3 var(--font-titre); letter-spacing: -0.015em; cursor: pointer; list-style: none; }
+  .v2-faq summary::-webkit-details-marker { display: none; }
+  .v2-faq summary::after { content: ""; flex: none; width: 14px; height: 14px; border: 1.75px solid var(--encre-douce); border-radius: var(--rayon-rond); transition: width var(--duree) var(--courbe), background-color var(--duree-courte), border-color var(--duree-courte); }
+  .v2-faq details[open] summary::after { width: calc(14px * var(--etirement) * 1.4); border-color: var(--braise); background: var(--braise); }
+  .v2-faq summary:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
+  .v2-faq details > p { padding-bottom: var(--espace-6); color: var(--encre-douce); }
 
   /* Offres : chaque bouton radio affiche le panneau de même rang. Sans bouton (une seule série), tout est affiché. */
   .v2-offres { display: flex; flex-direction: column; gap: var(--espace-8); }
@@ -125,6 +141,8 @@
     .v2-tete .em-logo { height: 18px; }
     .v2-section { margin-top: var(--espace-24); padding-block: var(--espace-24); }
     .v2-contact { margin-top: var(--espace-24); }
+    .v2-bloc { gap: var(--espace-12); margin-top: var(--espace-24); }
+    .v2-deux { grid-template-columns: 1fr; gap: var(--espace-3); }
     .em-pied { margin-top: var(--espace-16); }
   }
 }

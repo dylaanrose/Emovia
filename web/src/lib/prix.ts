@@ -6,10 +6,10 @@ export const SERIES: CleSerie[] = ["vitrine", "tunnel", "motion", "drone", "comm
 // 298.333… -> « 298,33 » ; 1500 -> « 1 500 » (espaces insécables)
 export function nombre(n: number) {
   const p = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0).split(".");
-  return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, " ") + (p[1] ? "," + p[1] : "");
+  return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (p[1] ? "," + p[1] : "");
 }
-export const euros = (n: number) => nombre(n) + " € HT";
-export const eurosSeuls = (n: number) => nombre(n) + " €";
+export const euros = (n: number) => nombre(n) + "\u00a0€\u00a0HT";
+export const eurosSeuls = (n: number) => nombre(n) + "\u00a0€";
 
 // Plus petit prix des séries données (toutes, par défaut).
 export const minimum = (series: CleSerie[] = SERIES) => Math.min(...series.flatMap((k) => OFFRES[k].offres.map((o) => o.prix)));
@@ -27,7 +27,7 @@ export function forfait(o: Offre, s: Serie) {
   const unite = s.offres.find((x) => x.biens === 1);
   const plein = unite && o.biens ? unite.prix * o.biens : 0;
   const economie = plein ? plein - o.prix : 0;
-  const pourcentage = String(Math.round((economie / (plein || 1)) * 1000) / 10).replace(".", ",") + " %";
+  const pourcentage = String(Math.round((economie / (plein || 1)) * 1000) / 10).replace(".", ",") + "\u00a0%";
   return {
     parBien: o.biens && o.biens > 1 ? o.prix / o.biens : 0,
     economie,

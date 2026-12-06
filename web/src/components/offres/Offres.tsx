@@ -1,9 +1,10 @@
+import { Coche } from "@/components/ds/Bouton";
 import { OFFRES, type CleSerie, type Offre, type Serie } from "@/data/offres";
 import { APPEL, LIEN_APPEL } from "@/data/site";
 import { euros, eurosSeuls, forfait } from "@/lib/prix";
 
 // Typographie française des textes de données : apostrophe courbe, espace insécable avant : ; ? ! € %.
-const typo = (s: string) => s.replace(/'/g, "’").replace(/ ([:;?!€%])/g, " $1");
+const typo = (s: string) => s.replace(/'/g, "’").replace(/ ([:;?!€%])/g, "\u00a0$1");
 const capitale = (s: string) => s[0].toUpperCase() + s.slice(1);
 
 // « Libellé : suite » -> libellé en gras.
@@ -17,12 +18,6 @@ function gras(txt: string) {
     </>
   );
 }
-
-const Coche = () => (
-  <svg viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-    <path d="M4.5 10.5l3.5 3.5 7.5-8" />
-  </svg>
-);
 
 function Carte({ o, s }: { o: Offre; s: Serie }) {
   const { parBien, remplir } = forfait(o, s);
