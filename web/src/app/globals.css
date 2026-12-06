@@ -69,9 +69,6 @@
   /* Une section ordinaire : en-tête, puis contenu. */
   .v2-bloc { display: flex; flex-direction: column; gap: var(--espace-16); margin-top: var(--espace-40); }
   .v2-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-4); }
-  @media (min-width: 1081px) {
-    .v2-etapes--5 { grid-template-columns: repeat(5, minmax(0, 1fr)); }
-  }
 
   /* Questions fréquentes : des <details> natifs. Le rond s'étire en pilule orange quand la réponse est ouverte. */
   .v2-faq { max-width: 920px; border-top: 1px solid var(--trait); }
@@ -107,6 +104,111 @@
 
   .v2-barre { position: fixed; inset: auto 0 0; z-index: 40; }
 
+  /* ——— Illustrations codées (components/interfaces) ———
+     Une fenêtre de navigateur est un conteneur : son contenu se mesure en cqi, centièmes de sa largeur.
+     Les animations lisent --p (0 à 1), posée par le composant Scene pendant le défilement. Sans elle, tout reste au repos. */
+  .v2-navig { container-type: inline-size; overflow: hidden; display: flex; flex-direction: column; border: 1px solid var(--trait); border-radius: var(--rayon-s); background: var(--abysse); box-shadow: var(--ombre-flottante); }
+  .v2-navig__barre { flex: none; display: grid; grid-template-columns: 1fr minmax(0, 2.6fr) 1fr; align-items: center; height: clamp(22px, 6.4cqi, 40px); padding-inline: clamp(9px, 2.6cqi, 16px); border-bottom: 1px solid var(--trait); background: var(--nuit); }
+  .v2-navig__points { width: clamp(5px, 1.4cqi, 9px); aspect-ratio: 1; border-radius: 50%; background: var(--acier); box-shadow: clamp(9px, 2.5cqi, 15px) 0 var(--acier), clamp(18px, 5cqi, 30px) 0 var(--acier); }
+  .v2-navig__adresse { display: flex; align-items: center; justify-content: center; gap: 0.5em; height: 62%; padding-inline: 1em; overflow: hidden; border-radius: var(--rayon-rond); background: var(--abysse); font: 400 clamp(8px, 2.1cqi, 13px)/1 var(--font-texte); color: var(--encre-douce); white-space: nowrap; }
+  .v2-navig__adresse svg { flex: none; width: 1.1em; height: 1.1em; }
+  .v2-navig__outils { justify-self: end; display: flex; gap: clamp(5px, 1.6cqi, 10px); color: var(--encre-douce); }
+  .v2-navig__outils svg { width: clamp(9px, 2.6cqi, 15px); height: clamp(9px, 2.6cqi, 15px); }
+  .v2-navig__ecran { position: relative; overflow: hidden; aspect-ratio: 16 / 10; }
+  .v2-navig .em-etiquette { min-height: 0; padding: 0.6cqi 1.6cqi; font-size: clamp(8px, 1.7cqi, 13px); }
+
+  /* Le site d'exemple (« votre-site.fr »), en thème Jour pour ressortir sur la page. */
+  .v2-site { position: absolute; inset: 0; display: grid; grid-template: auto minmax(0, 1fr) / minmax(0, 11fr) minmax(0, 9fr); background: var(--fond); color: var(--encre); font: 400 2.3cqi/1.45 var(--font-texte); }
+  .v2-site__nav { grid-column: 1 / -1; display: flex; align-items: center; gap: 3.4cqi; padding: 2.8cqi 4cqi; font-size: 2cqi; color: var(--encre-douce); }
+  .v2-site__nav b { margin-right: auto; font: 500 2.5cqi/1 var(--font-titre); letter-spacing: -0.02em; color: var(--encre); }
+  .v2-site__texte { display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 2.2cqi; padding: 0 2cqi 5cqi 4cqi; }
+  .v2-site__texte strong { font: 500 5.4cqi/1.05 var(--font-titre); letter-spacing: -0.03em; }
+  .v2-site__texte p { margin: 0; color: var(--encre-douce); }
+  .v2-site i { padding: 1.3cqi 2.6cqi; border-radius: var(--rayon-rond); background: var(--action); font-style: normal; font-weight: 500; color: var(--sur-action); }
+  .v2-site__image { position: relative; overflow: hidden; margin: 0 4cqi 5cqi 0; border-radius: 3cqi; background: var(--surface); }
+  .v2-site__image img { scale: 1.35; }
+  /* Une page sans photo à droite : réalisations, contact. */
+  .v2-site--pleine { grid-template-columns: minmax(0, 1fr); }
+  .v2-site--pleine .v2-site__texte { align-items: center; padding: 0 4cqi 5cqi; text-align: center; }
+  .v2-site__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4cqi; }
+  .v2-site__actions span { padding: 1.3cqi 2.6cqi; border: 1px solid var(--trait-fort); border-radius: var(--rayon-rond); font-weight: 500; }
+  .v2-galerie { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 3fr) minmax(0, 2fr); gap: 1.6cqi; padding: 0 4cqi 4cqi; }
+  .v2-galerie span { position: relative; overflow: hidden; border-radius: 2cqi; }
+  .v2-galerie span:first-child { grid-row: span 2; }
+  /* La maquette filaire : les mêmes blocs, vidés de leur contenu. */
+  .v2-site--filaire { background: var(--nuit); }
+  .v2-site--filaire :is(b, span, strong, p, i) { border-radius: 0.8cqi; background: var(--ardoise); color: transparent; }
+  .v2-site--filaire .v2-site__image { border: 1px dashed var(--trait-fort); background: linear-gradient(to top right, transparent calc(50% - 0.5px), var(--acier) 0 calc(50% + 0.5px), transparent 0), linear-gradient(to bottom right, transparent calc(50% - 0.5px), var(--acier) 0 calc(50% + 0.5px), transparent 0); }
+
+  /* Site vitrine : la fenêtre se resserre de l'ordinateur au téléphone (--r de 0 à 1). */
+  .v2-redim { --r: clamp(0, (var(--p, 0) - 0.3) * 3.2, 1); }
+  .v2-redim__cadre { display: flex; justify-content: center; aspect-ratio: 100 / 69; }
+  .v2-redim .v2-navig { width: calc(100% - 62% * var(--r)); }
+  .v2-redim .v2-navig__ecran { flex: 1; aspect-ratio: auto; }
+  .v2-redim .v2-navig__outils svg:first-child { color: color-mix(in srgb, var(--encre-douce) calc(var(--r) * 100%), var(--braise)); }
+  .v2-redim .v2-navig__outils svg:last-child { color: color-mix(in srgb, var(--braise) calc(var(--r) * 100%), var(--encre-douce)); }
+
+  /* Tunnel de vente : le trait orange avance d'une étape à l'autre (--q de 0 à 1). */
+  .v2-parcours { --n: 4; --q: clamp(0, (var(--p, 1) - 0.2) * 2, 1); position: relative; display: grid; grid-template-columns: repeat(var(--n), minmax(0, 1fr)); margin: 0; padding: 0; list-style: none; font: 500 13px/1.3 var(--font-texte); text-align: center; }
+  .v2-parcours::before, .v2-parcours::after { content: ""; position: absolute; inset: 6px calc(50% / var(--n)) auto; height: 2px; border-radius: 2px; background: var(--trait-fort); }
+  .v2-parcours::after { background: var(--braise); transform-origin: left; scale: var(--q) 1; }
+  .v2-parcours li { --on: clamp(0, (var(--q) * (var(--n) - 1) - var(--i)) * 10 + 1, 1); display: flex; flex-direction: column; align-items: center; gap: var(--espace-2); color: color-mix(in srgb, var(--encre) calc(var(--on) * 100%), var(--encre-douce)); }
+  .v2-parcours li::before { content: ""; position: relative; z-index: 1; width: 14px; height: 14px; border-radius: 50%; background: color-mix(in srgb, var(--braise) calc(var(--on) * 100%), var(--trait-fort)); }
+
+  .v2-redim .v2-parcours { --n: 2; --q: var(--r); }
+
+  /* Cinq étapes : le site d'exemple se construit. Au repos : la liste à gauche, le dernier calque (le site référencé) à droite. */
+  .v2-chantier__cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--espace-16); }
+  .v2-chantier__etapes { grid-template-columns: minmax(0, 1fr); }
+  .v2-chantier__ecran { position: sticky; top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6)); }
+  .v2-chantier__jalons { display: none; }
+  /* --l : l'avancée à l'intérieur d'une étape (0 à 1). Au repos elle vaut au moins 1 : chaque calque est dans son état fini. */
+  .v2-chantier__calque { --l: calc((var(--p, 1) - var(--i) * 0.2) * 5); position: absolute; inset: 0; }
+  .v2-chantier__ecran .v2-navig__adresse { position: relative; }
+  .v2-chantier__ecran .v2-navig__adresse svg { opacity: clamp(0, (var(--p, 1) - 0.62) * 12, 1); }
+  .v2-chantier__ecran .v2-navig__adresse span { position: absolute; inset: 0; display: grid; place-items: center; background: var(--abysse); opacity: clamp(0, (var(--p, 1) - 0.8) * 12, 1); }
+  /* 1. La planche d'ambiance */
+  .v2-planche { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / repeat(4, minmax(0, 1fr)); gap: 1.6cqi; padding: 3cqi; background: var(--nuit); font: 400 1.8cqi/1.3 var(--font-texte); color: var(--encre-douce); }
+  .v2-planche > div { position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: space-between; gap: 1.5cqi; padding: 2cqi; border-radius: 2.2cqi; background: var(--abysse); }
+  .v2-planche__large { grid-column: span 2; }
+  .v2-planche p { display: flex; align-items: center; gap: 1.2cqi; margin: 0; }
+  .v2-planche .v2-planche__teintes { flex: 1; align-items: stretch; }
+  .v2-planche__teintes span { flex: 1; border: 1px solid var(--trait); border-radius: var(--rayon-rond); }
+  .v2-planche b { font: 500 9cqi/1 var(--font-titre); letter-spacing: -0.04em; color: var(--encre); }
+  .v2-planche__formes span { height: 5.4cqi; border: 1px solid var(--trait-fort); border-radius: var(--rayon-rond); }
+  .v2-planche__formes span:first-child { display: grid; place-items: center; padding-inline: 2.6cqi; border-color: transparent; background: var(--givre); font-weight: 500; color: var(--abysse); }
+  .v2-planche__formes span:nth-child(2) { aspect-ratio: 1; }
+  .v2-planche__formes span:nth-child(3) { aspect-ratio: var(--etirement); }
+  /* 2. La maquette filaire, puis dessinée */
+  .v2-chantier__dessin { position: absolute; inset: 0; opacity: clamp(0, var(--l) * 4 - 1.6, 1); }
+  /* 3. Le code s'écrit ligne par ligne (--n), la page se monte en face */
+  .v2-code { display: grid; grid-template-columns: minmax(0, 13fr) minmax(0, 12fr); }
+  .v2-code pre { overflow: hidden; margin: 0; padding: 3cqi 2cqi; border-right: 1px solid var(--trait); background: var(--abysse); font: 400 1.55cqi/2 ui-monospace, SFMono-Regular, Menlo, monospace; color: var(--givre); counter-reset: ligne; }
+  .v2-code pre > span { display: block; white-space: pre; counter-increment: ligne; opacity: clamp(0, (var(--l) * 12 - var(--n)) * 3, 1); }
+  .v2-code pre > span::before { content: counter(ligne); display: inline-block; width: 2ch; margin-right: 2ch; text-align: right; color: var(--acier); }
+  .v2-code i { font-style: normal; color: var(--brume); }
+  .v2-code__apercu { container-type: inline-size; position: relative; }
+  .v2-code .v2-site > * { opacity: clamp(0, (var(--l) * 12 - var(--apres)) * 3, 1); }
+  .v2-code .v2-site__nav { --apres: 3.5; }
+  .v2-code .v2-site__texte { --apres: 7.5; }
+  .v2-code .v2-site__image { --apres: 8.5; }
+  /* 4. En ligne */
+  .v2-chantier__bulle { --vu: clamp(0, var(--l) * 5 - 1.5, 1); position: absolute; left: 3cqi; bottom: 3cqi; display: flex; align-items: center; gap: 1.2cqi; margin: 0; padding: 1.4cqi 2.6cqi 1.4cqi 1.8cqi; border-radius: var(--rayon-rond); background: var(--abysse); box-shadow: var(--ombre-flottante); font: 500 2cqi/1 var(--font-texte); color: var(--givre); opacity: var(--vu); translate: 0 calc((1 - var(--vu)) * 2cqi); }
+  .v2-chantier__bulle svg { width: 2.6cqi; height: 2.6cqi; color: var(--braise); }
+  /* 5. Les résultats de recherche et la note de performance */
+  .v2-recherche { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-content: start; gap: 2.2cqi 3cqi; padding: 4cqi; background: var(--fond); font: 400 2cqi/1.45 var(--font-texte); color: var(--encre); }
+  .v2-recherche__champ { grid-column: 1 / -1; margin: 0; padding: 1.5cqi 3cqi; border: 1px solid var(--trait-fort); border-radius: var(--rayon-rond); }
+  .v2-recherche__resultat { display: flex; flex-direction: column; gap: 0.8cqi; padding: 2.4cqi; border-radius: 2cqi; background: var(--surface); color: var(--encre-douce); }
+  .v2-recherche__resultat strong { font: 500 2.9cqi/1.2 var(--font-titre); letter-spacing: -0.02em; color: var(--encre); }
+  .v2-recherche__suivant { grid-column: 1; height: 7cqi; border-radius: 2cqi; background: var(--surface); opacity: 0.5; }
+  .v2-jauge { grid-area: 2 / 2 / span 3; align-self: start; display: grid; justify-items: center; gap: 1.2cqi; padding: 2.6cqi; border-radius: 2cqi; background: var(--abysse); color: var(--givre); }
+  .v2-jauge svg, .v2-jauge b { grid-area: 1 / 1; }
+  .v2-jauge svg { width: 17cqi; rotate: -90deg; }
+  .v2-jauge circle { fill: none; stroke: var(--ardoise); stroke-width: 3; }
+  .v2-jauge circle + circle { stroke: var(--braise); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 98 * clamp(0, var(--l) * 1.6 - 0.3, 1)); }
+  .v2-jauge b { align-self: center; font: 500 5.4cqi/1 var(--font-titre); letter-spacing: -0.03em; }
+  .v2-jauge .em-etiquette { border-color: var(--acier); color: var(--brume); }
+
   /* ——— Film au défilement (composant ScrollFilm) ———
      Par défaut, sans JavaScript ou avec « mouvement réduit » : la première image en fond, les calques l'un sous l'autre. */
   main:has(> .v2-film:first-child) { padding-top: 0; }
@@ -122,8 +224,22 @@
     .v2-film__cadre { position: sticky; top: 0; display: block; height: 100svh; min-height: 0; padding: 0; }
     .v2-film__toile { display: block; }
     /* Un calque apparaît après --de et s'efface avant --a, en un douzième du film. */
-    .v2-film__calque { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: var(--tete-h); opacity: clamp(0, min((var(--p, 0) - var(--de)) * 12, (var(--a) - var(--p, 0)) * 12), 1); }
+    .v2-film__calque { position: absolute; inset: 0; display: flex; flex-direction: column; justify-content: center; padding-top: var(--tete-h); }
+    .v2-film__calque, .v2-chantier__etapes > li, .v2-chantier__calque { opacity: clamp(0, min((var(--p, 0) - var(--de)) * 12, (var(--a) - var(--p, 0)) * 12), 1); }
     .v2-film__passer { display: inline-flex; position: absolute; right: var(--marge); bottom: var(--espace-8); }
+
+    /* Cinq étapes : la scène reste à l'écran, une étape (texte et calque) par cinquième du défilement. */
+    .v2-chantier { height: 320svh; }
+    .v2-chantier__cadre { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-top: calc(var(--tete-haut) + var(--tete-h)); }
+    .v2-chantier__ecran { position: static; }
+    .v2-chantier__texte { display: flex; flex-direction: column; gap: var(--espace-8); }
+    .v2-chantier__etapes > li { grid-area: 1 / 1; padding: 0; border: 0; background: none; box-shadow: none; }
+    .v2-chantier__etapes .em-titre-3 { font-size: clamp(26px, 2.6vw, 38px); }
+    .v2-chantier__etapes .em-corps-s { max-width: 44ch; font-size: clamp(16px, 1.3vw, 19px); }
+    .v2-chantier__etapes > li, .v2-chantier__calque { --de: calc(var(--i) * 0.2 - 0.02); --a: calc(var(--i) * 0.2 + 0.22); }
+    .v2-chantier__etapes > li:first-child, .v2-chantier__calque:first-child { --de: -1; }
+    .v2-chantier__etapes > li:last-child, .v2-chantier__calque:last-child { --a: 2; }
+    .v2-chantier__jalons { display: block; max-width: 360px; height: 4px; background: linear-gradient(90deg, var(--braise) calc(var(--p, 0) * 100%), var(--trait) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 6px), transparent 0 20%); mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 6px), transparent 0 20%); }
   }
 
   /* Sous 1080px : les liens passent dans le menu, le bouton d'appel dans la barre du bas. */
@@ -133,6 +249,8 @@
   @media (max-width: 1080px) {
     .v2-tete .em-nav__liens, .v2-tete__appel { display: none; }
     .v2-film__passer { bottom: calc(var(--espace-8) + 76px); }
+    .v2-chantier__cadre { grid-template-columns: minmax(0, 1fr); gap: var(--espace-8); padding-bottom: 76px; }
+    .v2-chantier__ecran { position: static; order: -1; }
     /* La barre d'action ne doit pas recouvrir la fin du pied de page. */
     body { padding-bottom: calc(52px + 2 * var(--espace-3) + env(safe-area-inset-bottom, 0px)); }
   }

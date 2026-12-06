@@ -3,7 +3,9 @@ import Link from "next/link";
 import { BoutonAppel, Coche, Fleche } from "@/components/ds/Bouton";
 import { Entete } from "@/components/ds/Entete";
 import { Contact } from "@/components/ds/Pied";
+import { Chantier, FenetreAccueil, FenetreContact, FenetreRealisations, Parcours, Redimensionnement } from "@/components/interfaces/SitesWeb";
 import { Offres } from "@/components/offres/Offres";
+import { Scene } from "@/components/scroll/Scene";
 import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
 import { OFFRES } from "@/data/offres";
 import { LIEN_APPEL } from "@/data/site";
@@ -17,9 +19,9 @@ export const metadata: Metadata = {
 };
 
 const BENEFICES = [
-  ["Il dit ce que vous faites en dix secondes.", "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher."],
-  ["Il montre votre travail.", "Des réalisations, des photos, des cas concrets, plutôt que des promesses."],
-  ["Il rend le contact évident.", "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi."],
+  { titre: "Il dit ce que vous faites en dix secondes.", texte: "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher.", fenetre: <FenetreAccueil /> },
+  { titre: "Il montre votre travail.", texte: "Des réalisations, des photos, des cas concrets, plutôt que des promesses.", fenetre: <FenetreRealisations /> },
+  { titre: "Il rend le contact évident.", texte: "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi.", fenetre: <FenetreContact /> },
 ];
 
 const PRESTATIONS = [
@@ -32,12 +34,14 @@ const PRESTATIONS = [
       "Un bouton d’appel ou de devis sur chaque page",
     ],
     choix: "Si vos clients vous cherchent sur Google ou vérifient votre sérieux avant d’appeler.",
+    visuel: <Redimensionnement />,
   },
   {
     nom: "Tunnel de vente",
     pour: "Pour vendre une offre précise, sans détour.",
     points: ["Une page, une offre, une action", "Paiement ou prise de rendez-vous en ligne", "Des relances par e-mail, selon la formule"],
     choix: "Si vous avez une offre à vendre et des visiteurs à convaincre.",
+    visuel: <Parcours />,
   },
 ];
 
@@ -107,7 +111,6 @@ const FAQ = [
 const typo = (s: string) => s.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h\b/g, "$1\u00a0h");
 
 // Page pilote. Le film est une séquence d'essai (v0) : le vrai film de l'ordinateur arrive au lot 5.
-// Les illustrations réalistes (navigateur, construction du site en cinq étapes) viendront remplacer les cartes simples.
 export default function SitesWeb() {
   return (
     <>
@@ -138,10 +141,11 @@ export default function SitesWeb() {
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Ce que votre site doit faire" titre="Un bon site fait trois choses." />
         <ol className="em-piliers">
-          {BENEFICES.map(([titre, texte], i) => (
+          {BENEFICES.map(({ titre, texte, fenetre }, i) => (
             <li key={titre} className={i === 1 ? "em-pilier em-pilier--haute" : "em-pilier"}>
-              <span className="em-etiquette self-start">{i + 1}</span>
-              <h3 className="em-titre-3 mt-auto">{titre}</h3>
+              {fenetre}
+              <span className="em-etiquette mt-4 self-start">{i + 1}</span>
+              <h3 className="em-titre-3">{titre}</h3>
               <p className="em-corps-s">{typo(texte)}</p>
             </li>
           ))}
@@ -150,9 +154,10 @@ export default function SitesWeb() {
 
       <section id="prestations" className="v2-conteneur v2-bloc">
         <Entete etiquette="Site vitrine ou tunnel de vente" titre={typo("Site vitrine ou tunnel de vente : lequel vous faut-il ?")} />
-        <div className="v2-deux">
+        <Scene className="v2-deux">
           {PRESTATIONS.map((p) => (
             <article key={p.nom} className="em-offre">
+              {p.visuel}
               <div>
                 <h3 className="em-titre-2">{p.nom}</h3>
                 <p className="em-chapeau" style={{ marginTop: "var(--espace-2)" }}>
@@ -173,19 +178,12 @@ export default function SitesWeb() {
               </p>
             </article>
           ))}
-        </div>
+        </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Ce que comprend un site Emovia" titre="Cinq étapes comprises dans chaque site." />
-        <ol className="em-etapes v2-etapes--5">
-          {ETAPES.map(([titre, texte]) => (
-            <li key={titre} className="em-etape">
-              <h3 className="em-titre-3">{titre}</h3>
-              <p className="em-corps-s">{typo(texte)}</p>
-            </li>
-          ))}
-        </ol>
+        <Chantier etapes={ETAPES.map(([titre, texte]) => [titre, typo(texte)])} />
       </section>
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
