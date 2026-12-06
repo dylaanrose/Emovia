@@ -104,6 +104,14 @@
 
   .v2-barre { position: fixed; inset: auto 0 0; z-index: 40; }
 
+  /* Blog : chaque bouton radio masque les articles des autres catégories. « Tous » ne masque rien. */
+  .v2-blog:has([value="sites"]:checked) [data-cat]:not([data-cat="sites"]),
+  .v2-blog:has([value="video"]:checked) [data-cat]:not([data-cat="video"]),
+  .v2-blog:has([value="comm"]:checked) [data-cat]:not([data-cat="comm"]),
+  .v2-blog:has([value="ia"]:checked) [data-cat]:not([data-cat="ia"]) { display: none; }
+  /* À propos : la pastille de démonstration s'étire au survol de sa carte. */
+  .em-pilier:hover > .em-service__icone { width: calc(52px * var(--etirement)); }
+
   /* ——— Illustrations codées (components/interfaces) ———
      Une fenêtre de navigateur est un conteneur : son contenu se mesure en cqi, centièmes de sa largeur.
      Les animations lisent --p (0 à 1), posée par le composant Scene pendant le défilement. Sans elle, tout reste au repos. */
