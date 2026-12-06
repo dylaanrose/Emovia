@@ -111,7 +111,7 @@ const FAQ = [
 // Espace insécable avant : ; ? ! et avant « h » dans « 48 h ».
 const typo = (s: string) => s.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g, "«\u00a0").replace(/(\d) h\b/g, "$1\u00a0h");
 
-// Page pilote. Le film est une séquence d'essai (v0) : le vrai film de l'ordinateur arrive au lot 5.
+// Page pilote. Le film d'ouverture (v1) est généré : sources dans films-src/sites-web, découpe par scripts/extraire-film.sh.
 export default function SitesWeb() {
   return (
     <>
