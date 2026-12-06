@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { BoutonAppel } from "@/components/ds/Bouton";
+import { euros, minimum } from "@/lib/prix";
 
 // Ouverture provisoire : le portail o et l'atelier arrivent au lot 7.
 export default function Accueil() {
@@ -9,7 +10,8 @@ export default function Accueil() {
         Votre travail mérite d’être vu, compris et choisi.
       </h1>
       <p className="em-chapeau">
-        Sites web, vidéo, communication et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés.
+        Sites web, vidéo, communication et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés, à
+        partir de {euros(minimum())}.
       </p>
       <div className="em-ouverture__actions">
         <BoutonAppel />

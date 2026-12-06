@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import localFont from "next/font/local";
 import { Navigation } from "@/components/ds/Navigation";
 import { BarreActionMobile, Contact, PiedDePage } from "@/components/ds/Pied";
+import { euros, minimum } from "@/lib/prix";
 import "./globals.css";
 
 // Polices du design system, servies depuis le site : aucun appel à Google Fonts.
@@ -13,8 +14,7 @@ export const metadata: Metadata = {
     default: "Emovia Agency — Sites web, vidéo et communication dans le Bas-Rhin",
     template: "%s — Emovia Agency",
   },
-  description:
-    "Sites web, vidéo, communication digitale et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés.",
+  description: `Sites web, vidéo, communication digitale et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés, à partir de ${euros(minimum())}.`,
   // La V2 reste hors des moteurs de recherche jusqu'à la bascule : INDEXATION=oui l'ouvrira.
   robots: process.env.INDEXATION === "oui" ? undefined : { index: false, follow: false },
 };

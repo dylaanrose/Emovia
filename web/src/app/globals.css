@@ -64,7 +64,17 @@
 
   .v2-conteneur { width: min(100% - 2 * var(--marge), var(--largeur-contenu)); margin-inline: auto; }
   main { padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-12)); }
+  .v2-section { margin-top: var(--espace-40); padding-block: var(--espace-40); }
   .v2-contact { margin-top: var(--espace-40); }
+
+  /* Offres : chaque bouton radio affiche le panneau de même rang. Sans bouton (une seule série), tout est affiché. */
+  .v2-offres { display: flex; flex-direction: column; gap: var(--espace-8); }
+  .v2-offres__panneaux > div { display: flex; flex-direction: column; gap: var(--espace-3); }
+  .v2-offres__panneaux .em-offres { margin-bottom: var(--espace-6); }
+  .v2-offres:has(.em-choix) .v2-offres__panneaux > div { display: none; }
+  .v2-offres:has(.em-choix:nth-of-type(1) :checked) .v2-offres__panneaux > :nth-child(1),
+  .v2-offres:has(.em-choix:nth-of-type(2) :checked) .v2-offres__panneaux > :nth-child(2) { display: flex; }
+  .em-liste strong, .em-corps-s strong { font-weight: 600; color: var(--encre); }
   .em-pied { margin-top: var(--espace-24); }
 
   /* En-tête fixe : seule la barre capte les clics. */
@@ -92,6 +102,7 @@
   @media (max-width: 768px) {
     .v2-tete .em-nav { height: var(--tete-h); padding: 0 8px 0 20px; }
     .v2-tete .em-logo { height: 18px; }
+    .v2-section { margin-top: var(--espace-24); padding-block: var(--espace-24); }
     .v2-contact { margin-top: var(--espace-24); }
     .em-pied { margin-top: var(--espace-16); }
   }
