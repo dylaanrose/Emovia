@@ -173,13 +173,14 @@
 
   .v2-redim .v2-parcours { --n: 2; --q: var(--r); }
 
-  /* Cinq étapes : le site d'exemple se construit. Au repos : la liste à gauche, le dernier calque (le site référencé) à droite. */
+  /* Scène pas à pas (composant PasAPas) : --pas est la part du défilement que prend une étape.
+     Sites web, cinq étapes : le site d'exemple se construit. Au repos : la liste à gauche, le dernier calque (le site référencé) à droite. */
   .v2-chantier__cadre { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: start; gap: var(--espace-16); }
   .v2-chantier__etapes { grid-template-columns: minmax(0, 1fr); }
   .v2-chantier__ecran { position: sticky; top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6)); }
   .v2-chantier__jalons { display: none; }
   /* --l : l'avancée à l'intérieur d'une étape (0 à 1). Au repos elle vaut au moins 1 : chaque calque est dans son état fini. */
-  .v2-chantier__calque { --l: calc((var(--p, 1) - var(--i) * 0.2) * 5); position: absolute; inset: 0; }
+  .v2-chantier__calque { --l: calc((var(--p, 1) - var(--i) * var(--pas)) / var(--pas)); position: absolute; inset: 0; }
   .v2-chantier__ecran .v2-navig__adresse { position: relative; }
   .v2-chantier__ecran .v2-navig__adresse svg { opacity: clamp(0, (var(--p, 1) - 0.62) * 12, 1); }
   .v2-chantier__ecran .v2-navig__adresse span { position: absolute; inset: 0; display: grid; place-items: center; background: var(--abysse); opacity: clamp(0, (var(--p, 1) - 0.8) * 12, 1); }
@@ -224,6 +225,56 @@
   .v2-jauge circle + circle { stroke: var(--ambre); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - 98 * clamp(0, var(--l) * 1.6 - 0.3, 1)); }
   .v2-jauge b { align-self: center; font: 500 5.4cqi/1 var(--font-titre); letter-spacing: -0.03em; }
   .v2-jauge .em-etiquette { border-color: var(--acier); color: var(--brume); }
+
+  /* ——— Page Vidéo : la vidéo d'exemple se fabrique en quatre étapes (components/interfaces/Video.tsx) ———
+     Un plan : trois formes aux couleurs de la marque, mesurées en centièmes de sa largeur. --n change la composition
+     d'un plan à l'autre ; --t (0 à 1) la fait avancer, dans le moniteur seulement.
+     Un calque n'est pleinement visible qu'au milieu de son étape (--l de 0,25 à 0,75) : ses animations se jouent là. */
+  .v2-plan { container-type: inline-size; position: relative; overflow: hidden; display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 1.2cqi; background: linear-gradient(135deg, var(--ardoise), var(--nuit)); }
+  .v2-plan i { position: absolute; }
+  .v2-plan i:nth-child(1) { left: calc(8cqi + var(--n) * 9cqi + var(--t, 0) * 34cqi); top: 22%; width: 30cqi; height: 12cqi; border-radius: 12cqi; background: var(--ambre); }
+  .v2-plan i:nth-child(2) { right: calc(9cqi + var(--n) * 4cqi); bottom: 14%; width: 17cqi; aspect-ratio: 1; border: 2.4cqi solid var(--givre); border-radius: 50%; scale: calc(0.75 + var(--t, 0) * 0.5); }
+  .v2-plan i:nth-child(3) { left: 8cqi; bottom: 26%; width: calc(34cqi - var(--n) * 4cqi); height: 3.4cqi; border-radius: 3cqi; background: var(--givre); box-shadow: 0 6.4cqi 0 var(--acier); }
+  /* 1. Le brief : les réponses s'inscrivent l'une après l'autre (--n). */
+  .v2-brief { display: flex; flex-direction: column; justify-content: center; padding: 4cqi 7cqi; background: var(--nuit); font: 400 2.1cqi/1.4 var(--font-texte); color: var(--encre-douce); }
+  .v2-brief p { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 2cqi; margin: 0; padding: 2.4cqi 0; border-bottom: 1px solid var(--trait); }
+  .v2-brief b { font: 500 2.5cqi/1.25 var(--font-titre); letter-spacing: -0.02em; color: var(--encre); opacity: clamp(0, (var(--l) * 8 - var(--n) - 1) * 3, 1); }
+  /* 2. Le script s'écrit, le storyboard se dessine plan par plan, puis le tout est validé. */
+  .v2-story { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: 1.6cqi; padding: 3cqi; background: var(--nuit); font: 400 1.8cqi/1.4 var(--font-texte); color: var(--encre-douce); }
+  .v2-story > div { padding: 2.4cqi; border-radius: 2.2cqi; background: var(--abysse); }
+  .v2-story__script { display: flex; flex-direction: column; gap: 2cqi; }
+  .v2-story__script p { margin: 0; padding-left: 1.6cqi; border-left: 2px solid var(--trait-fort); font-size: 2.1cqi; color: var(--encre); opacity: clamp(0, (var(--l) * 9 - var(--n) - 1) * 3, 1); }
+  .v2-story__planche { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: center; gap: 1.6cqi; }
+  .v2-story__planche > span { display: flex; flex-direction: column; gap: 0.8cqi; opacity: clamp(0.18, (var(--l) * 9 - 3.6 - var(--n) * 0.5) * 3, 1); }
+  .v2-story .v2-chantier__bulle { --vu: clamp(0, var(--l) * 8 - 5, 1); }
+  /* 3. Le montage : les plans du chutier se posent sur les pistes (--n), puis la tête de lecture parcourt la vidéo (--tete). */
+  .v2-montage { --tete: clamp(0, (var(--l) - 0.45) * 2.2, 1); display: grid; grid-template: minmax(0, 1fr) auto / minmax(0, 7fr) minmax(0, 3fr); gap: 1.4cqi; padding: 2cqi; background: var(--nuit); font: 400 1.6cqi/1.3 var(--font-texte); color: var(--encre-douce); }
+  .v2-montage > div { position: relative; border-radius: 1.6cqi; background: var(--abysse); }
+  .v2-montage__moniteur { --t: var(--tete); display: grid; place-items: center; overflow: hidden; padding: 1.4cqi; }
+  .v2-montage__moniteur .v2-plan { width: auto; max-width: 100%; height: 100%; }
+  .v2-montage__moniteur small { position: absolute; left: 2.2cqi; bottom: 2.2cqi; padding: 0.5cqi 1.3cqi; border-radius: var(--rayon-rond); background: var(--abysse); color: var(--givre); }
+  .v2-montage__chutier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 1cqi; padding: 1.4cqi; }
+  .v2-montage__chutier small { grid-column: 1 / -1; }
+  /* Les trois premiers plans s'éteignent dans le chutier quand ils arrivent sur la piste. */
+  .v2-montage__chutier .v2-plan:nth-child(-n + 4) { opacity: calc(1 - 0.6 * clamp(0, (var(--l) * 12 - var(--n) - 1) * 2, 1)); }
+  .v2-montage__pistes { grid-column: 1 / -1; display: flex; flex-direction: column; gap: 0.8cqi; padding: 3.6cqi 1.4cqi 1.4cqi 9cqi; }
+  .v2-montage__pistes p { position: relative; height: 4.4cqi; margin: 0; border-radius: 0.8cqi; background: var(--nuit); }
+  .v2-montage__pistes small { position: absolute; right: calc(100% + 1.2cqi); top: 50%; translate: 0 -50%; }
+  .v2-montage__pistes i { --vu: clamp(0, (var(--l) * 12 - var(--n) - 1) * 2, 1); position: absolute; inset-block: 0; left: calc(var(--x) * 100%); width: calc(var(--w) * 100% - 0.5cqi); border-radius: 0.8cqi; background: var(--ardoise); opacity: var(--vu); translate: 0 calc((var(--vu) - 1) * 4cqi); }
+  .v2-montage__pistes .v2-montage__titre { border: 1px solid var(--ambre); background: color-mix(in srgb, var(--ambre) 22%, var(--nuit)); }
+  .v2-montage__pistes .v2-montage__son { width: 100%; border-radius: 0; background: repeating-linear-gradient(90deg, var(--acier) 0 0.45cqi, transparent 0 1cqi); translate: none; }
+  .v2-montage__regle { position: absolute; inset: 1.4cqi 1.4cqi auto 9cqi; height: 1.2cqi; background: repeating-linear-gradient(90deg, var(--trait-fort) 0 1px, transparent 0 5%); }
+  .v2-montage__tete { position: absolute; top: 1cqi; bottom: 1cqi; left: calc(9cqi + (100% - 10.4cqi) * var(--tete)); width: 2px; margin-left: -1px; background: var(--ambre); }
+  .v2-montage__tete::before { content: ""; position: absolute; top: 0; left: 50%; width: 1.6cqi; height: 1.6cqi; border-radius: 0.4cqi 0.4cqi 50% 50%; background: var(--ambre); translate: -50% 0; }
+  /* 4. L'export : les trois fichiers se remplissent l'un après l'autre (--n). */
+  .v2-export { display: flex; align-items: center; gap: 2.4cqi; padding: 4cqi 5cqi 10cqi; background: var(--nuit); font: 400 1.7cqi/1.3 var(--font-texte); color: var(--encre-douce); }
+  .v2-export > div { flex: 1 1 0; min-width: 0; display: flex; flex-direction: column; gap: 0.9cqi; }
+  .v2-export > div > span { display: block; overflow: hidden; margin-bottom: 0.8cqi; border: 1px solid var(--trait); border-radius: 1.6cqi; }
+  .v2-export span > .v2-plan { height: 100%; aspect-ratio: auto; border-radius: 0; }
+  .v2-export b { font: 500 2.2cqi/1.2 var(--font-titre); letter-spacing: -0.02em; white-space: nowrap; color: var(--encre); }
+  .v2-export small { white-space: nowrap; }
+  .v2-export > div > i { height: 0.7cqi; border-radius: 1cqi; background: linear-gradient(90deg, var(--ambre) calc(clamp(0, var(--l) * 4 - var(--n) * 0.8 - 0.6, 1) * 100%), var(--trait-fort) 0); }
+  .v2-export .v2-chantier__bulle { --vu: clamp(0, var(--l) * 7 - 5.6, 1); }
 
   /* ——— Film au défilement (composant ScrollFilm) ———
      Par défaut, sans JavaScript ou avec « mouvement réduit » : la première image en fond, les calques l'un sous l'autre. */
@@ -302,18 +353,19 @@
       .v2-film__passer:not(:focus-visible) { width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     }
 
-    /* Cinq étapes : la scène reste à l'écran, une étape (texte et calque) par cinquième du défilement. */
+    /* Scène pas à pas : elle reste à l'écran, une étape (texte et calque) par pas du défilement. */
     .v2-chantier { height: 320svh; }
+    .v2-chantier--4 { height: 270svh; }
     .v2-chantier__cadre { position: sticky; top: 0; height: 100svh; align-content: center; align-items: center; padding-top: calc(var(--tete-haut) + var(--tete-h)); }
     .v2-chantier__ecran { position: static; }
     .v2-chantier__texte { display: flex; flex-direction: column; gap: var(--espace-8); }
     .v2-chantier__etapes > li { grid-area: 1 / 1; padding: 0; border: 0; background: none; box-shadow: none; }
     .v2-chantier__etapes .em-titre-3 { font-size: clamp(26px, 2.6vw, 38px); }
     .v2-chantier__etapes .em-corps-s { max-width: 44ch; font-size: clamp(16px, 1.3vw, 19px); }
-    .v2-chantier__etapes > li, .v2-chantier__calque { --de: calc(var(--i) * 0.2 - 0.02); --a: calc(var(--i) * 0.2 + 0.22); }
+    .v2-chantier__etapes > li, .v2-chantier__calque { --de: calc(var(--i) * var(--pas) - 0.02); --a: calc((var(--i) + 1) * var(--pas) + 0.02); }
     .v2-chantier__etapes > li:first-child, .v2-chantier__calque:first-child { --de: -1; }
     .v2-chantier__etapes > li:last-child, .v2-chantier__calque:last-child { --a: 2; }
-    .v2-chantier__jalons { display: block; max-width: 360px; height: 4px; background: linear-gradient(90deg, var(--ambre) calc(var(--p, 0) * 100%), var(--trait) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 6px), transparent 0 20%); mask: repeating-linear-gradient(90deg, #000 0 calc(20% - 6px), transparent 0 20%); }
+    .v2-chantier__jalons { display: block; max-width: 360px; height: 4px; background: linear-gradient(90deg, var(--ambre) calc(var(--p, 0) * 100%), var(--trait) 0); -webkit-mask: repeating-linear-gradient(90deg, #000 0 calc(var(--pas) * 100% - 6px), transparent 0 calc(var(--pas) * 100%)); mask: repeating-linear-gradient(90deg, #000 0 calc(var(--pas) * 100% - 6px), transparent 0 calc(var(--pas) * 100%)); }
   }
 
   /* Sous 1080px : les liens passent dans le menu, le bouton d'appel dans la barre du bas. */

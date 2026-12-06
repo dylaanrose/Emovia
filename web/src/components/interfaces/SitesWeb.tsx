@@ -1,12 +1,10 @@
 import type { CSSProperties } from "react";
 import { Coche } from "@/components/ds/Bouton";
-import { Scene } from "@/components/scroll/Scene";
 import { Capture, Navigateur } from "./Navigateur";
+import { PasAPas, rang } from "./PasAPas";
 
 // Les illustrations de la page Sites web. Elles montrent un site d'exemple (« votre-site.fr ») et les vraies
 // captures des sites réalisés. Elles sont décoratives : le texte de la page dit déjà tout, d'où aria-hidden.
-
-const rang = (i: number) => ({ "--i": i }) as CSSProperties;
 
 const icone = { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const Cadenas = () => (
@@ -160,120 +158,102 @@ const CODE = [
 // etapes : [titre, texte] pour chacune des cinq étapes, dans l'ordre des cinq calques ci-dessous.
 export function Chantier({ etapes }: { etapes: string[][] }) {
   return (
-    <Scene className="v2-chantier" debut="top top" fin="bottom bottom">
-      <div className="v2-chantier__cadre">
-        <div className="v2-chantier__texte">
-          <ol className="em-etapes v2-chantier__etapes">
-            {etapes.map(([titre, texte], i) => (
-              <li key={titre} className="em-etape" style={rang(i)}>
-                <h3 className="em-titre-3">{titre}</h3>
-                <p className="em-corps-s">{texte}</p>
-              </li>
+    <PasAPas
+      etapes={etapes}
+      adresse={
+        <>
+          <Cadenas />
+          votre-site.fr
+          <span>Recherche</span>
+        </>
+      }
+    >
+      {/* 1. Image de marque : la planche d'ambiance */}
+      <div className="v2-chantier__calque v2-planche" style={rang(0)}>
+        <div className="v2-planche__large">
+          <small>Couleurs</small>
+          <p className="v2-planche__teintes">
+            {["abysse", "ardoise", "brume", "givre", "ambre"].map((c) => (
+              <span key={c} style={{ background: `var(--${c})` }} />
             ))}
-          </ol>
-          <div className="v2-chantier__jalons" aria-hidden="true" />
+          </p>
         </div>
-
-        <Navigateur
-          className="v2-chantier__ecran"
-          adresse={
-            <>
-              <Cadenas />
-              votre-site.fr
-              <span>Recherche</span>
-            </>
-          }
-        >
-          <div aria-hidden="true">
-            {/* 1. Image de marque : la planche d'ambiance */}
-            <div className="v2-chantier__calque v2-planche" style={rang(0)}>
-              <div className="v2-planche__large">
-                <small>Couleurs</small>
-                <p className="v2-planche__teintes">
-                  {["abysse", "ardoise", "brume", "givre", "ambre"].map((c) => (
-                    <span key={c} style={{ background: `var(--${c})` }} />
-                  ))}
-                </p>
-              </div>
-              <div>
-                <Capture nom="ceremonia" decor sizes="20vw" />
-              </div>
-              <div>
-                <b>Aa</b>
-                <small>Unbounded · titres</small>
-              </div>
-              <div>
-                <Capture nom="fitbyval" decor sizes="20vw" />
-              </div>
-              <div>
-                <b style={{ fontFamily: "var(--font-texte)" }}>Aa</b>
-                <small>Funnel Sans · textes</small>
-              </div>
-              <div className="v2-planche__large">
-                <small>Formes</small>
-                <p className="v2-planche__formes">
-                  <span>Demander un devis</span>
-                  <span />
-                  <span />
-                </p>
-              </div>
-            </div>
-
-            {/* 2. Maquette : la page en filaire, puis dessinée */}
-            <div className="v2-chantier__calque" style={rang(1)}>
-              <SiteExemple filaire />
-              <div className="v2-chantier__dessin">
-                <SiteExemple />
-              </div>
-            </div>
-
-            {/* 3. Développement : le code à gauche, la page qui se monte à droite */}
-            <div className="v2-chantier__calque v2-code" style={rang(2)}>
-              <pre>
-                {CODE.map((ligne, n) => (
-                  <span key={n} style={{ "--n": n } as CSSProperties}>
-                    {ligne.split(/(<[^>]+>)/).map((m, k) => (m.startsWith("<") ? <i key={k}>{m}</i> : m))}
-                  </span>
-                ))}
-              </pre>
-              <div className="v2-code__apercu">
-                <SiteExemple />
-              </div>
-            </div>
-
-            {/* 4. Mise en ligne */}
-            <div className="v2-chantier__calque" style={rang(3)}>
-              <SiteExemple />
-              <p className="v2-chantier__bulle">
-                <Coche />
-                En ligne, connexion sécurisée
-              </p>
-            </div>
-
-            {/* 5. Référencement : la page dans les résultats, et sa note de performance */}
-            <div className="v2-chantier__calque v2-recherche" data-theme="jour" style={rang(4)}>
-              <p className="v2-recherche__champ">votre métier votre ville</p>
-              <div className="v2-recherche__resultat">
-                <small>votre-site.fr</small>
-                <strong>Votre métier à Votre ville</strong>
-                <span>Ce que vous faites, pour qui, et comment vous joindre : services, réalisations, devis.</span>
-              </div>
-              <div className="v2-jauge">
-                <svg viewBox="0 0 36 36">
-                  <circle cx="18" cy="18" r="15" />
-                  <circle cx="18" cy="18" r="15" pathLength={100} />
-                </svg>
-                <b>98</b>
-                <small>Performance</small>
-                <span className="em-etiquette">Exemple</span>
-              </div>
-              <div className="v2-recherche__suivant" />
-              <div className="v2-recherche__suivant" />
-              <div className="v2-recherche__suivant" />
-            </div>
-          </div>
-        </Navigateur>
+        <div>
+          <Capture nom="ceremonia" decor sizes="20vw" />
+        </div>
+        <div>
+          <b>Aa</b>
+          <small>Unbounded · titres</small>
+        </div>
+        <div>
+          <Capture nom="fitbyval" decor sizes="20vw" />
+        </div>
+        <div>
+          <b style={{ fontFamily: "var(--font-texte)" }}>Aa</b>
+          <small>Funnel Sans · textes</small>
+        </div>
+        <div className="v2-planche__large">
+          <small>Formes</small>
+          <p className="v2-planche__formes">
+            <span>Demander un devis</span>
+            <span />
+            <span />
+          </p>
+        </div>
       </div>
-    </Scene>
+
+      {/* 2. Maquette : la page en filaire, puis dessinée */}
+      <div className="v2-chantier__calque" style={rang(1)}>
+        <SiteExemple filaire />
+        <div className="v2-chantier__dessin">
+          <SiteExemple />
+        </div>
+      </div>
+
+      {/* 3. Développement : le code à gauche, la page qui se monte à droite */}
+      <div className="v2-chantier__calque v2-code" style={rang(2)}>
+        <pre>
+          {CODE.map((ligne, n) => (
+            <span key={n} style={{ "--n": n } as CSSProperties}>
+              {ligne.split(/(<[^>]+>)/).map((m, k) => (m.startsWith("<") ? <i key={k}>{m}</i> : m))}
+            </span>
+          ))}
+        </pre>
+        <div className="v2-code__apercu">
+          <SiteExemple />
+        </div>
+      </div>
+
+      {/* 4. Mise en ligne */}
+      <div className="v2-chantier__calque" style={rang(3)}>
+        <SiteExemple />
+        <p className="v2-chantier__bulle">
+          <Coche />
+          En ligne, connexion sécurisée
+        </p>
+      </div>
+
+      {/* 5. Référencement : la page dans les résultats, et sa note de performance */}
+      <div className="v2-chantier__calque v2-recherche" data-theme="jour" style={rang(4)}>
+        <p className="v2-recherche__champ">votre métier votre ville</p>
+        <div className="v2-recherche__resultat">
+          <small>votre-site.fr</small>
+          <strong>Votre métier à Votre ville</strong>
+          <span>Ce que vous faites, pour qui, et comment vous joindre : services, réalisations, devis.</span>
+        </div>
+        <div className="v2-jauge">
+          <svg viewBox="0 0 36 36">
+            <circle cx="18" cy="18" r="15" />
+            <circle cx="18" cy="18" r="15" pathLength={100} />
+          </svg>
+          <b>98</b>
+          <small>Performance</small>
+          <span className="em-etiquette">Exemple</span>
+        </div>
+        <div className="v2-recherche__suivant" />
+        <div className="v2-recherche__suivant" />
+        <div className="v2-recherche__suivant" />
+      </div>
+    </PasAPas>
   );
 }

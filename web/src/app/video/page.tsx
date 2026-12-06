@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { BoutonAppel } from "@/components/ds/Bouton";
-import { CartePrestation, Etapes, Faq, Illustration, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
+import { CartePrestation, Faq, Illustration, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
 import { Contact } from "@/components/ds/Pied";
+import { Montage } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
@@ -125,7 +126,8 @@ export default function Video() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
-        <Etapes items={METHODE} />
+        {/* Les quatre rendez-vous, une étape à la fois, pendant qu'une vidéo d'exemple se fabrique dans la fenêtre. */}
+        <Montage etapes={METHODE} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
