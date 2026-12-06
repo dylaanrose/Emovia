@@ -1,6 +1,17 @@
 (function () {
   'use strict';
 
+  // ── Prise de rendez-vous et e-mail : à remplir ici, une fois pour tout le site ──
+  // Tant que c'est vide, les boutons [data-reservation] mènent à la section #contact.
+  var RESERVATION = '';
+  var EMAIL = '';
+  if (RESERVATION) document.querySelectorAll('[data-reservation]').forEach(function (a) {
+    a.href = RESERVATION; a.target = '_blank'; a.rel = 'noopener';
+  });
+  if (EMAIL) document.querySelectorAll('[data-email]').forEach(function (el) {
+    el.outerHTML = '<a href="mailto:' + EMAIL + '" style="font:400 16px/1.4 \'Funnel Sans\',sans-serif;color:inherit">' + EMAIL + '</a>';
+  });
+
   // ── Hover via data-hover="prop:val;prop:val" ──────────────────────────────
   document.querySelectorAll('[data-hover]').forEach(function (el) {
     var raw = el.getAttribute('data-hover');
@@ -72,6 +83,37 @@
         menuBtn.setAttribute('aria-expanded', 'false');
         if (menuLabel) menuLabel.textContent = 'Menu';
       });
+    });
+  }
+
+  // ── Carrousel des réalisations (accueil) : flèches, puces, clavier, glissé ──
+  var rea = document.querySelector('.rea');
+  if (rea) {
+    var textes = rea.querySelectorAll('.rea-texte');
+    var images = rea.querySelectorAll('.rea-image');
+    var puces = rea.querySelectorAll('.rea-puce');
+    var courant = 0;
+    var montrer = function (n) {
+      courant = (n + textes.length) % textes.length;
+      [textes, images].forEach(function (liste) {
+        liste.forEach(function (el, i) { el.toggleAttribute('data-actif', i === courant); });
+      });
+      textes.forEach(function (el, i) { el.setAttribute('aria-hidden', String(i !== courant)); });
+      puces.forEach(function (b, i) { if (i === courant) b.setAttribute('aria-current', 'true'); else b.removeAttribute('aria-current'); });
+    };
+    rea.querySelector('.rea-prec').addEventListener('click', function () { montrer(courant - 1); });
+    rea.querySelector('.rea-suiv').addEventListener('click', function () { montrer(courant + 1); });
+    puces.forEach(function (b, i) { b.addEventListener('click', function () { montrer(i); }); });
+    rea.addEventListener('keydown', function (e) {
+      if (e.key === 'ArrowLeft') montrer(courant - 1);
+      if (e.key === 'ArrowRight') montrer(courant + 1);
+    });
+    var depart = null;
+    var zone = rea.querySelector('.rea-images');
+    zone.addEventListener('pointerdown', function (e) { depart = e.clientX; });
+    zone.addEventListener('pointerup', function (e) {
+      if (depart !== null && Math.abs(e.clientX - depart) > 40) montrer(courant + (e.clientX < depart ? 1 : -1));
+      depart = null;
     });
   }
 })();
