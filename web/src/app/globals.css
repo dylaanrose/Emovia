@@ -1,0 +1,98 @@
+@import "tailwindcss";
+/* Copies du design system, refaites par scripts/sync-ds.sh : ne pas les modifier à la main. */
+@import "../styles/tokens.css" layer(base);
+@import "../styles/ds.css" layer(components);
+
+/* Les rôles du design system deviennent des utilitaires Tailwind (bg-fond, text-encre-douce, bg-braise…).
+   « inline » est nécessaire : sans lui, une section data-theme="jour" garderait les couleurs de la page. */
+@theme inline {
+  --color-fond: var(--fond);
+  --color-surface: var(--surface);
+  --color-surface-haute: var(--surface-haute);
+  --color-encre: var(--encre);
+  --color-encre-douce: var(--encre-douce);
+  --color-trait: var(--trait);
+  --color-braise: var(--braise);
+  --font-sans: var(--font-texte);
+  --font-display: var(--font-titre);
+  --breakpoint-md: 769px;
+  --breakpoint-lg: 1081px;
+}
+
+/* ——— Ce que la V2 ajoute aux jetons ——— */
+@layer base {
+  :root {
+    /* Troisième couleur : l'orange. Se lit en texte sur abysse (6,6:1) et sur nuit (5,8:1).
+       Jamais en texte sur givre (1,8:1) ; sur l'orange, texte abysse uniquement. */
+    --braise: #ff6b1a;
+    /* Polices servies par next/font (voir layout.tsx). */
+    --font-titre: var(--font-unbounded), system-ui, sans-serif;
+    --font-texte: var(--font-funnel), system-ui, sans-serif;
+    --marge: var(--marge-page);
+    --tete-haut: var(--espace-4);
+    --tete-h: 68px;
+  }
+  @media (max-width: 768px) {
+    :root {
+      --marge: var(--marge-page-mobile);
+      --tete-haut: var(--espace-3);
+      --tete-h: 60px;
+    }
+  }
+  /* Nuit : le bouton principal est orange, texte abysse. Jour : il reste abysse, seule la capsule de la flèche est orange. */
+  [data-theme="nuit"] {
+    --action: var(--braise);
+    --sur-action: var(--abysse);
+    --puce-fond: var(--abysse);
+    --puce-encre: var(--braise);
+  }
+  [data-theme="jour"] {
+    --puce-fond: var(--braise);
+    --puce-encre: var(--abysse);
+  }
+  html {
+    scroll-padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6));
+  }
+}
+
+/* ——— Ce que la V2 ajoute aux composants ——— */
+@layer components {
+  .em-btn--primaire .em-btn__puce { background: var(--puce-fond); color: var(--puce-encre); }
+  .em-nav__lien[aria-current="page"]::before { background: var(--braise); }
+  .em-nav__lien svg { width: 14px; height: 14px; }
+  button.em-nav__lien, button.em-btn { cursor: pointer; }
+
+  .v2-conteneur { width: min(100% - 2 * var(--marge), var(--largeur-contenu)); margin-inline: auto; }
+  main { padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-12)); }
+  .v2-contact { margin-top: var(--espace-40); }
+  .em-pied { margin-top: var(--espace-24); }
+
+  /* En-tête fixe : seule la barre capte les clics. */
+  .v2-tete { position: fixed; inset: var(--tete-haut) 0 auto; z-index: 50; padding-inline: var(--marge); pointer-events: none; }
+  .v2-tete > .em-nav { max-width: var(--largeur-contenu); margin-inline: auto; pointer-events: auto; }
+  .v2-tete__panneau { position: fixed; inset: calc(var(--tete-haut) + var(--tete-h) + var(--espace-2)) auto auto 50%; translate: -50% 0; width: min(440px, 100vw - 2 * var(--marge)); max-height: calc(100dvh - var(--tete-haut) - var(--tete-h) - var(--espace-6)); margin: 0; overflow-y: auto; color: var(--encre); }
+  /* .em-menu impose display: flex, ce qui afficherait un popover fermé. */
+  .v2-tete__panneau:not(:popover-open) { display: none; }
+  .v2-tete__panneau .em-menu__liens { margin-bottom: 0; }
+  .v2-tete__panneau li:last-child .em-menu__lien { border-bottom: 0; }
+  .v2-tete__panneau { padding-bottom: var(--espace-2); }
+  .em-menu__lien:focus-visible { outline: 2px solid transparent; border-radius: var(--rayon-s); box-shadow: var(--anneau-focus); }
+
+  .v2-barre { position: fixed; inset: auto 0 0; z-index: 40; }
+
+  /* Sous 1080px : les liens passent dans le menu, le bouton d'appel dans la barre du bas. */
+  @media (min-width: 1081px) {
+    .v2-tete__menu, .v2-barre { display: none; }
+  }
+  @media (max-width: 1080px) {
+    .v2-tete .em-nav__liens, .v2-tete__appel { display: none; }
+    /* La barre d'action ne doit pas recouvrir la fin du pied de page. */
+    body { padding-bottom: calc(52px + 2 * var(--espace-3) + env(safe-area-inset-bottom, 0px)); }
+  }
+  @media (max-width: 768px) {
+    .v2-tete .em-nav { height: var(--tete-h); padding: 0 8px 0 20px; }
+    .v2-tete .em-logo { height: 18px; }
+    .v2-contact { margin-top: var(--espace-24); }
+    .em-pied { margin-top: var(--espace-16); }
+  }
+}
