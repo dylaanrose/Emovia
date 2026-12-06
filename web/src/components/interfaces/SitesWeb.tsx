@@ -190,7 +190,7 @@ export function Chantier({ etapes }: { etapes: string[][] }) {
               <div className="v2-planche__large">
                 <small>Couleurs</small>
                 <p className="v2-planche__teintes">
-                  {["abysse", "ardoise", "brume", "givre", "braise"].map((c) => (
+                  {["abysse", "ardoise", "brume", "givre", "ambre"].map((c) => (
                     <span key={c} style={{ background: `var(--${c})` }} />
                   ))}
                 </p>

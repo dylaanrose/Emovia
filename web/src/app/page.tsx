@@ -17,8 +17,8 @@ export default function Accueil() {
         </p>
         <div className="em-ouverture__actions">
           <BoutonAppel />
-          <Link className="em-btn em-btn--secondaire em-btn--simple" href="/planche-orange">
-            Voir la planche des oranges
+          <Link className="em-btn em-btn--secondaire em-btn--simple" href="/sites-web">
+            Voir la page Sites web
           </Link>
         </div>
         <p className="em-etiquette em-etiquette--etat">Accueil en construction</p>

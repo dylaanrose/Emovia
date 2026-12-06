@@ -9,19 +9,19 @@ import { gsap } from "@/lib/gsap";
 // sert de fond et les calques se lisent l'un sous l'autre (voir .v2-film dans globals.css).
 // Un seul film par page.
 
+// Sur mobile en portrait, le film charge une image sur deux. Le cadrage de ce format est en CSS (.v2-film dans globals.css).
 const MOBILE = "(max-width: 768px) and (orientation: portrait)";
-const adresse = (dossier: string, format: "d" | "m", i: number) => `${dossier}/${format}/${String(i + 1).padStart(4, "0")}.webp`;
+const adresse = (dossier: string, i: number) => `${dossier}/${String(i + 1).padStart(4, "0")}.webp`;
 
 type Props = {
   dossier: string; // par exemple /films/sites-web-v1
-  images: number; // nombre d'images du format ordinateur (d/)
-  imagesMobile: number; // nombre d'images du format mobile (m/)
+  images: number; // nombre d'images du dossier
   alt: string; // décrit la première image
   longueur?: number; // hauteur de défilement, en hauteurs d'écran × 100 (250 au plus)
   children: ReactNode; // des <Calque>
 };
 
-export function ScrollFilm({ dossier, images, imagesMobile, alt, longueur = 250, children }: Props) {
+export function ScrollFilm({ dossier, images, alt, longueur = 250, children }: Props) {
   const section = useRef<HTMLElement>(null);
   const toile = useRef<HTMLCanvasElement>(null);
 
@@ -31,8 +31,8 @@ export function ScrollFilm({ dossier, images, imagesMobile, alt, longueur = 250,
     const mm = gsap.matchMedia();
 
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      const format = matchMedia(MOBILE).matches ? "m" : "d";
-      const n = format === "m" ? imagesMobile : images;
+      const pas = matchMedia(MOBILE).matches ? 2 : 1;
+      const n = Math.ceil(images / pas);
       const ctx = canvas.getContext("2d")!;
       const cadres: HTMLImageElement[] = [];
       const prete = (i: number) => cadres[i]?.complete && cadres[i].naturalWidth > 0;
@@ -62,7 +62,7 @@ export function ScrollFilm({ dossier, images, imagesMobile, alt, longueur = 250,
         if (cadres[i]) return;
         cadres[i] = new Image();
         cadres[i].onload = dessiner;
-        cadres[i].src = adresse(dossier, format, i);
+        cadres[i].src = adresse(dossier, i * pas);
       };
       // La première image tout de suite, une sur quatre au repos, le reste au premier défilement.
       charger(0);
@@ -107,17 +107,14 @@ export function ScrollFilm({ dossier, images, imagesMobile, alt, longueur = 250,
     });
 
     return () => mm.revert();
-  }, [dossier, images, imagesMobile]);
+  }, [dossier, images]);
 
   return (
     <>
       <section ref={section} className="v2-film" style={{ "--film-longueur": Math.min(longueur, 250) } as CSSProperties}>
         <div className="v2-film__cadre">
-          <picture>
-            <source media={MOBILE} srcSet={adresse(dossier, "m", 0)} />
-            {/* Jamais next/image ici : les images du film sont déjà à la bonne taille et servies telles quelles. */}
-            <img className="v2-film__image" src={adresse(dossier, "d", 0)} alt={alt} fetchPriority="high" />
-          </picture>
+          {/* Jamais next/image ici : les images du film sont déjà à la bonne taille et servies telles quelles. */}
+          <img className="v2-film__image" src={adresse(dossier, 0)} alt={alt} fetchPriority="high" />
           <canvas ref={toile} className="v2-film__image v2-film__toile" aria-hidden="true" />
           <div className="v2-film__voile" aria-hidden="true" />
           {children}
@@ -133,10 +130,11 @@ export function ScrollFilm({ dossier, images, imagesMobile, alt, longueur = 250,
 
 // Un calque de texte, visible entre deux moments du film (0 = début, 1 = fin).
 // Le premier calque porte le titre de la page : lui donner de={-1} pour qu'il soit visible dès l'arrivée.
-export function Calque({ de, a, children }: { de: number; a: number; children: ReactNode }) {
+// centre : texte centré, pour un moment du film dont le milieu de l'image est vide.
+export function Calque({ de, a, centre, children }: { de: number; a: number; centre?: boolean; children: ReactNode }) {
   return (
-    <div className="v2-film__calque" style={{ "--de": de, "--a": a } as CSSProperties}>
-      <div className="v2-conteneur flex flex-col items-start gap-8">{children}</div>
+    <div className={centre ? "v2-film__calque v2-film__calque--centre" : "v2-film__calque"} style={{ "--de": de, "--a": a } as CSSProperties}>
+      <div className={`v2-conteneur flex flex-col gap-4 md:gap-8 ${centre ? "items-center text-center" : "items-start"}`}>{children}</div>
     </div>
   );
 }

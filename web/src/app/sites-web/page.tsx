@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
 import { BoutonAppel, Coche, Fleche } from "@/components/ds/Bouton";
 import { Entete } from "@/components/ds/Entete";
@@ -114,25 +115,28 @@ const typo = (s: string) => s.replace(/ ([:;?!»])/g, "\u00a0$1").replace(/« /g
 export default function SitesWeb() {
   return (
     <>
-      <ScrollFilm dossier="/films/sites-web-v0" images={96} imagesMobile={48} alt="Séquence d’essai : capture du site Eclipsia.">
-        <Calque de={-1} a={0.28}>
+      <ScrollFilm
+        dossier="/films/sites-web-v1"
+        images={154}
+        alt="Un ordinateur portable ouvert dans la pénombre ; son écran montre des panneaux lumineux en profondeur."
+      >
+        <Calque de={-1} a={0.18}>
           <p className="em-etiquette em-etiquette--image">Sites web et tunnels de vente</p>
-          <h1 className="em-affichage" style={{ maxWidth: "14ch" }}>
-            Un site à la hauteur de votre travail.
-          </h1>
+          <h1 className="em-affichage">Un site à la hauteur de votre travail.</h1>
           <p className="em-chapeau" style={{ color: "var(--encre)" }}>
             Site vitrine ou tunnel de vente, conçu pour votre activité. Image de marque, maquette, développement, mise en ligne et
             référencement&nbsp;: tout est compris, à partir de {prixMin}.
           </p>
-          <div className="em-ouverture__actions">
+          {/* Sur mobile, la barre du bas porte déjà le bouton d'appel : ces deux boutons laissent la place à l'image. */}
+          <div className="em-ouverture__actions max-md:hidden">
             <BoutonAppel />
             <a className="em-btn em-btn--secondaire em-btn--simple" href="#offres">
               Voir les offres et les prix
             </a>
           </div>
         </Calque>
-        <Calque de={0.42} a={0.8}>
-          <p className="em-titre-2" style={{ maxWidth: "22ch" }}>
+        <Calque de={0.5} a={0.84} centre>
+          <p className="em-titre-2" style={{ maxWidth: "24ch", textWrap: "balance" }}>
             Vous avez déjà un site&nbsp;? Son audit est offert, avec un compte rendu sous 48&nbsp;h.
           </p>
         </Calque>
@@ -207,6 +211,15 @@ export default function SitesWeb() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
+        {/* Image générée (Higgsfield) : une ambiance de travail, pas une réalisation. */}
+        <figure className="em-media mb-4 aspect-[16/10] md:aspect-[21/9]">
+          <Image
+            src="/illustrations/sites-web-methode.webp"
+            alt="Un bureau vu de dessus : un carnet de croquis de pages web, un nuancier bleu-noir et ambre, un ordinateur."
+            fill
+            sizes="(max-width: 1380px) 92vw, 1300px"
+          />
+        </figure>
         <ol className="em-etapes">
           {METHODE.map(([titre, texte]) => (
             <li key={titre} className="em-etape">

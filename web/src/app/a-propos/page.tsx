@@ -69,7 +69,7 @@ export default function APropos() {
         <div className="em-piliers">
           <div className="em-pilier min-h-0 justify-between gap-12">
             <span className="em-etiquette self-start">Logo</span>
-            <Logo className="h-auto w-full max-w-[260px] text-encre [&_[data-o]]:fill-braise" />
+            <Logo className="h-auto w-full max-w-[260px] text-encre [&_[data-o]]:fill-ambre" />
           </div>
           <div className="em-pilier min-h-0 items-start justify-between gap-12">
             <span className="em-etiquette">Bouton</span>
