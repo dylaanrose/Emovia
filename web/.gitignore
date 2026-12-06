@@ -39,3 +39,6 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# films : les vidéos sources restent hors de git (seules les images découpées sont suivies)
+/films-src/
