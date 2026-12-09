@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { BoutonAppel } from "@/components/ds/Bouton";
-import { Etapes, Faq, Illustration, Piliers, Solutions } from "@/components/ds/Blocs";
+import { Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { Boucle } from "@/components/interfaces/Boucle";
+import { Calendrier, Fil } from "@/components/interfaces/Communication";
 import { Offres } from "@/components/offres/Offres";
-import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
+import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
 
 const prixMin = euros(minimum(["comm"]));
@@ -55,31 +57,27 @@ const FAQ = [
 export default function Communication() {
   return (
     <>
-      <ScrollFilm
-        dossier="/films/communication-v1"
-        images={158}
-        alt="Un smartphone debout dans la pénombre ; son écran montre un fil de publications en profondeur."
-      >
-        <Calque de={-1} a={0.18}>
-          <p className="em-etiquette em-etiquette--image">Communication digitale</p>
-          <h1 className="em-affichage">Votre savoir-faire, visible chaque semaine.</h1>
-          <p className="em-chapeau">
+      <Ouverture
+        etiquette="Communication digitale"
+        titre={
+          <>
+            Votre <span className="whitespace-nowrap">savoir-faire</span>, visible chaque semaine.
+          </>
+        }
+        chapeau={
+          <>
             Emovia choisit vos sujets, crée vos publications et les programme. Vous validez le calendrier du mois, et c’est tout. À partir de{" "}
             {prixMin} par mois.
-          </p>
-          <div className="em-ouverture__actions max-md:hidden">
-            <BoutonAppel />
-            <a className="em-btn em-btn--secondaire em-btn--simple" href="#offres">
-              Voir les formules et les prix
-            </a>
-          </div>
-        </Calque>
-        <Calque de={0.5} a={0.84} centre>
-          <p className="em-titre-2" style={{ maxWidth: "20ch", textWrap: "balance" }}>
-            Rien n’est publié sans votre accord.
-          </p>
-        </Calque>
-      </ScrollFilm>
+          </>
+        }
+        lien={{ href: "#offres", texte: "Voir les formules et les prix" }}
+        mention="Rien n’est publié sans votre accord."
+        visuel={
+          <Boucle>
+            <Fil tot />
+          </Boucle>
+        }
+      />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Pourquoi on arrête de publier" titre="Trois raisons pour lesquelles on arrête de publier." />
@@ -88,10 +86,9 @@ export default function Communication() {
 
       <section id="prestations" className="v2-conteneur v2-bloc">
         <Entete etiquette="Ce qui est fait pour vous" titre="Ce que vous n’avez plus à faire." />
-        <Illustration
-          src="/illustrations/communication-calendrier.webp"
-          alt="Un bureau vu de dessus : un calendrier du mois garni de photos, un téléphone avec une grille d’images, un objectif."
-        />
+        <Boucle>
+          <Calendrier />
+        </Boucle>
         <Piliers items={PRIS_EN_CHARGE} numerote={false} />
       </section>
 
@@ -106,7 +103,9 @@ export default function Communication() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Un appel, puis un rythme simple chaque mois." />
-        <Etapes items={METHODE} />
+        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+          <Etapes items={METHODE} />
+        </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">

@@ -2,11 +2,12 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Coche } from "@/components/ds/Bouton";
 import { Scene } from "@/components/scroll/Scene";
+import { Clip, Exemple, MarqueExemple, Navigateur } from "./Navigateur";
 import { PasAPas, rang } from "./PasAPas";
 
-// L'illustration de la page Vidéo : une vidéo d'exemple (« votre-video.mp4 ») se fabrique pendant le défilement,
-// du brief aux fichiers livrés. Tout est dessiné en CSS (voir « Page Vidéo » dans globals.css) : aucune image,
-// aucun rush, donc rien qui puisse passer pour une réalisation. Décoratif : le texte de la page dit déjà tout.
+// Les illustrations de la page Vidéo. La vidéo d'exemple (« votre-video.mp4 ») est celle d'une maison à vendre : ses plans
+// sont des photos et deux boucles vidéo générées (Higgsfield), toujours étiquetées « Exemple », jamais présentées comme
+// des réalisations. Le reste est dessiné en CSS (voir « Page Vidéo » dans globals.css). Décoratif : le texte de la page dit déjà tout.
 
 const ordre = (n: number) => ({ "--n": n }) as CSSProperties;
 
@@ -35,6 +36,74 @@ const clip = (x: number, w: number, n: number) => ({ "--x": x, "--w": w, "--n": 
 const ONDE = [3, 7, 5, 9, 4, 8, 6, 9, 3, 7, 5, 8, 4, 6, 9, 5, 7, 3, 8, 6];
 const bord = (sens: number) => ONDE.map((a, k) => `${((k / (ONDE.length - 1)) * 100).toFixed(1)}% ${50 + sens * a * 5}%`);
 const onde = `polygon(${[...bord(-1), ...bord(1).reverse()].join(",")})`;
+
+// Les quatre plans de la vidéo d'exemple, dans l'ordre du montage : la photo, puis son début et sa fin sur la piste.
+// Le dernier finit un peu après 1 : au repos d'une scène pas à pas (tête en bout de piste), il reste le plan à l'image.
+const PLANS: [string, number, number][] = [
+  ["ciel", 0, 0.26],
+  ["facade", 0.26, 0.5],
+  ["cuisine", 0.5, 0.72],
+  ["sejour", 0.72, 1.01],
+];
+const plan = ([nom, de, fin]: (typeof PLANS)[number], n: number) =>
+  ({ ...clip(de, Math.min(fin, 1) - de, n), "--de": de, "--fin": fin, backgroundImage: `url(/exemples/video/${nom}-v.webp)` }) as CSSProperties;
+const MONITEUR = "(max-width: 1080px) 62vw, 34vw";
+
+// Le banc de montage : le moniteur, le chutier et les pistes (voir « Le montage » dans globals.css).
+// boucle : la lecture tourne en boucle (composant Boucle), et les plans tournés en vidéo jouent pour de bon.
+function Banc({ boucle, tot, className = "", style }: { boucle?: boolean; tot?: boolean; className?: string; style?: CSSProperties }) {
+  return (
+    <div className={`v2-montage ${boucle ? "v2-montage--boucle" : ""} ${className}`} style={style}>
+      <div className="v2-montage__moniteur">
+        {PLANS.map(([nom, de], n) => (
+          <span key={nom} style={{ "--de": de } as CSSProperties}>
+            {boucle && (nom === "ciel" || nom === "sejour") ? (
+              <Clip src={`video/${nom}`} sizes={MONITEUR} tot={tot && n === 0} />
+            ) : (
+              <Exemple src={`video/${nom}`} sizes={MONITEUR} />
+            )}
+          </span>
+        ))}
+        <b>Maison familiale avec jardin</b>
+        <small />
+      </div>
+      <div className="v2-montage__chutier">
+        <small>Plans</small>
+        {PLANS.map((p, n) => (
+          <span key={p[0]} className="v2-montage__plan" style={plan(p, n)} />
+        ))}
+      </div>
+      <div className="v2-montage__pistes">
+        <span className="v2-montage__regle" />
+        <p>
+          <small>Titres</small>
+          <i className="v2-montage__titre" style={clip(0.03, 0.2, 4)} />
+        </p>
+        <p className="v2-montage__image">
+          <small>Image</small>
+          {PLANS.map((p, n) => (
+            <i key={p[0]} className="v2-montage__plan" style={plan(p, n)} />
+          ))}
+        </p>
+        <p>
+          <small>Son</small>
+          <i className="v2-montage__son" style={{ ...clip(0, 1, 5), clipPath: onde }} />
+        </p>
+        <span className="v2-montage__tete" />
+      </div>
+    </div>
+  );
+}
+
+// ——— L'ouverture de la page : la vidéo d'exemple en cours de montage, lue en boucle (composant Boucle) ———
+
+export const Regie = ({ tot }: { tot?: boolean }) => (
+  <Navigateur adresse="votre-video.mp4" outils={<MarqueExemple />}>
+    <div aria-hidden="true">
+      <Banc boucle tot={tot} />
+    </div>
+  </Navigateur>
+);
 
 // Les trois fichiers livrés : format, usage, largeur et hauteur.
 const FORMATS = [
@@ -83,43 +152,14 @@ export function Montage({ etapes }: { etapes: ReactNode[][] }) {
       </div>
 
       {/* 3. Production : les plans se posent sur les pistes, puis la tête de lecture parcourt la première version */}
-      <div className="v2-chantier__calque v2-montage" style={rang(2)}>
-        <div className="v2-montage__moniteur">
-          <Plan />
-          <small>Première version</small>
-        </div>
-        <div className="v2-montage__chutier">
-          <small>Plans</small>
-          {[0, 1, 2, 3, 4, 5].map((n) => (
-            <Plan key={n} n={n} />
-          ))}
-        </div>
-        <div className="v2-montage__pistes">
-          <span className="v2-montage__regle" />
-          <p>
-            <small>Titres</small>
-            <i className="v2-montage__titre" style={clip(0.34, 0.3, 3)} />
-          </p>
-          <p>
-            <small>Image</small>
-            <i style={clip(0, 0.3, 0)} />
-            <i style={clip(0.3, 0.34, 1)} />
-            <i style={clip(0.64, 0.36, 2)} />
-          </p>
-          <p>
-            <small>Son</small>
-            <i className="v2-montage__son" style={{ ...clip(0, 1, 4), clipPath: onde }} />
-          </p>
-          <span className="v2-montage__tete" />
-        </div>
-      </div>
+      <Banc className="v2-chantier__calque" style={rang(2)} />
 
       {/* 4. Diffusion : un fichier par usage. Chacun prend une largeur proportionnelle à son format : les trois aperçus ont la même hauteur. */}
       <div className="v2-chantier__calque v2-export" style={rang(3)}>
         {FORMATS.map(({ format, usage, l, h }, n) => (
           <div key={format} style={{ ...ordre(n), flexGrow: l / h }}>
             <span style={{ aspectRatio: `${l} / ${h}` }}>
-              <Plan n={n} />
+              <Exemple src="video/sejour" sizes={MONITEUR} />
             </span>
             <b>{usage}</b>
             <small>{format}</small>
@@ -148,18 +188,18 @@ export function Survol({ className = "" }: { className?: string }) {
   );
 }
 
-// Le visuel de la carte « Drone immobilier » : ce que voit le drone, avec son affichage de vol. L'image est générée
-// (Higgsfield) et étiquetée « Exemple » : ce n'est pas une réalisation. Pendant le défilement (--p de la scène qui
-// contient la carte), le drone prend de l'altitude : l'image recule et le compteur monte. Au repos : l'état final.
+// Le visuel de la carte « Drone immobilier » : ce que voit le drone, avec son affichage de vol. La vidéo est générée
+// (Higgsfield) et étiquetée « Exemple » : ce n'est pas une réalisation. Dans un composant Boucle, elle joue ; sinon seule
+// sa première image est affichée. Pendant le défilement (--p de la scène qui contient la carte), le drone prend de
+// l'altitude : l'image recule et le compteur monte. Au repos : l'état final.
 export function VueDuCiel() {
   return (
-    <figure className="em-media em-media--m v2-ciel">
-      <Image
-        src="/illustrations/video-vue-du-ciel.webp"
-        alt="Exemple de retour vidéo d’un drone : une maison et son jardin vus du ciel, à la tombée du jour."
-        fill
-        sizes="(max-width: 1380px) 92vw, 1300px"
-      />
+    <figure
+      className="em-media em-media--m v2-ciel"
+      role="img"
+      aria-label="Exemple de retour vidéo d’un drone : une maison et son jardin vus du ciel, à la tombée du jour."
+    >
+      <Clip src="video/ciel" sizes="(max-width: 768px) 92vw, 45vw" />
       <figcaption aria-hidden="true">
         <span className="v2-ciel__rec">REC</span>
         <span className="v2-ciel__batterie">86&nbsp;%</span>
@@ -167,8 +207,33 @@ export function VueDuCiel() {
           ALT <b /> m<i />
           18 km/h
         </span>
-        <span className="em-etiquette">Exemple</span>
+        <MarqueExemple />
       </figcaption>
     </figure>
   );
 }
+
+// Le visuel de la carte « Motion design » : une animation et sa ligne de temps. Les formes vont d'une image clé à l'autre
+// pendant que la tête de lecture avance, en boucle (composant Boucle). Tout est dessiné : rien ici n'est une réalisation.
+const CLES: [string, number[]][] = [
+  ["Position", [0, 0.55, 1]],
+  ["Échelle", [0.2, 0.8]],
+  ["Opacité", [0, 0.35]],
+];
+
+export const ImagesCles = () => (
+  <figure className="em-media em-media--m v2-cles" aria-hidden="true">
+    <Plan />
+    <figcaption>
+      {CLES.map(([nom, temps]) => (
+        <p key={nom}>
+          <small>{nom}</small>
+          {temps.map((x) => (
+            <i key={x} style={{ "--x": x } as CSSProperties} />
+          ))}
+        </p>
+      ))}
+      <span className="v2-cles__tete" />
+    </figcaption>
+  </figure>
+);

@@ -1,6 +1,6 @@
 import type { CSSProperties, ReactNode } from "react";
 import { Scene } from "@/components/scroll/Scene";
-import { Navigateur } from "./Navigateur";
+import { MarqueExemple, Navigateur } from "./Navigateur";
 
 // Une scène « pas à pas » : la liste des étapes à gauche, une fenêtre à droite. Pendant le défilement, la scène reste
 // à l'écran et montre une étape à la fois : son texte, et le calque de même rang dans la fenêtre.
@@ -32,7 +32,7 @@ export function PasAPas({ etapes, adresse, className = "", children }: Props) {
           </ol>
           <div className="v2-chantier__jalons" aria-hidden="true" />
         </div>
-        <Navigateur className="v2-chantier__ecran" adresse={adresse}>
+        <Navigateur className="v2-chantier__ecran" adresse={adresse} outils={<MarqueExemple />}>
           <div aria-hidden="true">{children}</div>
         </Navigateur>
       </div>

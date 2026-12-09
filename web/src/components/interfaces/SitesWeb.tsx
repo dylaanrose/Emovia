@@ -1,10 +1,11 @@
 import type { CSSProperties } from "react";
 import { Coche } from "@/components/ds/Bouton";
-import { Capture, Navigateur } from "./Navigateur";
+import { Capture, Exemple, MarqueExemple, Navigateur } from "./Navigateur";
 import { PasAPas, rang } from "./PasAPas";
 
-// Les illustrations de la page Sites web. Elles montrent un site d'exemple (« votre-site.fr ») et les vraies
-// captures des sites réalisés. Elles sont décoratives : le texte de la page dit déjà tout, d'où aria-hidden.
+// Les illustrations de la page Sites web. Elles montrent un site d'exemple (« votre-site.fr », celui d'un ébéniste,
+// avec des photos générées) et les vraies captures des sites réalisés. Elles sont décoratives : le texte de la page
+// dit déjà tout, d'où aria-hidden.
 
 const icone = { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
 const Cadenas = () => (
@@ -26,34 +27,68 @@ const Telephone = () => (
   </svg>
 );
 
+// vient(a) : dans une boucle, l'élément (classe v2-vient) revient à ce moment du tour, de 0 à 1.
+const vient = (a: number) => ({ "--a": a }) as CSSProperties;
+
 const MenuSite = () => (
-  <div className="v2-site__nav">
+  <div className="v2-site__nav v2-vient" style={vient(0.05)}>
     <b>Votre logo</b>
-    <span>Services</span>
     <span>Réalisations</span>
+    <span>Atelier</span>
     <span>Contact</span>
   </div>
 );
 
+const REALISATIONS = ["table", "bibliotheque", "escalier"];
+const PETITE = "(max-width: 1080px) 30vw, 17vw";
+
 // La page d'accueil du site d'exemple. filaire : la même page en maquette filaire (mêmes blocs, sans contenu).
-function SiteExemple({ filaire }: { filaire?: boolean }) {
+// complet : avec ses trois réalisations, pour l'ouverture de la page. tot : la photo se charge sans attendre.
+function SiteExemple({ filaire, complet, tot }: { filaire?: boolean; complet?: boolean; tot?: boolean }) {
   return (
     <div className={filaire ? "v2-site v2-site--filaire" : "v2-site"} data-theme={filaire ? undefined : "jour"}>
       <MenuSite />
       <div className="v2-site__texte">
-        <strong>Votre métier, votre ville.</strong>
-        <p>Ce que vous faites, et pour qui.</p>
-        <i>Demander un devis</i>
+        <strong className="v2-vient" style={vient(0.2)}>
+          Meubles sur mesure.
+        </strong>
+        <p className="v2-vient" style={vient(0.26)}>
+          Tables, bibliothèques, escaliers&nbsp;: dessinés et fabriqués à l’atelier.
+        </p>
+        <i className="v2-vient" style={vient(0.32)}>
+          Demander un devis
+        </i>
       </div>
-      <div className="v2-site__image">{!filaire && <Capture nom="ceremonia" decor />}</div>
+      <div className="v2-site__image v2-vient" style={vient(0.12)}>
+        {!filaire && <Exemple src="sites-web/atelier" sizes="(max-width: 1080px) 42vw, 25vw" tot={tot} />}
+      </div>
+      {complet && (
+        <div className="v2-site__reas">
+          {REALISATIONS.map((nom, n) => (
+            <span key={nom} className="v2-vient" style={vient(0.42 + n * 0.05)}>
+              <Exemple src={`sites-web/${nom}`} sizes={PETITE} />
+            </span>
+          ))}
+        </div>
+      )}
     </div>
   );
 }
 
+// ——— L'ouverture de la page : le site d'exemple se monte, en boucle (composant Boucle) ———
+
+export const SiteArtisan = ({ tot }: { tot?: boolean }) => (
+  <Navigateur adresse="votre-site.fr" outils={<MarqueExemple />}>
+    <div aria-hidden="true">
+      <SiteExemple complet tot={tot} />
+    </div>
+  </Navigateur>
+);
+
 // ——— Un bon site fait trois choses : trois pages du site d'exemple ———
 
 export const FenetreAccueil = () => (
-  <Navigateur adresse="votre-site.fr">
+  <Navigateur adresse="votre-site.fr" outils={<MarqueExemple />}>
     <div aria-hidden="true">
       <SiteExemple />
     </div>
@@ -61,28 +96,22 @@ export const FenetreAccueil = () => (
 );
 
 export const FenetreRealisations = () => (
-  <Navigateur adresse="votre-site.fr/realisations">
-    <div className="v2-site v2-site--pleine" data-theme="jour">
-      <div aria-hidden="true" style={{ display: "contents" }}>
-        <MenuSite />
-      </div>
+  <Navigateur adresse="votre-site.fr/realisations" outils={<MarqueExemple />}>
+    <div className="v2-site v2-site--pleine" data-theme="jour" aria-hidden="true">
+      <MenuSite />
       <div className="v2-galerie">
-        <span>
-          <Capture nom="ceremonia" sizes="(max-width: 768px) 55vw, 16vw" />
-        </span>
-        <span>
-          <Capture nom="fitbyval" sizes="(max-width: 768px) 35vw, 10vw" />
-        </span>
-        <span>
-          <Capture nom="eclipsia" sizes="(max-width: 768px) 35vw, 10vw" />
-        </span>
+        {REALISATIONS.map((nom) => (
+          <span key={nom}>
+            <Exemple src={`sites-web/${nom}`} sizes={PETITE} />
+          </span>
+        ))}
       </div>
     </div>
   </Navigateur>
 );
 
 export const FenetreContact = () => (
-  <Navigateur adresse="votre-site.fr/contact">
+  <Navigateur adresse="votre-site.fr/contact" outils={<MarqueExemple />}>
     <div className="v2-site v2-site--pleine" data-theme="jour" aria-hidden="true">
       <MenuSite />
       <div className="v2-site__texte">
@@ -145,11 +174,11 @@ export const Parcours = () => (
 const CODE = [
   "<header>",
   '  <a href="/">Votre logo</a>',
-  "  <nav>Services · Réalisations · Contact</nav>",
+  "  <nav>Réalisations · Atelier · Contact</nav>",
   "</header>",
   "<main>",
-  "  <h1>Votre métier, votre ville.</h1>",
-  "  <p>Ce que vous faites, et pour qui.</p>",
+  "  <h1>Meubles sur mesure.</h1>",
+  "  <p>Tables, bibliothèques, escaliers…</p>",
   '  <a class="bouton">Demander un devis</a>',
   '  <img src="atelier.webp" alt="">',
   "</main>",
@@ -179,14 +208,14 @@ export function Chantier({ etapes }: { etapes: string[][] }) {
           </p>
         </div>
         <div>
-          <Capture nom="ceremonia" decor sizes="20vw" />
+          <Exemple src="sites-web/atelier" sizes={PETITE} />
         </div>
         <div>
           <b>Aa</b>
           <small>Unbounded · titres</small>
         </div>
         <div>
-          <Capture nom="fitbyval" decor sizes="20vw" />
+          <Exemple src="sites-web/table" sizes={PETITE} />
         </div>
         <div>
           <b style={{ fontFamily: "var(--font-texte)" }}>Aa</b>
@@ -235,11 +264,11 @@ export function Chantier({ etapes }: { etapes: string[][] }) {
 
       {/* 5. Référencement : la page dans les résultats, et sa note de performance */}
       <div className="v2-chantier__calque v2-recherche" data-theme="jour" style={rang(4)}>
-        <p className="v2-recherche__champ">votre métier votre ville</p>
+        <p className="v2-recherche__champ">meubles sur mesure alsace</p>
         <div className="v2-recherche__resultat">
           <small>votre-site.fr</small>
-          <strong>Votre métier à Votre ville</strong>
-          <span>Ce que vous faites, pour qui, et comment vous joindre : services, réalisations, devis.</span>
+          <strong>Meubles sur mesure en Alsace</strong>
+          <span>Tables, bibliothèques, escaliers&nbsp;: les réalisations, l’atelier, et un devis en quelques clics.</span>
         </div>
         <div className="v2-jauge">
           <svg viewBox="0 0 36 36">
@@ -248,7 +277,6 @@ export function Chantier({ etapes }: { etapes: string[][] }) {
           </svg>
           <b>98</b>
           <small>Performance</small>
-          <span className="em-etiquette">Exemple</span>
         </div>
         <div className="v2-recherche__suivant" />
         <div className="v2-recherche__suivant" />

@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
-import { BoutonAppel } from "@/components/ds/Bouton";
-import { Etapes, Faq, Illustration, Piliers, Solutions } from "@/components/ds/Blocs";
+import { Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { Demande, Taches } from "@/components/interfaces/Automatisation";
+import { Boucle } from "@/components/interfaces/Boucle";
 import { Offres } from "@/components/offres/Offres";
-import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
+import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
 
 const prixMin = euros(minimum(["ia"]));
@@ -65,32 +67,23 @@ const FAQ = [
 export default function AutomatisationIA() {
   return (
     <>
-      <ScrollFilm
-        dossier="/films/ia-v1"
-        images={158}
-        alt="Une puce électronique sur son circuit imprimé ; des pistes de cuivre s’allument en ambre autour d’elle."
-      >
-        <Calque de={-1} a={0.18}>
-          <p className="em-etiquette em-etiquette--image">Automatisation IA</p>
-          <h1 className="em-affichage">Votre temps vaut mieux que la saisie et les relances.</h1>
-          <p className="em-chapeau">
+      <Ouverture
+        etiquette="Automatisation IA"
+        titre="Votre temps vaut mieux que la saisie et les relances."
+        chapeau={
+          <>
             Emovia repère ce qui peut être automatisé dans votre quotidien, le met en place et forme votre équipe. Diagnostic compris, à partir
             de {prixMin}.
-          </p>
-          <div className="em-ouverture__actions max-md:hidden">
-            <BoutonAppel />
-            <a className="em-btn em-btn--secondaire em-btn--simple" href="#offres">
-              Voir les formules et les prix
-            </a>
-          </div>
-        </Calque>
-        {/* Plus tard que sur les autres pages : entre 0,55 et 0,68 le film traverse un passage très clair où le texte ne se lit pas. */}
-        <Calque de={0.7} a={0.94} centre>
-          <p className="em-titre-2" style={{ maxWidth: "24ch", textWrap: "balance" }}>
-            Vous choisissez ce qui part seul et ce qui attend votre accord.
-          </p>
-        </Calque>
-      </ScrollFilm>
+          </>
+        }
+        lien={{ href: "#offres", texte: "Voir les formules et les prix" }}
+        mention="Vous choisissez ce qui part seul et ce qui attend votre accord."
+        visuel={
+          <Boucle>
+            <Demande tot />
+          </Boucle>
+        }
+      />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Trois situations" titre="Trois situations que vous connaissez." />
@@ -99,10 +92,9 @@ export default function AutomatisationIA() {
 
       <section id="prestations" className="v2-conteneur v2-bloc">
         <Entete etiquette="Vous gardez la main" titre="L’IA prépare. Vous décidez." />
-        <Illustration
-          src="/illustrations/ia-parcours.webp"
-          alt="Un ordinateur portable sur un bureau : à l’écran, un parcours d’automatisation en cinq étapes reliées, dont une en ambre."
-        />
+        <Boucle>
+          <Taches />
+        </Boucle>
         <Piliers items={MAIN} numerote={false} />
       </section>
 
@@ -117,7 +109,9 @@ export default function AutomatisationIA() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
-        <Etapes items={METHODE} />
+        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+          <Etapes items={METHODE} />
+        </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">

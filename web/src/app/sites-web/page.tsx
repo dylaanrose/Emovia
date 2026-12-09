@@ -1,12 +1,20 @@
 import type { Metadata } from "next";
-import { CartePrestation, Etapes, Faq, Illustration, Piliers, Solutions } from "@/components/ds/Blocs";
-import { BoutonAppel } from "@/components/ds/Bouton";
+import { CartePrestation, Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
-import { Chantier, FenetreAccueil, FenetreContact, FenetreRealisations, Parcours, Redimensionnement } from "@/components/interfaces/SitesWeb";
+import { Boucle } from "@/components/interfaces/Boucle";
+import {
+  Chantier,
+  FenetreAccueil,
+  FenetreContact,
+  FenetreRealisations,
+  Parcours,
+  Redimensionnement,
+  SiteArtisan,
+} from "@/components/interfaces/SitesWeb";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
-import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
 import { OFFRES } from "@/data/offres";
 import { LIEN_APPEL } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
@@ -108,37 +116,26 @@ const FAQ = [
   ],
 ];
 
-// Page pilote. Le film d'ouverture (v1) est généré : sources dans films-src/sites-web, découpe par scripts/extraire-film.sh.
 export default function SitesWeb() {
   return (
     <>
-      <ScrollFilm
-        dossier="/films/sites-web-v2"
-        images={158}
-        alt="Un ordinateur portable ouvert dans la pénombre ; les éléments d’un site, en blocs de verre, se détachent de son écran."
-      >
-        <Calque de={-1} a={0.18}>
-          <p className="em-etiquette em-etiquette--image">Sites web et tunnels de vente</p>
-          <h1 className="em-affichage">Un site à la hauteur de votre travail.</h1>
-          <p className="em-chapeau" style={{ color: "var(--encre)" }}>
+      <Ouverture
+        etiquette="Sites web et tunnels de vente"
+        titre="Un site à la hauteur de votre travail."
+        chapeau={
+          <>
             Site vitrine ou tunnel de vente, conçu pour votre activité. Image de marque, maquette, développement, mise en ligne et
             référencement&nbsp;: tout est compris, à partir de {prixMin}.
-          </p>
-          {/* Sur mobile, la barre du bas porte déjà le bouton d'appel : ces deux boutons laissent la place à l'image. */}
-          <div className="em-ouverture__actions max-md:hidden">
-            <BoutonAppel />
-            <a className="em-btn em-btn--secondaire em-btn--simple" href="#offres">
-              Voir les offres et les prix
-            </a>
-          </div>
-        </Calque>
-        {/* Tard dans le film : avant 0,74 la caméra traverse une grande photo claire où le texte ne se lit pas. */}
-        <Calque de={0.74} a={0.96} centre>
-          <p className="em-titre-2" style={{ maxWidth: "24ch", textWrap: "balance" }}>
-            Vous avez déjà un site&nbsp;? Son audit est offert, avec un compte rendu sous 48&nbsp;h.
-          </p>
-        </Calque>
-      </ScrollFilm>
+          </>
+        }
+        lien={{ href: "#offres", texte: "Voir les offres et les prix" }}
+        mention={<>Vous avez déjà un site&nbsp;? Son audit est offert, avec un compte rendu sous 48&nbsp;h.</>}
+        visuel={
+          <Boucle>
+            <SiteArtisan tot />
+          </Boucle>
+        }
+      />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Ce que votre site doit faire" titre="Un bon site fait trois choses." />
@@ -180,11 +177,9 @@ export default function SitesWeb() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
-        <Illustration
-          src="/illustrations/sites-web-methode.webp"
-          alt="Un bureau vu de dessus : un carnet de croquis de pages web, un nuancier bleu-noir et ambre, un ordinateur."
-        />
-        <Etapes items={METHODE} />
+        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+          <Etapes items={METHODE} />
+        </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">

@@ -17,11 +17,11 @@ function pilule(x: number, y: number, w: number, h: number, t: number) {
 export function tracerLogo(etirement = 1.7) {
   const k = Math.max(1, etirement);
   let x = -G[0].l;
-  let creux = { d: "", cx: 0, cy: 0 }; // le trou du o et son centre, pour le portail de l'accueil
+  let o = { x: 0, y: ASC - O.haut, l: 0, h: O.h, t: O.t }; // la pilule du o (position, largeur, hauteur, épaisseur), pour l'animer
   const traces = G.map((g) => {
     if (g.n === "o") {
       const [bord, d] = pilule(x + g.l, ASC - O.haut, O.h * k, O.h, O.t);
-      creux = { d, cx: x + g.l + (O.h * k) / 2, cy: ASC - O.haut + O.h / 2 };
+      o = { ...o, x: x + g.l, l: O.h * k };
       x += g.l + O.h * k + g.r + APPROCHE;
       return { n: g.n, d: bord + d, transform: undefined };
     }
@@ -29,5 +29,5 @@ export function tracerLogo(etirement = 1.7) {
     x += g.a + APPROCHE;
     return { n: g.n, d: g.d, transform };
   });
-  return { viewBox: `0 0 ${n(x - APPROCHE - G[G.length - 1].r)} ${ASC + DESC}`, traces, creux };
+  return { viewBox: `0 0 ${n(x - APPROCHE - G[G.length - 1].r)} ${ASC + DESC}`, traces, o };
 }

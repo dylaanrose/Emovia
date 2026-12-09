@@ -13,7 +13,10 @@ export default function MentionsLegales() {
   return (
     <>
       <article className="v2-conteneur flex flex-col gap-12">
-        <h1 className="em-titre-1">Mentions légales</h1>
+        <header className="v2-ouverture">
+          <p className="em-etiquette">Informations légales</p>
+          <h1 className="v2-ouverture__titre">Mentions légales</h1>
+        </header>
 
         <section className="flex flex-col gap-3">
           <h2 className="em-titre-3">Éditeur du site</h2>

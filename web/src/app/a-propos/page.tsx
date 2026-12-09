@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
-import { BoutonAppel, Fleche } from "@/components/ds/Bouton";
+import { Fleche } from "@/components/ds/Bouton";
 import { Entete } from "@/components/ds/Entete";
 import { Logo } from "@/components/ds/Logo";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { Boucle } from "@/components/interfaces/Boucle";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -25,25 +27,33 @@ const EXPERTISES = [
   { href: "/automatisation-ia", nom: "Automatisation IA", texte: "Les tâches répétitives confiées à des outils d’IA." },
 ];
 
+// Le o d'Emovia : un rond qui s'étire en pilule, puis revient, en boucle (voir .v2-rond dans globals.css). Au repos : étiré.
+const Rond = () => (
+  <figure className="v2-rond">
+    <Boucle>
+      <div className="v2-cadre" aria-hidden="true">
+        <i />
+      </div>
+    </Boucle>
+    <figcaption className="em-legende">Le o d’Emovia&nbsp;: un rond qui s’étire.</figcaption>
+  </figure>
+);
+
 export default function APropos() {
   return (
     <>
-      <section className="v2-conteneur flex flex-col items-start gap-8">
-        <p className="em-etiquette">À propos</p>
-        <h1 className="em-affichage" style={{ maxWidth: "16ch" }}>
-          Une agence, un interlocuteur, quatre expertises.
-        </h1>
-        <p className="em-chapeau">
-          Emovia Agency accompagne les entreprises dans leur présence digitale&nbsp;: sites web, vidéo, communication digitale et
-          automatisation IA.
-        </p>
-        <div className="em-ouverture__actions">
-          <BoutonAppel />
-          <a className="em-btn em-btn--secondaire em-btn--simple" href="#expertises">
-            Voir les expertises
-          </a>
-        </div>
-      </section>
+      <Ouverture
+        etiquette="À propos"
+        titre="Une agence, un interlocuteur, quatre expertises."
+        chapeau={
+          <>
+            Emovia Agency accompagne les entreprises dans leur présence digitale&nbsp;: sites web, vidéo, communication digitale et
+            automatisation IA.
+          </>
+        }
+        lien={{ href: "#expertises", texte: "Voir les expertises" }}
+        visuel={<Rond />}
+      />
 
       <section className="v2-conteneur v2-bloc">
         <div className="em-equipe">

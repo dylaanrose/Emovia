@@ -1,12 +1,12 @@
 import type { Metadata } from "next";
-import { BoutonAppel } from "@/components/ds/Bouton";
-import { CartePrestation, Faq, Illustration, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
+import { CartePrestation, Faq, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
-import { Montage, Survol, VueDuCiel } from "@/components/interfaces/Video";
+import { Boucle } from "@/components/interfaces/Boucle";
+import { ImagesCles, Montage, Regie, Survol, VueDuCiel } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
-import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
 import { combinaison, euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
@@ -24,7 +24,7 @@ const SITUATIONS = [
   { titre: "Votre lieu se raconte mal en photo.", texte: "Un tournage au drone montre l’ensemble : un bâtiment, un chantier, un domaine, un stade." },
 ];
 
-// Images générées (Higgsfield) : l'outil pour le motion design, un exemple de vue du ciel étiqueté « Exemple » pour le drone. Aucune n'est une réalisation.
+// Motion design : une animation dessinée en CSS. Drone : une vue du ciel générée (Higgsfield), étiquetée « Exemple ». Aucune n'est une réalisation.
 const PRESTATIONS: Prestation[] = [
   {
     nom: "Motion design",
@@ -32,11 +32,9 @@ const PRESTATIONS: Prestation[] = [
     points: ["Une idée par vidéo, dite simplement", "À vos couleurs, avec votre ton", "Sous-titrée, lisible sans le son"],
     choix: "Pour un service, une méthode, une offre nouvelle.",
     visuel: (
-      <Illustration
-        src="/illustrations/video-motion.webp"
-        alt="Un poste de motion design : à l’écran, des formes animées et une ligne de temps avec ses images clés."
-        className="em-media--m"
-      />
+      <Boucle>
+        <ImagesCles />
+      </Boucle>
     ),
   },
   {
@@ -44,7 +42,11 @@ const PRESTATIONS: Prestation[] = [
     pour: "Pour donner envie de visiter.",
     points: ["Photos et vidéo, au sol et vues du ciel", "Tout est retouché et monté, prêt à publier", "Format portrait et format paysage pour vos réseaux"],
     choix: "Pour une annonce qui se remarque et un mandat qui se signe.",
-    visuel: <VueDuCiel />,
+    visuel: (
+      <Boucle>
+        <VueDuCiel />
+      </Boucle>
+    ),
   },
 ];
 
@@ -75,31 +77,23 @@ const FAQ = [
 export default function Video() {
   return (
     <>
-      <ScrollFilm
-        dossier="/films/video-v1"
-        images={158}
-        alt="Un appareil photo dans la pénombre ; au fond de son objectif, le diaphragme laisse passer une lueur ambrée."
-      >
-        <Calque de={-1} a={0.18}>
-          <p className="em-etiquette em-etiquette--image">Motion design et drone</p>
-          <h1 className="em-affichage">Ce que vous faites mérite d’être vu.</h1>
-          <p className="em-chapeau">
+      <Ouverture
+        etiquette="Motion design et drone"
+        titre="Ce que vous faites mérite d’être vu."
+        chapeau={
+          <>
             Une vidéo animée pour expliquer votre offre, un tournage au drone pour vendre un bien. Tout est compris, du scénario aux formats
             pour vos réseaux, à partir de {prixMin}.
-          </p>
-          <div className="em-ouverture__actions max-md:hidden">
-            <BoutonAppel />
-            <a className="em-btn em-btn--secondaire em-btn--simple" href="#offres">
-              Voir les offres et les prix
-            </a>
-          </div>
-        </Calque>
-        <Calque de={0.5} a={0.84} centre>
-          <p className="em-titre-2" style={{ maxWidth: "22ch", textWrap: "balance" }}>
-            Expliquer ce qui ne se filme pas. Donner envie de visiter.
-          </p>
-        </Calque>
-      </ScrollFilm>
+          </>
+        }
+        lien={{ href: "#offres", texte: "Voir les offres et les prix" }}
+        mention="Expliquer ce qui ne se filme pas. Donner envie de visiter."
+        visuel={
+          <Boucle className="v2-boucle--lecture">
+            <Regie tot />
+          </Boucle>
+        }
+      />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Trois situations" titre="Trois situations où une vidéo fait la différence." />

@@ -1,4 +1,3 @@
-import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { typo } from "@/lib/typo";
@@ -95,14 +94,5 @@ export function Faq({ items }: { items: string[][] }) {
         </details>
       ))}
     </div>
-  );
-}
-
-// Une image générée (Higgsfield) qui illustre une section : une ambiance, jamais une réalisation.
-export function Illustration({ src, alt, className = "aspect-[16/10] md:aspect-[21/9]" }: { src: string; alt: string; className?: string }) {
-  return (
-    <figure className={`em-media ${className}`}>
-      <Image src={src} alt={alt} fill sizes="(max-width: 1380px) 92vw, 1300px" />
-    </figure>
   );
 }

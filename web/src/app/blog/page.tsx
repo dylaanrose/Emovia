@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { typo } from "@/lib/typo";
 
@@ -25,12 +26,12 @@ const ARTICLES: { cat: Categorie; titre: string; texte: string }[] = [
 export default function Blog() {
   return (
     <>
-      <section className="v2-conteneur flex flex-col items-start gap-8">
-        <p className="em-etiquette">Blog</p>
-        <h1 className="em-affichage">Le blog d’Emovia.</h1>
-        <p className="em-chapeau">Des articles sur les sites web, la vidéo, la communication digitale et l’automatisation IA.</p>
-        <p className="em-etiquette em-etiquette--etat">Articles d’exemple, titres et textes à remplacer</p>
-      </section>
+      <Ouverture
+        etiquette="Blog"
+        titre="Le blog d’Emovia."
+        chapeau="Des articles sur les sites web, la vidéo, la communication digitale et l’automatisation IA."
+        mention={<span className="em-etiquette em-etiquette--etat">Articles d’exemple, titres et textes à remplacer</span>}
+      />
 
       <section className="v2-conteneur v2-bloc v2-blog">
         <fieldset className="em-choix-groupe">
@@ -50,7 +51,7 @@ export default function Blog() {
           {ARTICLES.map((a) => (
             <article key={a.titre} data-cat={a.cat} className="em-pilier min-h-0">
               <span className="em-etiquette mb-8 self-start">{CATEGORIES[a.cat]}</span>
-              <h3 className="em-titre-3">{typo(a.titre)}</h3>
+              <h2 className="em-titre-3">{typo(a.titre)}</h2>
               <p className="em-corps-s">{typo(a.texte)}</p>
             </article>
           ))}

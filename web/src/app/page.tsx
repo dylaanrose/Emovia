@@ -1,25 +1,25 @@
 import Image from "next/image";
 import Link from "next/link";
+import type { ReactNode } from "react";
 import { BoutonAppel, Coche, Fleche } from "@/components/ds/Bouton";
-import { Etapes, Faq, Illustration, Piliers } from "@/components/ds/Blocs";
+import { Etapes, Faq, Piliers } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
+import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { Demande } from "@/components/interfaces/Automatisation";
+import { Fil } from "@/components/interfaces/Communication";
 import { Capture, Navigateur } from "@/components/interfaces/Navigateur";
-import { Portail } from "@/components/scroll/Portail";
+import { SiteArtisan } from "@/components/interfaces/SitesWeb";
+import { Regie } from "@/components/interfaces/Video";
 import { Scene } from "@/components/scroll/Scene";
-import { Calque, ScrollFilm } from "@/components/scroll/ScrollFilm";
 import type { CleSerie } from "@/data/offres";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
-// Accueil. On entre par le o du logo (composant Portail), qui s'ouvre sur le film de l'atelier : la caméra longe
-// le bureau et passe devant un objet par expertise. Les textes viennent de la V1.
+// Accueil. Le nom en grand ouvre la page (composant Ouverture). Les textes viennent de la V1.
 
-// `image` est la première image du film de la page : la carte montre l'objet par lequel on y entre.
-// `de` et `a` : le moment du film de l'accueil où la caméra passe devant cet objet.
-// Relevés sur le film : la puce sort du cadre vers l'image 36, le téléphone vers la 58, l'appareil photo vers la 83,
-// l'ordinateur vers la 118 (une image f correspond à p = 0,14 + (f - 1) × 0,86 / 157).
-type Expertise = { href: string; nom: string; series: CleSerie[]; periode?: string; accroche: string; texte: string; image: string; de: number; a: number };
+// `visuel` : l'illustration qui ouvre la page du service, ici en miniature et à l'arrêt (sans composant Boucle).
+type Expertise = { href: string; nom: string; series: CleSerie[]; periode?: string; accroche: string; texte: string; visuel: ReactNode };
 
 const EXPERTISES: Expertise[] = [
   {
@@ -28,9 +28,7 @@ const EXPERTISES: Expertise[] = [
     series: ["vitrine", "tunnel"],
     accroche: "Un site à la hauteur de votre travail.",
     texte: "Site vitrine et tunnel de vente. Image de marque, maquette, mise en ligne et référencement compris.",
-    image: "/films/sites-web-v2/0001.webp",
-    de: 0.59,
-    a: 0.78,
+    visuel: <SiteArtisan />,
   },
   {
     href: "/video",
@@ -38,9 +36,7 @@ const EXPERTISES: Expertise[] = [
     series: ["motion", "drone"],
     accroche: "Ce que vous faites mérite d’être vu.",
     texte: "Vidéo animée et drone immobilier. Montage et formats pour vos réseaux compris.",
-    image: "/films/video-v1/0001.webp",
-    de: 0.45,
-    a: 0.59,
+    visuel: <Regie />,
   },
   {
     href: "/communication",
@@ -49,9 +45,7 @@ const EXPERTISES: Expertise[] = [
     periode: "par mois",
     accroche: "Votre savoir-faire, visible chaque semaine.",
     texte: "Vos publications créées et diffusées sur tous vos réseaux. Audit de votre présence compris.",
-    image: "/films/communication-v1/0001.webp",
-    de: 0.33,
-    a: 0.45,
+    visuel: <Fil />,
   },
   {
     href: "/automatisation-ia",
@@ -59,9 +53,7 @@ const EXPERTISES: Expertise[] = [
     series: ["ia"],
     accroche: "Votre temps vaut mieux que la saisie et les relances.",
     texte: "Demandes, relances et saisie prises en charge. Diagnostic et prise en main compris.",
-    image: "/films/ia-v1/0001.webp",
-    de: 0.19,
-    a: 0.33,
+    visuel: <Demande />,
   },
 ];
 
@@ -123,50 +115,19 @@ const FAQ = [
 export default function Accueil() {
   return (
     <>
-      <ScrollFilm
-        className="v2-film--accueil"
-        dossier="/films/accueil-v1"
-        images={158}
-        longueur={400}
-        depart={0.14}
-        alt="Un bureau dans la pénombre : une puce électronique, un téléphone, un appareil photo et un ordinateur portable, éclairés d’ambre."
-      >
-        <Portail />
-        {/* Le titre s'efface avant que le logo, en grossissant, n'arrive sur lui. */}
-        <Calque de={-1} a={0.055} className="v2-film__calque--titre">
-          <h1 className="em-affichage">Votre travail mérite d’être vu, compris et choisi.</h1>
-          <p className="em-chapeau">
+      <Ouverture
+        logo
+        etiquette="Emovia Agency"
+        titre="Votre travail mérite d’être vu, compris et choisi."
+        chapeau={
+          <>
             Sites web, vidéo, communication et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés, à
             partir de {euros(minimum())}.
-          </p>
-          <div className="em-ouverture__actions max-md:hidden">
-            <BoutonAppel />
-            <a className="em-btn em-btn--secondaire em-btn--simple" href="#services">
-              Voir les expertises et les prix
-            </a>
-          </div>
-          <p className="em-legende max-md:hidden">Pour les artisans, commerces, indépendants, agences immobilières et clubs sportifs.</p>
-        </Calque>
-        {/* Un calque par objet, au moment où la caméra passe devant. Sans mode film, la section Expertises suffit : ils ne sont pas affichés. */}
-        {EXPERTISES.map((e) => (
-          <Calque key={e.href} de={e.de} a={e.a} className="v2-film__calque--film">
-            <p className="em-etiquette em-etiquette--image">{e.nom}</p>
-            <p className="em-titre-1">{e.accroche}</p>
-            <p className="em-chapeau">À partir de {prix(e)}</p>
-            <Link className="em-btn em-btn--secondaire" href={e.href} aria-label={`Entrer : ${e.nom}`}>
-              Entrer
-              <span className="em-btn__puce">
-                <Fleche />
-              </span>
-            </Link>
-          </Calque>
-        ))}
-        <Calque de={0.81} a={0.97} centre className="v2-film__calque--film">
-          <p className="em-titre-2" style={{ maxWidth: "20ch", textWrap: "balance" }}>
-            Quatre expertises, une seule agence.
-          </p>
-        </Calque>
-      </ScrollFilm>
+          </>
+        }
+        lien={{ href: "#services", texte: "Voir les expertises et les prix" }}
+        mention="Pour les artisans, commerces, indépendants, agences immobilières et clubs sportifs."
+      />
 
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="Engagements" titre="Trois engagements, dès le premier appel." />
@@ -180,7 +141,7 @@ export default function Accueil() {
         <div className="em-services">
           {EXPERTISES.map((e) => (
             <Link key={e.href} className="em-service" href={e.href}>
-              <Illustration src={e.image} alt="" className="em-media--m" />
+              {e.visuel}
               <div className="em-service__corps">
                 <h3 className="em-titre-2">{e.nom}</h3>
                 <p className="em-legende">À partir de {prix(e)}</p>
