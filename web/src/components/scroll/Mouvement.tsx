@@ -6,7 +6,7 @@ import { useEffect } from "react";
 // Deux gestes communs à toutes les pages, posés une fois dans la mise en page.
 // – Apparition : un bloc qui est sous l'écran à l'arrivée attend, invisible, puis entre en montant quand il y arrive ;
 //   les voisins d'une même rangée se suivent, le titre d'un en-tête entre mot à mot (les .v2-mot du composant Entete),
-//   et le grand anneau du bandeau de contact glisse en place derrière son texte.
+//   et le grand anneau du bandeau de contact se resserre autour de son texte.
 //   Ce qui est déjà à l'écran ne bouge pas. Sans JavaScript ou en mouvement réduit, rien n'est masqué.
 //   Tout passe par des animations du navigateur, mises en pause puis jouées : aucun attribut n'est posé sur la page,
 //   React ne voit donc aucune différence avec ce que le serveur a rendu.
@@ -18,7 +18,7 @@ const CARTES = ".em-service, .em-pilier, .em-offre, .em-etape, .em-solution";
 const COURBE = "cubic-bezier(0.22, 1, 0.36, 1)"; // --courbe, la seule courbe du site
 const ENTRE: Keyframe[] = [{ opacity: 0, translate: "0 28px" }, {}];
 const MOT: Keyframe[] = [{ opacity: 0, translate: "0 0.45em", filter: "blur(8px)" }, {}];
-const ANNEAU: Keyframe[] = [{ opacity: 0, translate: "30% 0" }, {}];
+const ANNEAU: Keyframe[] = [{ opacity: 0, scale: "1.12" }, {}];
 
 // L'animation d'entrée d'un élément, arrêtée sur sa première image : l'élément reste invisible jusqu'à play().
 function attend(el: Element, images: Keyframe[], delay: number, duration = 720) {

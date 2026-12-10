@@ -120,7 +120,6 @@ export default function SitesWeb() {
   return (
     <>
       <Ouverture
-        etiquette="Sites web et tunnels de vente"
         titre="Un site à la hauteur de votre travail."
         chapeau={
           <>
@@ -138,12 +137,12 @@ export default function SitesWeb() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Ce que votre site doit faire" titre="Un bon site fait trois choses." />
+        <Entete titre="Un bon site fait trois choses." />
         <Piliers items={BENEFICES} />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Site vitrine ou tunnel de vente" titre={typo("Site vitrine ou tunnel de vente : lequel vous faut-il ?")} />
+        <Entete titre={typo("Site vitrine ou tunnel de vente : lequel vous faut-il ?")} />
         <Scene className="v2-deux">
           {PRESTATIONS.map((p) => (
             <CartePrestation key={p.nom} {...p} />
@@ -152,13 +151,13 @@ export default function SitesWeb() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Ce que comprend un site Emovia" titre="Cinq étapes comprises dans chaque site." />
+        <Entete titre="Cinq étapes comprises dans chaque site." />
         <Chantier etapes={ETAPES.map(([titre, texte]) => [titre, typo(texte)])} />
       </section>
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete etiquette="Offres et prix" titre="Des prix annoncés avant le premier appel.">
+          <Entete titre="Des prix annoncés avant le premier appel.">
             Les trois formules suivent les mêmes cinq étapes. Ce qui change, c’est la profondeur de chacune. Le devis final dépend du nombre de
             pages et des contenus à créer.
           </Entete>
@@ -176,14 +175,14 @@ export default function SitesWeb() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
+        <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
         <Scene className="v2-fil" debut="top 80%" fin="top 30%">
           <Etapes items={METHODE} />
         </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Pour aller plus loin" titre="Un site vit mieux avec de vraies images.">
+        <Entete titre="Un site vit mieux avec de vraies images.">
           Photos et vidéos tournées chez vous, publications régulières, demandes traitées automatiquement&nbsp;: tout peut être réuni dans la
           même proposition.
         </Entete>
@@ -191,7 +190,7 @@ export default function SitesWeb() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="FAQ" titre="Questions fréquentes." />
+        <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
 

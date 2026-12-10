@@ -120,13 +120,13 @@ const FAQ = [
 export default function Accueil() {
   return (
     <>
-      <Ouverture logo etiquette="Emovia Agency" />
+      <Ouverture logo />
       <Boucle className="v2-conteneur mt-[clamp(32px,5vw,80px)]">
         <Bande titre="Pour qui" items={PUBLICS} />
       </Boucle>
 
       <section id="services" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Expertises" titre="Quatre expertises, une seule agence.">
+        <Entete titre="Quatre expertises, une seule agence.">
           Chacune se commande seule. Elles donnent leur pleine mesure ensemble.
         </Entete>
         <div className="em-services">
@@ -151,17 +151,17 @@ export default function Accueil() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Engagements" titre="Trois engagements, dès le premier appel." />
+        <Entete titre="Trois engagements, dès le premier appel." />
         <Piliers items={ENGAGEMENTS} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <p className="em-etiquette self-start">Réalisations</p>
+        <Entete titre="Trois réalisations, trois métiers." />
         {REALISATIONS.map((r) => (
           <article key={r.cle} className="v2-rea">
             <div className="flex flex-col items-start gap-6">
               <p className="em-legende">{r.type}</p>
-              <h2 className="em-titre-1">{r.nom}</h2>
+              <h3 className="em-titre-1">{r.nom}</h3>
               <p className="em-chapeau">{r.texte}</p>
               <ul className="em-liste">
                 {r.points.map((point) => (
@@ -184,12 +184,12 @@ export default function Accueil() {
             </Scene>
           </article>
         ))}
-        <BoutonAppel className="self-start" />
+        <BoutonAppel className="self-center" />
       </section>
 
       <section data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
+          <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
           {/* Un trait ambre se trace au-dessus des étapes pendant qu'elles défilent. */}
           <Scene className="v2-fil" debut="top 80%" fin="top 30%">
             <Etapes items={METHODE} />
@@ -203,7 +203,6 @@ export default function Accueil() {
             <Image src="/dylan-rose.webp" alt="Portrait de Dylan Rosé" width={960} height={1200} sizes="(max-width: 768px) 90vw, 30vw" />
           </figure>
           <div className="em-equipe__texte">
-            <p className="em-etiquette">Interlocuteur</p>
             <h2 className="em-titre-1">Dylan Rosé, votre interlocuteur.</h2>
             <p className="em-chapeau">
               {typo(
@@ -216,7 +215,7 @@ export default function Accueil() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="FAQ" titre="Avant de nous appeler." />
+        <Entete titre="Avant de nous appeler." />
         <Faq items={FAQ} />
       </section>
 

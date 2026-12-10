@@ -58,7 +58,6 @@ export default function Communication() {
   return (
     <>
       <Ouverture
-        etiquette="Communication digitale"
         titre={
           <>
             Votre <span className="whitespace-nowrap">savoir-faire</span>, visible chaque semaine.
@@ -80,12 +79,12 @@ export default function Communication() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Pourquoi on arrête de publier" titre="Trois raisons pour lesquelles on arrête de publier." />
+        <Entete titre="Trois raisons pour lesquelles on arrête de publier." />
         <Piliers items={RAISONS} />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Ce qui est fait pour vous" titre="Ce que vous n’avez plus à faire." />
+        <Entete titre="Ce que vous n’avez plus à faire." />
         <Boucle>
           <Calendrier />
         </Boucle>
@@ -94,7 +93,7 @@ export default function Communication() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete etiquette="Offres et prix" titre="Des prix annoncés avant le premier appel.">
+          <Entete titre="Des prix annoncés avant le premier appel.">
             Trois rythmes de publication. Vous pouvez en changer quand votre activité évolue.
           </Entete>
           <Offres series={["comm"]} />
@@ -102,21 +101,21 @@ export default function Communication() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Méthode" titre="Un appel, puis un rythme simple chaque mois." />
+        <Entete titre="Un appel, puis un rythme simple chaque mois." />
         <Scene className="v2-fil" debut="top 80%" fin="top 30%">
           <Etapes items={METHODE} />
         </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Pour aller plus loin" titre="Une publication doit mener quelque part.">
+        <Entete titre="Une publication doit mener quelque part.">
           Un site qui reçoit les visiteurs, une vidéo qui explique votre offre&nbsp;: vos publications gagnent à pointer vers eux.
         </Entete>
         <Solutions items={PLUS_LOIN} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="FAQ" titre="Questions fréquentes." />
+        <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
 

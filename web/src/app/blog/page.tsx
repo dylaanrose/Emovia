@@ -1,6 +1,9 @@
 import type { Metadata } from "next";
+import Link from "next/link";
+import { Fleche } from "@/components/ds/Bouton";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { ARTICLES, CATEGORIES } from "@/data/articles";
 import { typo } from "@/lib/typo";
 
 export const metadata: Metadata = {
@@ -9,28 +12,13 @@ export const metadata: Metadata = {
     "Articles sur le digital, la création de sites web, la vidéo, la communication digitale et l’automatisation IA pour les PME et indépendants.",
 };
 
-const CATEGORIES = { sites: "Sites web", video: "Vidéo", comm: "Communication digitale", ia: "Automatisation IA" };
-type Categorie = keyof typeof CATEGORIES;
-
-// Articles d'exemple repris de la V1 : titres et textes à remplacer. Pas de lien tant que les articles n'existent pas.
-const ARTICLES: { cat: Categorie; titre: string; texte: string }[] = [
-  { cat: "sites", titre: "Site vitrine ou tunnel de vente : lequel choisir ?", texte: "Deux formats, deux objectifs. Les questions à se poser avant de commencer." },
-  { cat: "video", titre: "À quoi sert une vidéo en motion design ?", texte: "Expliquer une offre, présenter un produit, accompagner un lancement." },
-  { cat: "ia", titre: "Trois tâches à automatiser en premier", texte: "Les tâches répétitives les plus simples à confier à un outil." },
-  { cat: "comm", titre: "Construire un calendrier de publication", texte: "Choisir ses canaux, ses sujets et son rythme, puis s’y tenir." },
-  { cat: "video", titre: "Préparer une prise de vue drone", texte: "Repérage, autorisations et météo : ce qui se décide avant le vol." },
-  { cat: "sites", titre: "Cinq points à vérifier avant la mise en ligne", texte: "Contenus, affichage mobile, formulaires, liens et mentions légales." },
-];
-
 // Le filtre est en CSS : chaque bouton radio masque les articles des autres catégories (voir .v2-blog dans globals.css).
 export default function Blog() {
   return (
     <>
       <Ouverture
-        etiquette="Blog"
         titre="Le blog d’Emovia."
         chapeau="Des articles sur les sites web, la vidéo, la communication digitale et l’automatisation IA."
-        mention={<span className="em-etiquette em-etiquette--etat">Articles d’exemple, titres et textes à remplacer</span>}
       />
 
       <section className="v2-conteneur v2-bloc v2-blog">
@@ -49,11 +37,15 @@ export default function Blog() {
         </fieldset>
         <div className="em-piliers">
           {ARTICLES.map((a) => (
-            <article key={a.titre} data-cat={a.cat} className="em-pilier min-h-0">
+            <Link key={a.slug} data-cat={a.cat} className="em-pilier min-h-0" href={`/blog/${a.slug}`}>
               <span className="em-etiquette mb-8 self-start">{CATEGORIES[a.cat]}</span>
               <h2 className="em-titre-3">{typo(a.titre)}</h2>
               <p className="em-corps-s">{typo(a.texte)}</p>
-            </article>
+              <span className="em-service__pied">
+                Lire l’article
+                <Fleche />
+              </span>
+            </Link>
           ))}
         </div>
       </section>

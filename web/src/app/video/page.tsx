@@ -78,7 +78,6 @@ export default function Video() {
   return (
     <>
       <Ouverture
-        etiquette="Motion design et drone"
         titre="Ce que vous faites mérite d’être vu."
         chapeau={
           <>
@@ -96,12 +95,12 @@ export default function Video() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Trois situations" titre="Trois situations où une vidéo fait la différence." />
+        <Entete titre="Trois situations où une vidéo fait la différence." />
         <Piliers items={SITUATIONS} />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Expliquer ou montrer" titre={typo("Expliquer ou montrer : quelle vidéo vous faut-il ?")} />
+        <Entete titre={typo("Expliquer ou montrer : quelle vidéo vous faut-il ?")} />
         <Scene className="v2-deux">
           {PRESTATIONS.map((p) => (
             <CartePrestation key={p.nom} {...p} />
@@ -114,7 +113,7 @@ export default function Video() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete etiquette="Offres et prix" titre="Des prix annoncés avant le premier appel.">
+          <Entete titre="Des prix annoncés avant le premier appel.">
             Chaque prix dit ce qu’il comprend. Pas de supplément caché.
           </Entete>
           <Offres series={["motion", "drone"]} />
@@ -124,7 +123,7 @@ export default function Video() {
       <Survol className="v2-survol--retour" />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
+        <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
         {/* Les quatre rendez-vous, une étape à la fois, pendant qu'une vidéo d'exemple se fabrique dans la fenêtre. */}
         <Montage etapes={METHODE} />
       </section>
@@ -132,7 +131,7 @@ export default function Video() {
       <Survol />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Pour aller plus loin" titre="Une vidéo sert mieux sur une page faite pour elle.">
+        <Entete titre="Une vidéo sert mieux sur une page faite pour elle.">
           Votre vidéo peut ouvrir votre site, porter votre page de vente ou nourrir vos publications du mois.
         </Entete>
         <Solutions items={PLUS_LOIN} />
@@ -141,7 +140,7 @@ export default function Video() {
       <Survol className="v2-survol--retour" />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="FAQ" titre="Questions fréquentes." />
+        <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
 

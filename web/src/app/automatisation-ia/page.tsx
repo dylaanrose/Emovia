@@ -68,7 +68,6 @@ export default function AutomatisationIA() {
   return (
     <>
       <Ouverture
-        etiquette="Automatisation IA"
         titre="Votre temps vaut mieux que la saisie et les relances."
         chapeau={
           <>
@@ -86,12 +85,12 @@ export default function AutomatisationIA() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Trois situations" titre="Trois situations que vous connaissez." />
+        <Entete titre="Trois situations que vous connaissez." />
         <Piliers items={SITUATIONS} />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Vous gardez la main" titre="L’IA prépare. Vous décidez." />
+        <Entete titre="L’IA prépare. Vous décidez." />
         <Boucle>
           <Taches />
         </Boucle>
@@ -100,7 +99,7 @@ export default function AutomatisationIA() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete etiquette="Offres et prix" titre="Des prix annoncés avant le premier appel.">
+          <Entete titre="Des prix annoncés avant le premier appel.">
             Trois niveaux, de la tâche isolée à l’assistant sur mesure.
           </Entete>
           <Offres series={["ia"]} />
@@ -108,21 +107,21 @@ export default function AutomatisationIA() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Méthode" titre="Quatre rendez-vous. Vous validez à chacun." />
+        <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
         <Scene className="v2-fil" debut="top 80%" fin="top 30%">
           <Etapes items={METHODE} />
         </Scene>
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Pour aller plus loin" titre="Une automatisation commence souvent par un formulaire.">
+        <Entete titre="Une automatisation commence souvent par un formulaire.">
           Votre site peut recevoir les demandes et les traiter tout seul. Les deux se conçoivent ensemble.
         </Entete>
         <Solutions items={PLUS_LOIN} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="FAQ" titre="Questions fréquentes." />
+        <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
 

@@ -8,7 +8,6 @@ export default function Introuvable() {
   return (
     <>
       <section className="v2-conteneur v2-ouverture">
-        <p className="em-etiquette">Erreur 404</p>
         <h1 className="v2-ouverture__titre">Cette page n’existe pas encore.</h1>
         <div className="v2-ouverture__suite">
           <p className="em-chapeau">Le site est en cours de refonte. Revenez à l’accueil pour continuer.</p>

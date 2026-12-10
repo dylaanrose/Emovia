@@ -2,7 +2,7 @@ import type { ReactNode } from "react";
 import { BoutonAppel } from "./Bouton";
 import { Logo } from "./Logo";
 
-// Le haut de chaque page, partout la même structure : étiquette, titre, chapeau, deux boutons, mention, visuel.
+// Le haut de chaque page, partout la même colonne centrée : titre, chapeau, deux boutons, mention, puis le visuel.
 // Sur l'accueil (`logo`), le nom en grand ouvre seul la page : il en est le titre, et l'accroche vient plus bas.
 // Mise en page : « Ouverture » dans globals.css.
 type Texte = {
@@ -11,12 +11,11 @@ type Texte = {
   lien?: { href: string; texte: string }; // le second bouton, à côté de « Réserver un appel »
   mention?: ReactNode;
 };
-type Props = Partial<Texte> & { etiquette: string; visuel?: ReactNode; logo?: boolean };
+type Props = Partial<Texte> & { visuel?: ReactNode; logo?: boolean };
 
-export function Ouverture({ etiquette, titre, chapeau, lien, mention, visuel, logo }: Props) {
+export function Ouverture({ titre, chapeau, lien, mention, visuel, logo }: Props) {
   return (
-    <section className={`v2-conteneur v2-ouverture${logo ? " v2-ouverture--logo" : ""}${visuel ? " v2-ouverture--visuel" : ""}`}>
-      <p className="em-etiquette">{etiquette}</p>
+    <section className="v2-conteneur v2-ouverture">
       {logo && (
         <h1 className="v2-ouverture__logo">
           <Logo className="v2-grandlogo" />

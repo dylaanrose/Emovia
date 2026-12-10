@@ -43,7 +43,6 @@ export default function APropos() {
   return (
     <>
       <Ouverture
-        etiquette="À propos"
         titre="Une agence, un interlocuteur, quatre expertises."
         chapeau={
           <>
@@ -61,7 +60,6 @@ export default function APropos() {
             <Image src="/dylan-rose.webp" alt="Portrait de Dylan Rosé" width={960} height={1200} sizes="(max-width: 768px) 90vw, 30vw" />
           </figure>
           <div className="em-equipe__texte">
-            <p className="em-etiquette">Équipe</p>
             <h2 className="em-titre-1">Dylan Rosé, votre interlocuteur.</h2>
             <p className="em-chapeau">Dylan est votre contact unique chez Emovia, de l’appel de découverte à la mise en ligne.</p>
             <p className="em-corps flex flex-wrap items-center gap-3">
@@ -72,7 +70,7 @@ export default function APropos() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Identité" titre="Le rond qui s’étire.">
+        <Entete titre="Le rond qui s’étire.">
           Dans le logo, le o d’emovia s’allonge en pilule. Le même geste se retrouve dans toute l’interface&nbsp;: les éléments ronds
           s’étirent au survol.
         </Entete>
@@ -98,7 +96,7 @@ export default function APropos() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Repères" titre="Trois repères pour travailler ensemble." />
+        <Entete titre="Trois repères pour travailler ensemble." />
         <ol className="em-piliers">
           {REPERES.map(([chiffre, titre, texte], i) => (
             <li key={titre} className={i === 1 ? "em-pilier em-pilier--haute min-h-0" : "em-pilier min-h-0"}>
@@ -111,7 +109,7 @@ export default function APropos() {
       </section>
 
       <section id="expertises" className="v2-conteneur v2-bloc">
-        <Entete etiquette="Expertises" titre="Quatre expertises, une seule agence." />
+        <Entete titre="Quatre expertises, une seule agence." />
         <ul className="em-solutions">
           {EXPERTISES.map((e) => (
             <li key={e.href}>

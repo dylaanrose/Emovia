@@ -74,15 +74,24 @@
   .v2-bloc { display: flex; flex-direction: column; gap: var(--espace-16); margin-top: var(--espace-40); }
   .v2-deux { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-4); }
 
-  /* Ouverture (composant Ouverture) : le haut de chaque page, partout le même titre et la même suite (chapeau, boutons, mention).
-     Accueil : le nom en grand, un filet, puis le titre à gauche et la suite à droite, alignés par le bas. */
-  .v2-ouverture { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); align-items: end; gap: var(--espace-8) var(--espace-16); }
-  .v2-ouverture > .em-etiquette { justify-self: start; }
-  .v2-ouverture > .em-etiquette, .v2-ouverture__logo { grid-column: 1 / -1; }
-  .v2-ouverture__titre { margin: 0; font: 400 clamp(36px, 4.4vw, 64px)/1.04 var(--font-titre); letter-spacing: -0.035em; text-wrap: balance; }
-  .v2-ouverture__suite { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-8); }
-  .v2-ouverture__logo { margin: 0; }
-  /* L'accroche reprise plus bas (accueil, après la FAQ) : la même grille, sans étiquette ni logo. */
+  /* Ouverture (composant Ouverture) : le haut de chaque page, partout la même colonne centrée : le titre, la suite
+     (chapeau, boutons, mention), puis l'illustration s'il y en a une. Accueil : le nom en grand ouvre seul la page. */
+  .v2-ouverture { display: flex; flex-direction: column; align-items: center; gap: var(--espace-8); text-align: center; }
+  .v2-ouverture__titre { max-width: 960px; margin: 0; font: 400 clamp(36px, 4.4vw, 64px)/1.04 var(--font-titre); letter-spacing: -0.035em; text-wrap: balance; }
+  .v2-ouverture__suite { display: flex; flex-direction: column; align-items: center; gap: var(--espace-8); max-width: 720px; }
+  .v2-ouverture__suite .em-ouverture__actions { justify-content: center; }
+  .v2-ouverture__logo { align-self: stretch; margin: 0; text-align: start; }
+  .v2-ouverture__visuel { width: min(100%, 1040px); margin-top: var(--espace-8); text-align: start; }
+  /* Ce qui accompagne un titre centré l'est aussi : le choix d'une série d'offres ou d'une catégorie du blog,
+     et le bandeau de contact qui ferme chaque page. */
+  .em-choix-groupe { justify-content: center; }
+  .em-bandeau { align-items: center; text-align: center; }
+  .em-bandeau__actions { justify-content: center; }
+  /* Son anneau l'encadre : un grand o centré, dimensionné sur la hauteur du bandeau, dont le creux contient le texte. */
+  .em-bandeau__anneau { right: auto; left: 50%; width: auto; height: 195%; transform: translate(-50%, -50%); }
+  /* Colonne de lecture : un texte long (mentions légales, article du blog), centré sous le titre de la page. */
+  .v2-lecture { width: 100%; max-width: var(--bloc-texte); margin-inline: auto; }
+  /* L'accroche reprise plus bas (accueil, après la FAQ) : la même colonne centrée. */
   .v2-ouverture--suite { margin-top: var(--espace-40); }
   /* Logo (composant Logo). Le o s'étire : ses barres s'allongent, son demi-rond droit et « via » glissent d'autant.
      --plus est ce dont il s'allonge, en part de sa longueur de repos : 0 au repos, --allonge au survol de son lien,
@@ -114,18 +123,6 @@
   .v2-bande li { display: flex; align-items: center; gap: var(--espace-8); white-space: nowrap; }
   .v2-bande li::before { content: ""; flex: none; width: calc(0.62em * var(--etirement)); height: 0.62em; border: 0.17em solid var(--ambre); border-radius: var(--rayon-rond); }
   @keyframes v2-defile { to { translate: -100% 0; } }
-  /* Autres pages, avec une illustration : le texte à gauche, l'illustration à droite, centrés l'un sur l'autre.
-     La colonne du texte est étroite : le titre y est plus petit. Sous 1081px, l'illustration passe sous le texte. */
-  .v2-ouverture--visuel { align-items: start; }
-  .v2-ouverture--visuel .v2-ouverture__titre { font-size: clamp(32px, 3.2vw, 46px); }
-  @media (min-width: 1081px) {
-    .v2-ouverture--visuel { grid-template: 1fr auto auto auto 1fr / minmax(0, 5fr) minmax(0, 7fr); row-gap: 0; }
-    .v2-ouverture--visuel > .em-etiquette { grid-area: 2 / 1; }
-    .v2-ouverture--visuel > :is(.v2-ouverture__titre, .v2-ouverture__suite) { grid-column: 1; margin-top: var(--espace-8); }
-    .v2-ouverture--visuel > .v2-ouverture__titre { grid-row: 3; }
-    .v2-ouverture--visuel > .v2-ouverture__suite { grid-row: 4; }
-    .v2-ouverture__visuel { grid-area: 1 / 2 / -1 / 3; align-self: center; }
-  }
   /* Accueil, réalisations : le texte et l'écran côte à côte, en alternance. L'écran se redresse en entrant dans la page
      (--p vient du composant Scene ; sans lui, l'écran est à plat). */
   .v2-rea { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--espace-16); }
@@ -136,7 +133,7 @@
   .v2-fil::before { content: ""; display: block; height: 3px; margin-bottom: var(--espace-8); border-radius: var(--rayon-rond); background: linear-gradient(90deg, var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
 
   /* Questions fréquentes : des <details> natifs. Le rond s'étire en pilule orange quand la réponse est ouverte. */
-  .v2-faq { max-width: 920px; border-top: 1px solid var(--trait); }
+  .v2-faq { width: 100%; max-width: 920px; margin-inline: auto; border-top: 1px solid var(--trait); }
   .v2-faq details { border-bottom: 1px solid var(--trait); }
   .v2-faq summary { display: flex; align-items: center; justify-content: space-between; gap: var(--espace-6); min-height: 72px; padding-block: var(--espace-4); border-radius: var(--rayon-s); font: 500 clamp(17px, 1.6vw, 20px)/1.3 var(--font-titre); letter-spacing: -0.015em; cursor: pointer; list-style: none; }
   .v2-faq summary::-webkit-details-marker { display: none; }
@@ -177,17 +174,17 @@
   .v2-blog:has([value="ia"]:checked) [data-cat]:not([data-cat="ia"]) { display: none; }
   /* À propos : la pastille de démonstration s'étire au survol de sa carte. */
   .em-pilier:hover > .em-service__icone { width: calc(52px * var(--etirement)); }
+  .em-pilier:hover > .em-service__pied svg { transform: translateX(6px); }
 
   /* ——— Mouvement (composants Mouvement et Entete) ———
      Les apparitions au défilement sont jouées par le composant Mouvement. Ici : ce qu'il leur faut, l'arrivée sur
      une page, et les survols. */
   .v2-mot { display: inline-block; }
-  /* Arrivée sur une page : l'étiquette, le titre, la suite et le visuel de l'ouverture entrent l'un après l'autre. */
+  /* Arrivée sur une page : le titre, la suite et le visuel de l'ouverture entrent l'un après l'autre. */
   @media (prefers-reduced-motion: no-preference) {
-    .v2-ouverture:not(.v2-ouverture--suite) > :is(.em-etiquette, .v2-ouverture__titre, .v2-ouverture__suite, .v2-ouverture__visuel) { animation: v2-entre var(--duree-longue) var(--courbe) calc(var(--rang, 0) * 90ms) backwards; }
-    .v2-ouverture__titre { --rang: 1; }
-    .v2-ouverture__suite { --rang: 2; }
-    .v2-ouverture__visuel { --rang: 3; }
+    .v2-ouverture:not(.v2-ouverture--suite) > :is(.v2-ouverture__titre, .v2-ouverture__suite, .v2-ouverture__visuel) { animation: v2-entre var(--duree-longue) var(--courbe) calc(var(--rang, 0) * 90ms) backwards; }
+    .v2-ouverture__suite { --rang: 1; }
+    .v2-ouverture__visuel { --rang: 2; }
   }
   @keyframes v2-entre { from { opacity: 0; translate: 0 28px; } }
   /* Lueur : au survol, une lumière ambre suit le curseur sur la carte (--x, --y viennent du composant Mouvement),
@@ -593,7 +590,6 @@
   }
   @media (max-width: 1080px) {
     .v2-tete .em-nav__liens, .v2-tete__appel { display: none; }
-    .v2-ouverture { grid-template-columns: minmax(0, 1fr); }
     .v2-chantier__cadre { grid-template-columns: minmax(0, 1fr); gap: var(--espace-8); padding-bottom: 76px; }
     .v2-chantier__ecran { position: static; order: -1; }
     /* La barre d'action ne doit pas recouvrir la fin du pied de page. */
@@ -604,6 +600,8 @@
     .v2-tete .em-logo { height: 18px; }
     .v2-section { margin-top: var(--espace-24); padding-block: var(--espace-24); }
     .v2-contact { margin-top: var(--espace-24); }
+    /* Bandeau en hauteur : l'anneau ne montrerait que deux bandes plates collées au texte. */
+    .em-bandeau__anneau { display: none; }
     .v2-survol { --saut: var(--espace-24); }
     .v2-bloc { gap: var(--espace-12); margin-top: var(--espace-24); }
     .v2-deux { grid-template-columns: 1fr; gap: var(--espace-3); }
