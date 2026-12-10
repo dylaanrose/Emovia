@@ -159,7 +159,8 @@
   .v2-tete { position: fixed; inset: var(--tete-haut) 0 auto; z-index: 50; padding-inline: var(--marge); pointer-events: none; }
   /* Fond presque opaque : la barre passe sur des sections claires et sur des images. */
   .v2-tete > .em-nav { max-width: var(--largeur-contenu); margin-inline: auto; pointer-events: auto; background: color-mix(in srgb, var(--nuit) 92%, transparent); }
-  .v2-tete__panneau { position: fixed; inset: calc(var(--tete-haut) + var(--tete-h) + var(--espace-2)) auto auto 50%; translate: -50% 0; width: min(440px, 100vw - 2 * var(--marge)); max-height: calc(100dvh - var(--tete-haut) - var(--tete-h) - var(--espace-6)); margin: 0; overflow-y: auto; color: var(--encre); }
+  /* Le panneau reçoit les clics : sans cela il hérite de l'en-tête, qui les laisse passer vers la page. */
+  .v2-tete__panneau { pointer-events: auto; position: fixed; inset: calc(var(--tete-haut) + var(--tete-h) + var(--espace-2)) auto auto 50%; translate: -50% 0; width: min(440px, 100vw - 2 * var(--marge)); max-height: calc(100dvh - var(--tete-haut) - var(--tete-h) - var(--espace-6)); margin: 0; overflow-y: auto; color: var(--encre); }
   /* .em-menu impose display: flex, ce qui afficherait un popover fermé. */
   .v2-tete__panneau:not(:popover-open) { display: none; }
   .v2-tete__panneau .em-menu__liens { margin-bottom: 0; }
