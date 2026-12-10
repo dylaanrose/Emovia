@@ -83,6 +83,23 @@ export function Solutions({ items }: { items: { href: string; titre: string; tex
   );
 }
 
+// Une bande de mots qui défile lentement, séparés par le o du logo (« Bande » dans globals.css).
+// À placer dans un composant Boucle : il la fait défiler tant qu'elle est à l'écran et fournit le bouton d'arrêt.
+// La liste est répétée pour boucler sans raccord ; les copies sont masquées aux lecteurs d'écran. À l'arrêt : une seule liste.
+export function Bande({ titre, items }: { titre: string; items: string[] }) {
+  return (
+    <div className="v2-bande" role="group" aria-label={titre}>
+      {[false, true, true].map((copie, n) => (
+        <ul key={n} aria-hidden={copie || undefined}>
+          {items.map((item) => (
+            <li key={item}>{item}</li>
+          ))}
+        </ul>
+      ))}
+    </div>
+  );
+}
+
 // Une seule réponse ouverte à la fois (attribut name des <details>).
 export function Faq({ items }: { items: string[][] }) {
   return (

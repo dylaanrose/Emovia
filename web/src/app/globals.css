@@ -81,16 +81,39 @@
   .v2-ouverture > .em-etiquette, .v2-ouverture__logo { grid-column: 1 / -1; }
   .v2-ouverture__titre { margin: 0; font: 400 clamp(36px, 4.4vw, 64px)/1.04 var(--font-titre); letter-spacing: -0.035em; text-wrap: balance; }
   .v2-ouverture__suite { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-8); }
-  .v2-ouverture__logo { padding-bottom: clamp(32px, 5vw, 80px); border-bottom: 1px solid var(--trait); }
-  /* Le grand logo : le o, en ambre, est un rond qui s'étire une fois au chargement et pousse « via » (--avance : ce dont il s'allonge). */
-  .v2-grandlogo { display: block; width: 100%; height: auto; overflow: visible; color: var(--encre); }
-  .v2-grandlogo__o { fill: var(--ambre); }
-  @media (prefers-reduced-motion: no-preference) {
-    .v2-grandlogo__barre, .v2-grandlogo__suite { animation: v2-etire var(--duree-longue) var(--courbe) 400ms backwards; }
-    .v2-grandlogo__barre { --depuis: scaleX(0.01); transform-box: fill-box; transform-origin: 0 50%; }
-    .v2-grandlogo__suite { --depuis: translateX(var(--avance)); }
+  .v2-ouverture__logo { margin: 0; }
+  /* L'accroche reprise plus bas (accueil, après la FAQ) : la même grille, sans étiquette ni logo. */
+  .v2-ouverture--suite { margin-top: var(--espace-40); }
+  /* Logo (composant Logo). Le o s'étire : ses barres s'allongent, son demi-rond droit et « via » glissent d'autant.
+     --plus est ce dont il s'allonge, en part de sa longueur de repos : 0 au repos, --allonge au survol de son lien,
+     de sa carte ou, sur l'accueil, du grand logo. Comme dans la première version du site, le grand logo laisse au repos
+     la place de cet allongement à sa droite ; sans souris, il n'y a pas de survol et il prend toute la largeur.
+     Le grand logo, en ambre, est rond au chargement (--rond) puis s'étire une fois. */
+  .v2-logo { --plus: 0; --allonge: 0.8; overflow: visible; }
+  .v2-logo__barre { --rond: scaleX(0.01); transform: scaleX(calc(1 + var(--plus))); transform-box: fill-box; transform-origin: 0 50%; }
+  .v2-logo__suite { --rond: translateX(var(--avance)); transform: translateX(calc(var(--avance) * -1 * var(--plus))); }
+  .v2-grandlogo { display: block; width: 100%; height: auto; color: var(--encre); }
+  .v2-grandlogo [data-o] { fill: var(--ambre); }
+  @media (hover: hover) {
+    /* Au survol seulement : au clavier, le o allongé déborderait de l'anneau de focus du lien. */
+    :is(a, .em-pilier, .em-pied > div, .v2-ouverture__logo):hover .v2-logo { --plus: var(--allonge); }
+    .v2-grandlogo { width: calc(100% / (1 + var(--allonge) * var(--barre))); }
   }
-  @keyframes v2-etire { from { transform: var(--depuis); } }
+  @media (prefers-reduced-motion: no-preference) {
+    .v2-logo__barre, .v2-logo__suite { transition: transform var(--duree) var(--courbe); }
+    .v2-grandlogo :is(.v2-logo__barre, .v2-logo__suite) { animation: v2-etire var(--duree-longue) var(--courbe) 400ms backwards; transition-duration: var(--duree-longue); }
+  }
+  @keyframes v2-etire { from { transform: var(--rond); } }
+  /* Bande (composant Bande, dans un composant Boucle) : des mots séparés par le o du logo.
+     Sans JavaScript ou en mouvement réduit : une seule liste, qui passe à la ligne. Sinon trois copies se suivent sur une ligne ;
+     chacune avance de sa propre largeur puis recommence, le raccord ne se voit pas (voir le bloc « Avec JavaScript » plus bas). */
+  .v2-bande { display: flex; padding-block: var(--espace-6); border-block: 1px solid var(--trait); }
+  .v2-bande + .v2-boucle__arret { top: 50%; bottom: auto; translate: 0 -50%; } /* le bouton pause, à mi-hauteur, là où la bande s'efface */
+  .v2-bande ul { display: flex; flex-wrap: wrap; align-items: center; gap: var(--espace-4) var(--espace-8); margin: 0; padding: 0; list-style: none; font: 400 clamp(15px, 1.5vw, 21px)/1.2 var(--font-titre); letter-spacing: -0.02em; color: var(--encre-douce); }
+  .v2-bande ul[aria-hidden] { display: none; }
+  .v2-bande li { display: flex; align-items: center; gap: var(--espace-8); white-space: nowrap; }
+  .v2-bande li::before { content: ""; flex: none; width: calc(0.62em * var(--etirement)); height: 0.62em; border: 0.17em solid var(--ambre); border-radius: var(--rayon-rond); }
+  @keyframes v2-defile { to { translate: -100% 0; } }
   /* Autres pages, avec une illustration : le texte à gauche, l'illustration à droite, centrés l'un sur l'autre.
      La colonne du texte est étroite : le titre y est plus petit. Sous 1081px, l'illustration passe sous le texte. */
   .v2-ouverture--visuel { align-items: start; }
@@ -153,6 +176,37 @@
   .v2-blog:has([value="ia"]:checked) [data-cat]:not([data-cat="ia"]) { display: none; }
   /* À propos : la pastille de démonstration s'étire au survol de sa carte. */
   .em-pilier:hover > .em-service__icone { width: calc(52px * var(--etirement)); }
+
+  /* ——— Mouvement (composants Mouvement et Entete) ———
+     Les apparitions au défilement sont jouées par le composant Mouvement. Ici : ce qu'il leur faut, l'arrivée sur
+     une page, et les survols. */
+  .v2-mot { display: inline-block; }
+  /* Arrivée sur une page : l'étiquette, le titre, la suite et le visuel de l'ouverture entrent l'un après l'autre. */
+  @media (prefers-reduced-motion: no-preference) {
+    .v2-ouverture:not(.v2-ouverture--suite) > :is(.em-etiquette, .v2-ouverture__titre, .v2-ouverture__suite, .v2-ouverture__visuel) { animation: v2-entre var(--duree-longue) var(--courbe) calc(var(--rang, 0) * 90ms) backwards; }
+    .v2-ouverture__titre { --rang: 1; }
+    .v2-ouverture__suite { --rang: 2; }
+    .v2-ouverture__visuel { --rang: 3; }
+  }
+  @keyframes v2-entre { from { opacity: 0; translate: 0 28px; } }
+  /* Lueur : au survol, une lumière ambre suit le curseur sur la carte (--x, --y viennent du composant Mouvement),
+     et le bord s'éclaire au même endroit. Une carte qui est un lien se soulève un peu. */
+  @media (hover: hover) {
+    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution) { position: relative; }
+    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution)::after,
+    :is(.em-service, .em-pilier, .em-offre, .em-solution)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity var(--duree) var(--courbe); pointer-events: none; }
+    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution)::after { background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--ambre) 11%, transparent), transparent 70%); }
+    :is(.em-service, .em-pilier, .em-offre, .em-solution)::before { padding: 1px; background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0%), var(--ambre), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution):hover::after,
+    :is(.em-service, .em-pilier, .em-offre, .em-solution):hover::before { opacity: 1; }
+    .em-service { transition: border-color var(--duree-courte), background-color var(--duree-courte), translate var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe); }
+    .em-service:hover { translate: 0 -4px; box-shadow: var(--ombre-flottante); }
+    /* Le rond d'une question s'étire au survol, comme tout rond de l'interface ; ouverte, elle garde sa pilule ambre. */
+    .v2-faq summary:hover::after { width: calc(14px * var(--etirement)); border-color: var(--encre); }
+    /* L'écran d'une réalisation se soulève quand on survole sa ligne. */
+    .v2-rea__ecran > .v2-navig { transition: translate var(--duree) var(--courbe), border-color var(--duree-courte); }
+    .v2-rea:hover .v2-navig { translate: 0 -6px; border-color: var(--trait-fort); }
+  }
 
   /* ——— Illustrations codées (components/interfaces) ———
      Une fenêtre de navigateur est un conteneur : son contenu se mesure en cqi, centièmes de sa largeur.
@@ -489,6 +543,15 @@
     .v2-boucle[data-joue] { animation: v2-boucle var(--tour, 10s) linear calc(var(--tour, 10s) * var(--depart, -0.72)) infinite; }
     .v2-boucle__arret { display: grid; }
     .v2-boucle[data-joue] .v2-clip { visibility: visible; }
+    /* La bande tient sur une ligne, fondue aux deux bords (à droite, elle s'efface avant le bouton pause) ;
+       elle défile tant que sa boucle joue. */
+    .v2-bande { --fondu: linear-gradient(90deg, transparent, #000 10%, #000 calc(90% - 44px), transparent calc(100% - 44px)); overflow: hidden; -webkit-mask: var(--fondu); mask: var(--fondu); }
+    .v2-bande ul, .v2-bande ul[aria-hidden] { flex: none; display: flex; flex-wrap: nowrap; padding-right: var(--espace-8); }
+    .v2-boucle[data-joue] > .v2-bande ul { animation: v2-defile 34s linear infinite; }
+    /* Accueil : la miniature d'une expertise joue sa boucle tant que sa carte est survolée ou a le focus. */
+    @media (hover: hover) {
+      .em-service:is(:hover, :focus-visible) > :first-child { animation: v2-boucle var(--tour, 10s) linear infinite; }
+    }
 
     /* Le drone (page Vidéo, composant Survol) : il traverse l'écran dans la marge entre deux sections, sur une ligne à mi-hauteur
        de cette marge (--saut). --p va de 0 (la ligne entre en bas de l'écran) à 1 (elle arrive en haut) ; --dx est le bord gauche du drone.

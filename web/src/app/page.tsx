@@ -2,11 +2,12 @@ import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { BoutonAppel, Coche, Fleche } from "@/components/ds/Bouton";
-import { Etapes, Faq, Piliers } from "@/components/ds/Blocs";
+import { Bande, Etapes, Faq, Piliers } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
-import { Ouverture } from "@/components/ds/Ouverture";
+import { Accroche, Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Demande } from "@/components/interfaces/Automatisation";
+import { Boucle } from "@/components/interfaces/Boucle";
 import { Fil } from "@/components/interfaces/Communication";
 import { Capture, Navigateur } from "@/components/interfaces/Navigateur";
 import { SiteArtisan } from "@/components/interfaces/SitesWeb";
@@ -16,9 +17,11 @@ import type { CleSerie } from "@/data/offres";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
-// Accueil. Le nom en grand ouvre la page (composant Ouverture). Les textes viennent de la V1.
+// Accueil. Le nom en grand ouvre seul la page, les expertises suivent aussitôt ; l'accroche (titre, chapeau, boutons)
+// vient après la FAQ. Les textes viennent de la V1.
 
-// `visuel` : l'illustration qui ouvre la page du service, ici en miniature et à l'arrêt (sans composant Boucle).
+// `visuel` : l'illustration qui ouvre la page du service, ici en miniature. Elle est à l'arrêt (sans composant Boucle)
+// et joue sa boucle au survol de la carte (« Mouvement » dans globals.css).
 type Expertise = { href: string; nom: string; series: CleSerie[]; periode?: string; accroche: string; texte: string; visuel: ReactNode };
 
 const EXPERTISES: Expertise[] = [
@@ -58,6 +61,8 @@ const EXPERTISES: Expertise[] = [
 ];
 
 const prix = (e: Expertise) => euros(minimum(e.series)) + (e.periode ? ` ${e.periode}` : "");
+
+const PUBLICS = ["Artisans", "Commerces", "Indépendants", "Agences immobilières", "Clubs sportifs"];
 
 const ENGAGEMENTS = [
   { titre: "Un seul interlocuteur.", texte: "Dylan suit votre projet du premier appel à la mise en ligne. Vous n’expliquez votre activité qu’une fois." },
@@ -115,24 +120,10 @@ const FAQ = [
 export default function Accueil() {
   return (
     <>
-      <Ouverture
-        logo
-        etiquette="Emovia Agency"
-        titre="Votre travail mérite d’être vu, compris et choisi."
-        chapeau={
-          <>
-            Sites web, vidéo, communication et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés, à
-            partir de {euros(minimum())}.
-          </>
-        }
-        lien={{ href: "#services", texte: "Voir les expertises et les prix" }}
-        mention="Pour les artisans, commerces, indépendants, agences immobilières et clubs sportifs."
-      />
-
-      <section className="v2-conteneur v2-bloc">
-        <Entete etiquette="Engagements" titre="Trois engagements, dès le premier appel." />
-        <Piliers items={ENGAGEMENTS} />
-      </section>
+      <Ouverture logo etiquette="Emovia Agency" />
+      <Boucle className="v2-conteneur mt-[clamp(32px,5vw,80px)]">
+        <Bande titre="Pour qui" items={PUBLICS} />
+      </Boucle>
 
       <section id="services" className="v2-conteneur v2-bloc">
         <Entete etiquette="Expertises" titre="Quatre expertises, une seule agence.">
@@ -157,6 +148,11 @@ export default function Accueil() {
             </Link>
           ))}
         </div>
+      </section>
+
+      <section className="v2-conteneur v2-bloc">
+        <Entete etiquette="Engagements" titre="Trois engagements, dès le premier appel." />
+        <Piliers items={ENGAGEMENTS} />
       </section>
 
       <section className="v2-conteneur v2-bloc">
@@ -222,6 +218,21 @@ export default function Accueil() {
       <section className="v2-conteneur v2-bloc">
         <Entete etiquette="FAQ" titre="Avant de nous appeler." />
         <Faq items={FAQ} />
+      </section>
+
+      <section className="v2-conteneur v2-ouverture v2-ouverture--suite">
+        <Accroche
+          Titre="h2"
+          titre="Votre travail mérite d’être vu, compris et choisi."
+          chapeau={
+            <>
+              Sites web, vidéo, communication et automatisation IA pour les entreprises du Bas-Rhin. Un seul interlocuteur, des prix annoncés, à
+              partir de {euros(minimum())}.
+            </>
+          }
+          lien={{ href: "#services", texte: "Voir les expertises et les prix" }}
+          mention="Pour les artisans, commerces, indépendants, agences immobilières et clubs sportifs."
+        />
       </section>
 
       <Contact />
