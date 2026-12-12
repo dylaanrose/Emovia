@@ -49,10 +49,12 @@
     --sur-action: var(--abysse);
     --puce-fond: var(--abysse);
     --puce-encre: var(--ambre);
+    --ombre-carte: none; /* une carte posée a son filet, pas d'ombre ; l'ombre flottante reste aux fenêtres et aux menus */
   }
   [data-theme="jour"] {
     --puce-fond: var(--ambre);
     --puce-encre: var(--abysse);
+    --ombre-carte: none;
   }
   html {
     scroll-padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6));
@@ -65,6 +67,9 @@
   .em-nav__lien[aria-current="page"]::before { background: var(--ambre); }
   .em-nav__lien svg { width: 14px; height: 14px; }
   button.em-nav__lien, button.em-btn { cursor: pointer; }
+  /* Un bouton s'enfonce légèrement sous le doigt ou le clic. */
+  .em-btn { transition: background-color var(--duree-courte), border-color var(--duree-courte), color var(--duree-courte), width var(--duree) var(--courbe), scale var(--duree-courte) var(--courbe); }
+  .em-btn:active { scale: 0.97; }
 
   .v2-conteneur { width: min(100% - 2 * var(--marge), var(--largeur-contenu)); margin-inline: auto; }
   main { padding-top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-12)); }
@@ -85,6 +90,7 @@
   /* Ce qui accompagne un titre centré l'est aussi : le choix d'une série d'offres ou d'une catégorie du blog,
      et le bandeau de contact qui ferme chaque page. */
   .em-choix-groupe { justify-content: center; }
+  .em-entete .em-chapeau { text-wrap: balance; }
   .em-bandeau { align-items: center; text-align: center; }
   .em-bandeau__actions { justify-content: center; }
   /* Son anneau l'encadre : un grand o centré, dimensionné sur la hauteur du bandeau, dont le creux contient le texte. */
@@ -98,7 +104,7 @@
      de sa carte ou, sur l'accueil, du grand logo. Comme dans la première version du site, le grand logo laisse au repos
      la place de cet allongement à sa droite ; sans souris, il n'y a pas de survol et il prend toute la largeur.
      Le grand logo, en ambre, est rond au chargement (--rond) puis s'étire une fois. */
-  .v2-logo { --plus: 0; --allonge: 0.8; overflow: visible; }
+  .v2-logo { --plus: 0; --allonge: 0.8; --reserve: 0; overflow: visible; }
   .v2-logo__barre { --rond: scaleX(0.01); transform: scaleX(calc(1 + var(--plus))); transform-box: fill-box; transform-origin: 0 50%; }
   .v2-logo__suite { --rond: translateX(var(--avance)); transform: translateX(calc(var(--avance) * -1 * var(--plus))); }
   .v2-grandlogo { display: block; width: 100%; height: auto; color: var(--encre); }
@@ -106,13 +112,33 @@
   @media (hover: hover) {
     /* Au survol seulement : au clavier, le o allongé déborderait de l'anneau de focus du lien. */
     :is(a, .em-pilier, .em-pied > div, .v2-ouverture__logo):hover .v2-logo { --plus: var(--allonge); }
-    .v2-grandlogo { width: calc(100% / (1 + var(--allonge) * var(--barre))); }
+    .v2-grandlogo { --reserve: calc(var(--allonge) * var(--barre)); width: calc(100% / (1 + var(--reserve))); }
   }
   @media (prefers-reduced-motion: no-preference) {
     .v2-logo__barre, .v2-logo__suite { transition: transform var(--duree) var(--courbe); }
     .v2-grandlogo :is(.v2-logo__barre, .v2-logo__suite) { animation: v2-etire var(--duree-longue) var(--courbe) 400ms backwards; transition-duration: var(--duree-longue); }
   }
   @keyframes v2-etire { from { transform: var(--rond); } }
+  /* Passage (accueil, composant Portail) : le grand logo, la bande « Pour qui », puis le titre des expertises, l'un sous l'autre.
+     Avec JavaScript, on entre dans le o au défilement (voir le bloc « Avec JavaScript » plus bas). */
+  .v2-logo__rideau { display: none; fill: var(--fond); }
+  .v2-passage__bande { margin-top: clamp(32px, 5vw, 80px); }
+  .v2-passage__suite { margin-block: var(--espace-40) var(--espace-16); }
+  #services { scroll-margin-top: calc(22lvh + 110px); } /* le titre, dans le passage, reste visible au-dessus des panneaux */
+  /* Panneaux (accueil, les quatre expertises) : une photo du métier, et l'illustration du service posée dessus.
+     Superposition (grands écrans, voir plus bas) : chaque panneau s'arrête sous l'en-tête et le suivant vient le couvrir. */
+  .v2-panneaux { display: grid; gap: var(--espace-6); margin: 0; padding: 0; list-style: none; }
+  .v2-panneau { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); text-decoration: none; }
+  .v2-panneau__texte { display: flex; flex-direction: column; justify-content: center; gap: var(--espace-4); padding: var(--espace-12); }
+  .v2-panneau__texte > .em-chapeau { color: var(--encre); text-wrap: balance; }
+  .v2-panneau__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espace-4); margin: var(--espace-6) 0 0; padding-top: var(--espace-6); border-top: 1px solid var(--trait); font: 400 16px/1.3 var(--font-texte); color: var(--encre-douce); }
+  .v2-panneau__pied strong { font: 500 17px/1 var(--font-titre); letter-spacing: -0.02em; color: var(--encre); }
+  .v2-panneau__lien { display: inline-flex; align-items: center; gap: var(--espace-3); font-weight: 600; color: var(--encre); }
+  .v2-panneau__lien .em-btn__puce { background: var(--puce-encre); color: var(--puce-fond); }
+  .v2-panneau:is(:hover, :focus-visible) .em-btn__puce { width: calc(36px * var(--etirement)); }
+  .v2-panneau__photo { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 0; padding: clamp(20px, 4vw, 56px); }
+  .v2-panneau__visuel { position: relative; width: min(100%, 560px); }
+  .v2-panneau:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
   /* Bande (composant Bande, dans un composant Boucle) : des mots séparés par le o du logo.
      Sans JavaScript ou en mouvement réduit : une seule liste, qui passe à la ligne. Sinon trois copies se suivent sur une ligne ;
      chacune avance de sa propre largeur puis recommence, le raccord ne se voit pas (voir le bloc « Avec JavaScript » plus bas). */
@@ -123,14 +149,42 @@
   .v2-bande li { display: flex; align-items: center; gap: var(--espace-8); white-space: nowrap; }
   .v2-bande li::before { content: ""; flex: none; width: calc(0.62em * var(--etirement)); height: 0.62em; border: 0.17em solid var(--ambre); border-radius: var(--rayon-rond); }
   @keyframes v2-defile { to { translate: -100% 0; } }
+  /* Grandes lignes (composant Piliers, sans illustration) : le titre à gauche, l'explication à droite, un filet au-dessus.
+     Le filet se trace à l'arrivée (composant Mouvement) et passe à l'ambre au survol. */
+  .v2-lignes { margin: 0; padding: 0; list-style: none; }
+  .v2-lignes > li { position: relative; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: var(--espace-4) var(--espace-16); padding-block: var(--espace-8) var(--espace-16); }
+  .v2-lignes > li:last-child { padding-bottom: 0; }
+  .v2-lignes p { text-wrap: pretty; } /* pas de mot seul sur la dernière ligne */
+  .v2-lignes > li::before, .v2-lignes > li::after { content: ""; position: absolute; inset: 0 0 auto; height: 1px; background: var(--trait-fort); transform-origin: 0 50%; }
+  .v2-lignes > li::after { background: var(--ambre); scale: 0 1; transition: scale var(--duree-longue) var(--courbe); }
   /* Accueil, réalisations : le texte et l'écran côte à côte, en alternance. L'écran se redresse en entrant dans la page
-     (--p vient du composant Scene ; sans lui, l'écran est à plat). */
+     (--q), puis la page du site défile dans sa fenêtre (--v), de son premier écran au dernier. --p vient du composant Scene ;
+     sans lui, l'écran est à plat, sur le haut de la page. */
   .v2-rea { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--espace-16); }
+  .v2-rea:nth-of-type(even) { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); }
   .v2-rea:nth-of-type(even) > :first-child { order: 1; }
-  .v2-rea__ecran { perspective: 1600px; }
-  .v2-rea__ecran > .v2-navig { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--p, 1)) * 26deg)) scale(calc(0.9 + var(--p, 1) * 0.1)); }
-  /* Accueil, méthode : un trait ambre se trace au-dessus des étapes. */
-  .v2-fil::before { content: ""; display: block; height: 3px; margin-bottom: var(--espace-8); border-radius: var(--rayon-rond); background: linear-gradient(90deg, var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
+  .v2-rea__ecran { --q: min(var(--p, 1) * 2.6, 1); --v: clamp(0, (var(--p, 0) - 0.32) * 1.6, 1); position: relative; perspective: 1600px; }
+  .v2-rea__ecran > .v2-navig { transform-origin: 50% 100%; transform: rotateX(calc((1 - var(--q)) * 26deg)) scale(calc(0.9 + var(--q) * 0.1)); }
+  .v2-rea__page { position: absolute; inset: 0 0 auto; width: 100%; height: auto; translate: 0 calc(var(--v) * (62.5cqi - 100%)); } /* 62.5cqi : la hauteur de l'écran, au format 16/10 */
+  .v2-rea__lien { container-type: size; position: absolute; inset: 0; border-radius: var(--rayon-s); }
+  .v2-rea__lien span { display: none; }
+  /* La méthode : un trait ambre relie les étapes. Quand il atteint une étape, son rond s'allume et s'étire (--on). */
+  .v2-fil .em-etapes { position: relative; gap: var(--espace-8); }
+  .v2-fil .em-etapes::before { content: ""; position: absolute; inset: 21px 0 auto; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
+  .v2-fil .em-etape { --on: clamp(0, (var(--p, 1) * var(--n) - var(--i)) * 5, 1); position: relative; padding: 0; border: 0; background: none; }
+  .v2-fil .em-etape::before { width: calc(44px * (1 + (var(--etirement) - 1) * var(--on))); min-width: 0; height: 44px; margin-bottom: var(--espace-4); background: color-mix(in srgb, var(--ambre) calc(var(--on) * 100%), var(--surface-haute)); font-size: 15px; color: var(--abysse); }
+  /* Accueil, portrait : la photo s'ouvre depuis la forme du o (--f, ce qu'il reste à ouvrir). */
+  .v2-portrait { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--espace-24); margin-top: var(--espace-40); }
+  .v2-portrait__image { --f: calc(1 - var(--p, 1)); overflow: hidden; aspect-ratio: 4 / 5; clip-path: inset(calc(var(--f) * 14%) calc(var(--f) * 12%) calc(var(--f) * 50%) round calc(var(--rayon-l) + var(--f) * 300px)); }
+  .v2-portrait__image img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--f) * 0.12); transform-origin: 50% 30%; }
+  /* Sites web, l'atelier : la même ouverture, jusqu'aux bords de l'écran. */
+  .v2-atelier { --f: calc(1 - var(--p, 1)); position: relative; overflow: hidden; height: min(56.5vw, 92svh); margin-top: var(--espace-24); clip-path: inset(calc(var(--f) * 27%) calc(var(--f) * 28%) round calc(var(--f) * 400px)); }
+  .v2-atelier > img { object-position: 56% 62%; scale: calc(1 + var(--f) * 0.22); transform-origin: 54% 62%; }
+  .v2-atelier > .em-etiquette { position: absolute; right: var(--marge); bottom: var(--espace-6); opacity: calc(1 - var(--f) * 5); }
+  .v2-portrait__texte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-8); }
+  /* Lecture : chaque mot s'éclaire à son tour (--n sur --mots), avec une traîne de huit mots. Avant cela il reste lisible (4,6:1). */
+  .v2-lecture-mots p { margin: 0; font: 400 clamp(21px, 2.1vw, 30px)/1.45 var(--font-texte); text-wrap: pretty; }
+  .v2-lecture-mots .v2-mot { display: inline; white-space: nowrap; opacity: calc(0.58 + 0.42 * clamp(0, (var(--p, 1) * (var(--mots) + 8) - var(--n)) / 8, 1)); }
 
   /* Questions fréquentes : des <details> natifs. Le rond s'étire en pilule orange quand la réponse est ouverte. */
   .v2-faq { width: 100%; max-width: 920px; margin-inline: auto; border-top: 1px solid var(--trait); }
@@ -141,6 +195,12 @@
   .v2-faq details[open] summary::after { width: calc(14px * var(--etirement) * 1.4); border-color: var(--ambre); background: var(--ambre); }
   .v2-faq summary:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
   .v2-faq details > p { padding-bottom: var(--espace-6); color: var(--encre-douce); }
+  /* Ouverture fluide, là où le navigateur sait animer une hauteur automatique ; ailleurs, elle est immédiate. */
+  @supports (interpolate-size: allow-keywords) {
+    .v2-faq { interpolate-size: allow-keywords; }
+    .v2-faq details::details-content { height: 0; overflow: clip; opacity: 0; transition: height var(--duree) var(--courbe), opacity var(--duree) var(--courbe), content-visibility var(--duree) allow-discrete; }
+    .v2-faq details[open]::details-content { height: auto; opacity: 1; }
+  }
 
   /* Offres : chaque bouton radio affiche le panneau de même rang. Sans bouton (une seule série), tout est affiché. */
   .v2-offres { display: flex; flex-direction: column; gap: var(--espace-8); }
@@ -188,22 +248,30 @@
   }
   @keyframes v2-entre { from { opacity: 0; translate: 0 28px; } }
   /* Lueur : au survol, une lumière ambre suit le curseur sur la carte (--x, --y viennent du composant Mouvement),
-     et le bord s'éclaire au même endroit. Une carte qui est un lien se soulève un peu. */
+     et le bord s'éclaire au même endroit. */
   @media (hover: hover) {
-    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution) { position: relative; }
-    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution)::after,
-    :is(.em-service, .em-pilier, .em-offre, .em-solution)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity var(--duree) var(--courbe); pointer-events: none; }
-    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution)::after { background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--ambre) 11%, transparent), transparent 70%); }
-    :is(.em-service, .em-pilier, .em-offre, .em-solution)::before { padding: 1px; background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0%), var(--ambre), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
-    :is(.em-service, .em-pilier, .em-offre, .em-etape, .em-solution):hover::after,
-    :is(.em-service, .em-pilier, .em-offre, .em-solution):hover::before { opacity: 1; }
-    .em-service { transition: border-color var(--duree-courte), background-color var(--duree-courte), translate var(--duree) var(--courbe), box-shadow var(--duree) var(--courbe); }
-    .em-service:hover { translate: 0 -4px; box-shadow: var(--ombre-flottante); }
+    :is(.em-pilier, .em-offre, .em-solution) { position: relative; }
+    :is(.em-pilier, .em-offre, .em-solution)::after,
+    :is(.em-pilier, .em-offre, .em-solution)::before { content: ""; position: absolute; inset: 0; border-radius: inherit; opacity: 0; transition: opacity var(--duree) var(--courbe); pointer-events: none; }
+    :is(.em-pilier, .em-offre, .em-solution)::after { background: radial-gradient(24rem circle at var(--x, 50%) var(--y, 0%), color-mix(in srgb, var(--ambre) 11%, transparent), transparent 70%); }
+    :is(.em-pilier, .em-offre, .em-solution)::before { padding: 1px; background: radial-gradient(16rem circle at var(--x, 50%) var(--y, 0%), var(--ambre), transparent 70%); -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor; mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+    :is(.em-pilier, .em-offre, .em-solution):hover::after,
+    :is(.em-pilier, .em-offre, .em-solution):hover::before { opacity: 1; }
+    /* Le panneau d'une expertise : l'illustration avance d'un pas devant la photo. */
+    .v2-panneau { transition: border-color var(--duree-courte); }
+    .v2-panneau:hover { border-color: var(--trait-fort); }
+    .v2-panneau__visuel { transition: translate var(--duree-longue) var(--courbe), scale var(--duree-longue) var(--courbe); }
+    .v2-panneau:hover .v2-panneau__visuel { translate: 0 -8px; scale: 1.03; }
     /* Le rond d'une question s'étire au survol, comme tout rond de l'interface ; ouverte, elle garde sa pilule ambre. */
     .v2-faq summary:hover::after { width: calc(14px * var(--etirement)); border-color: var(--encre); }
     /* L'écran d'une réalisation se soulève quand on survole sa ligne. */
     .v2-rea__ecran > .v2-navig { transition: translate var(--duree) var(--courbe), border-color var(--duree-courte); }
     .v2-rea:hover .v2-navig { translate: 0 -6px; border-color: var(--trait-fort); }
+    .v2-lignes > li:hover::after { scale: 1; }
+    /* « Voir le site » : un rond ambre qui suit le curseur sur la fenêtre (--x, --y du composant Mouvement) et s'étire en pilule. */
+    .v2-rea__lien span { position: absolute; top: 0; left: 0; display: flex; align-items: center; gap: var(--espace-3); padding: 18px 24px; background: var(--ambre); font: 600 16px/1 var(--font-texte); white-space: nowrap; color: var(--abysse); translate: calc(var(--x, 50cqw) - 50%) calc(var(--y, 50cqh) - 50%); clip-path: inset(0 calc(50% - 26px) round 99px); opacity: 0; transition: translate 140ms ease-out, opacity var(--duree-courte), clip-path var(--duree) var(--courbe); pointer-events: none; }
+    .v2-rea__lien span svg { width: 16px; height: 16px; }
+    .v2-rea__lien:hover span { clip-path: inset(0 round 99px); opacity: 1; }
   }
 
   /* ——— Illustrations codées (components/interfaces) ———
@@ -349,20 +417,33 @@
   .v2-plan i:nth-child(1) { left: calc(8cqi + var(--n) * 9cqi + var(--t, 0) * 34cqi); top: 22%; width: 30cqi; height: 12cqi; border-radius: 12cqi; background: var(--ambre); }
   .v2-plan i:nth-child(2) { right: calc(9cqi + var(--n) * 4cqi); bottom: 14%; width: 17cqi; aspect-ratio: 1; border: 2.4cqi solid var(--givre); border-radius: 50%; scale: calc(0.75 + var(--t, 0) * 0.5); }
   .v2-plan i:nth-child(3) { left: 8cqi; bottom: 26%; width: calc(34cqi - var(--n) * 4cqi); height: 3.4cqi; border-radius: 3cqi; background: var(--givre); box-shadow: 0 6.4cqi 0 var(--acier); }
-  /* La vue du ciel (carte « Drone immobilier ») : l'image recule pendant que le drone monte, de 12 à 48 mètres.
-     L'affichage de vol est dessiné par-dessus : coins du cadre, viseur, enregistrement, batterie, altitude et vitesse. */
-  .v2-ciel { container-type: inline-size; counter-reset: altitude calc(12 + var(--p, 1) * 36); }
-  .v2-ciel > :is(img, video) { scale: calc(1.3 - var(--p, 1) * 0.3); }
-  .v2-ciel figcaption { position: absolute; inset: 0; display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: 5cqi; background: radial-gradient(transparent 45%, rgb(6 20 27 / 0.6)); font: 500 clamp(10px, 2.3cqi, 14px)/1.5 var(--font-texte); letter-spacing: 0.08em; color: var(--givre); }
-  .v2-ciel figcaption::before { content: ""; position: absolute; inset: 3cqi; border: 2px solid var(--givre); -webkit-mask: linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0, linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%; mask: linear-gradient(#000 0 0) 0 0, linear-gradient(#000 0 0) 100% 0, linear-gradient(#000 0 0) 0 100%, linear-gradient(#000 0 0) 100% 100%; -webkit-mask-size: 4.5cqi 4.5cqi; mask-size: 4.5cqi 4.5cqi; -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: 0.8; }
-  .v2-ciel figcaption::after { content: ""; position: absolute; top: 50%; left: 50%; width: 7cqi; aspect-ratio: 1; translate: -50% -50%; border: 1.5px solid var(--givre); border-radius: 50%; background: radial-gradient(var(--givre) 0 0.5cqi, transparent 0); opacity: 0.7; }
-  .v2-ciel figcaption > :nth-child(even) { justify-self: end; }
-  .v2-ciel figcaption > :nth-child(n + 3) { align-self: end; }
-  .v2-ciel__rec::before { content: ""; display: inline-block; width: 0.7em; aspect-ratio: 1; margin-right: 0.6em; border-radius: 50%; background: var(--ambre); }
-  .v2-ciel__batterie::before { content: ""; display: inline-block; width: 1.9em; height: 0.9em; margin-right: 0.6em; vertical-align: -0.08em; border: 1.5px solid var(--givre); border-radius: 0.2em; background: linear-gradient(90deg, var(--givre) 86%, transparent 0) content-box; padding: 1.5px; }
-  .v2-ciel__vol b::before { content: counter(altitude); }
-  .v2-ciel__vol i { display: block; }
-  .v2-ciel .em-etiquette { position: absolute; top: 5cqi; left: 50%; translate: -50% 0; border-color: var(--givre); background: rgb(6 20 27 / 0.5); color: var(--givre); letter-spacing: 0; }
+  /* La visite (composant Visite) : la maison vue du ciel, puis son séjour. Par défaut, deux images côte à côte ;
+     avec JavaScript, une seule scène en plein écran (plus bas). --ox et --oy : la baie éclairée, vers laquelle on avance. */
+  .v2-visite { --ox: 54%; --oy: 60.5%; margin-top: var(--espace-40); }
+  .v2-visite__cadre { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--espace-4); width: min(100% - 2 * var(--marge), var(--largeur-contenu)); margin-inline: auto; }
+  .v2-visite__plan { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--rayon-m); }
+  .v2-visite__plan > figure { position: absolute; inset: 0; margin: 0; }
+  .v2-visite__plan > figure > :is(img, video) { object-position: var(--cadrage, var(--ox)) var(--oy); transform-origin: var(--ox) var(--oy); }
+  .v2-visite__sejour { --cadrage: 44%; }
+  .v2-visite__plan > p { position: absolute; inset: auto 0 0; margin: 0; padding: var(--espace-24) var(--marge) calc(var(--bas, 0px) + var(--espace-8)); background: linear-gradient(transparent, rgb(6 20 27 / 0.82)); text-align: center; font: 400 clamp(26px, 3.6vw, 52px)/1.1 var(--font-titre); letter-spacing: -0.03em; color: var(--givre); }
+  .v2-visite__plan > .em-etiquette { position: absolute; z-index: 1; top: calc(var(--haut, 0px) + var(--espace-6)); left: 50%; translate: -50% 0; border-color: var(--givre); background: rgb(6 20 27 / 0.5); color: var(--givre); }
+  /* L'affichage de vol du drone : coins du cadre, viseur posé sur la baie, enregistrement, batterie, altitude et vitesse. */
+  .v2-vol { --coin: clamp(18px, 2.6vw, 36px); --cadre: linear-gradient(#000 0 0); position: absolute; inset: calc(var(--haut, 0px) + var(--espace-6)) var(--marge) calc(var(--bas, 0px) + 88px); display: grid; grid-template: 1fr 1fr / 1fr 1fr; padding: calc(var(--coin) * 0.7); counter-reset: altitude calc(48 - var(--vol, 0) * 44); font: 500 clamp(12px, 1.1vw, 15px)/1.5 var(--font-texte); letter-spacing: 0.08em; color: var(--givre); }
+  .v2-vol::before { content: ""; position: absolute; inset: 0; border: 2px solid var(--givre); -webkit-mask: var(--cadre) 0 0, var(--cadre) 100% 0, var(--cadre) 0 100%, var(--cadre) 100% 100%; mask: var(--cadre) 0 0, var(--cadre) 100% 0, var(--cadre) 0 100%, var(--cadre) 100% 100%; -webkit-mask-size: var(--coin) var(--coin); mask-size: var(--coin) var(--coin); -webkit-mask-repeat: no-repeat; mask-repeat: no-repeat; opacity: 0.8; }
+  .v2-vol > :nth-child(even) { justify-self: end; }
+  .v2-vol > :nth-child(n + 3) { align-self: end; }
+  .v2-vol__rec::before { content: ""; display: inline-block; width: 0.7em; aspect-ratio: 1; margin-right: 0.6em; border-radius: 50%; background: var(--ambre); }
+  .v2-vol__batterie::before { content: ""; display: inline-block; width: 1.9em; height: 0.9em; margin-right: 0.6em; vertical-align: -0.08em; border: 1.5px solid var(--givre); border-radius: 0.2em; background: linear-gradient(90deg, var(--givre) 86%, transparent 0) content-box; padding: 1.5px; }
+  .v2-vol__altitude b::before { content: counter(altitude); }
+  .v2-vol__altitude i { display: block; }
+  /* Les deux formats (carte « Drone immobilier ») : la même image en paysage, et en portrait devant elle. */
+  .v2-formats { --q: min(var(--p, 1) * 1.6, 1); container-type: inline-size; background: linear-gradient(135deg, var(--ardoise), var(--nuit)); }
+  .v2-formats > span:not(.em-etiquette) { position: absolute; overflow: hidden; border-radius: 2.2cqi; box-shadow: var(--ombre-flottante); }
+  .v2-formats > span:nth-child(1) { left: 6cqi; top: 10cqi; width: 70cqi; aspect-ratio: 16 / 9; }
+  .v2-formats > span:nth-child(2) { right: 7cqi; bottom: 5cqi; width: 26cqi; aspect-ratio: 9 / 16; translate: 0 calc((1 - var(--q)) * 22cqi); }
+  .v2-formats > span:nth-child(2) img { object-position: 52% 50%; }
+  .v2-formats small { position: absolute; left: 2cqi; bottom: 2cqi; padding: 0.9cqi 2cqi; border-radius: var(--rayon-rond); background: rgb(6 20 27 / 0.72); font: 500 clamp(10px, 2.2cqi, 14px)/1.2 var(--font-texte); color: var(--givre); }
+  .v2-formats > .em-etiquette { position: absolute; top: 3cqi; left: 6cqi; min-height: 0; padding: 0.6cqi 1.8cqi; font-size: clamp(10px, 2cqi, 13px); }
   /* Les images clés (carte « Motion design ») : les formes vont d'une image clé à l'autre pendant que la tête de lecture avance
      (--u, linéaire ; --t, adoucie), puis tiennent la pose jusqu'à la fin du tour. Le rond ambre s'étire en avançant. */
   .v2-cles { container-type: inline-size; display: grid; grid-template-rows: minmax(0, 1fr) auto; --u: clamp(0, var(--b) / 0.6, 1); }
@@ -460,6 +541,20 @@
   .v2-reseau li strong { background: var(--surface-haute); color: var(--encre); opacity: var(--v); }
   .v2-reseau :is(strong, .v2-reseau__accord) svg { width: 2cqi; height: 2cqi; color: var(--ambre); }
   .v2-reseau__accord { display: flex; align-items: center; gap: 1cqi; margin: auto 0 0; }
+  /* Le tournage (composant Tournage) : --e est l'ouverture d'une photo, de 0 (haute pilule) à 1 (carré). Au défilement, la photo
+     ouverte est celle dont le rang est le plus proche de --p ; deux voisines se partagent toujours la même largeur, la bande ne
+     bouge donc pas. La photo garde sa taille : son cadre la découvre. Sans --p, celle du milieu est ouverte. */
+  .v2-tournage ul { display: flex; height: clamp(380px, 41vw, 560px); margin: 0 -6px; padding: 0; list-style: none; }
+  .v2-tournage li { --t: max(0, 1 - max(var(--p, 0.5) * 6 - var(--i), var(--i) - var(--p, 0.5) * 6)); --e: calc(var(--t) * var(--t) * (3 - 2 * var(--t))); flex: calc(1 + var(--e) * 4.2) 1 0; min-width: 0; padding-inline: 6px; transition: flex-grow var(--duree) var(--courbe); }
+  .v2-tournage ul:hover > li { --e: 0; }
+  .v2-tournage ul > li:hover { --e: 1; }
+  .v2-tournage figure { position: relative; overflow: hidden; height: 100%; margin: 0; border-radius: calc(64px - var(--e) * 32px); transition: border-radius var(--duree) var(--courbe); }
+  .v2-tournage figure > span:first-child { position: absolute; inset-block: 0; left: 50%; aspect-ratio: 1; min-width: 100%; translate: -50% 0; }
+  .v2-tournage figure > :not(:first-child) { position: absolute; left: var(--espace-6); white-space: nowrap; opacity: calc(var(--e) * 4 - 2); transition: opacity var(--duree) var(--courbe); }
+  .v2-tournage .em-etiquette { top: var(--espace-6); border-color: var(--givre); background: rgb(6 20 27 / 0.5); color: var(--givre); }
+  .v2-tournage figcaption { bottom: var(--espace-6); font: 400 clamp(18px, 1.7vw, 24px)/1.2 var(--font-titre); letter-spacing: -0.02em; color: var(--givre); }
+  .v2-tournage figure::after { content: ""; position: absolute; inset: 60% 0 0; background: linear-gradient(transparent, rgb(6 20 27 / 0.78)); opacity: var(--e); transition: opacity var(--duree) var(--courbe); }
+  .v2-tournage figcaption { z-index: 1; }
   /* Le calendrier du mois : sept jours par ligne ; les photos des publications reviennent une à une dans la boucle (.v2-vient). */
   .v2-mois { container-type: inline-size; display: flex; flex-direction: column; gap: clamp(12px, 2cqi, 24px); margin: 0; padding: clamp(14px, 3cqi, 36px); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-carte); font: 400 clamp(10px, 1.3cqi, 15px)/1.3 var(--font-texte); color: var(--encre-douce); }
   .v2-mois figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0.4em 1.2em; }
@@ -478,6 +573,11 @@
     .v2-reseau__accord { font-size: 2.4cqi; }
   }
   @media (max-width: 768px) {
+    /* La bande va d'un bord à l'autre de l'écran ; une photo s'arrête toujours dans l'alignement du texte. */
+    .v2-tournage { margin-inline: calc(-1 * var(--marge)); }
+    .v2-tournage ul { overflow-x: auto; height: auto; margin: 0; padding-inline: calc(var(--marge) - 6px); scroll-padding-inline: calc(var(--marge) - 6px); scroll-snap-type: x mandatory; scrollbar-width: none; }
+    .v2-tournage li, .v2-tournage ul:hover > li { --e: 1; flex: none; width: 80vw; scroll-snap-align: start; }
+    .v2-tournage figure { height: auto; aspect-ratio: 4 / 5; }
     .v2-mois { border-radius: var(--rayon-m); }
     .v2-mois__jour { aspect-ratio: 1; }
     .v2-mois__jour i { padding: 0.2em 0.4em; }
@@ -509,6 +609,19 @@
     .v2-ouverture__visuel .v2-demande__recue { grid-row: auto; }
     .v2-ouverture__visuel .v2-demande__recue > span { aspect-ratio: 16 / 6; }
   }
+  /* Pendant ce temps (composant PendantCeTemps) : l'image part de la largeur du contenu et gagne les bords de l'écran (--f, ce
+     qu'il reste à ouvrir) ; puis les notifications arrivent une à une (--q passe d'un coup de 0 à 1) : un rond, qui s'étire jusqu'au dernier mot. */
+  .v2-terrain { --f: calc(1 - min(var(--p, 1) * 2, 1)); --cote: max(var(--marge), (100% - var(--largeur-contenu)) / 2); margin-top: var(--espace-40); clip-path: inset(0 calc(var(--f) * var(--cote)) round calc(var(--f) * var(--rayon-l))); }
+  .v2-terrain__cadre { overflow: hidden; height: min(56.25vw, 92svh); }
+  .v2-terrain__cadre > :is(img, video) { object-position: 55% 70%; scale: calc(1.12 - min(var(--p, 1), 1) * 0.12); }
+  .v2-terrain ul { --h: clamp(46px, 4.6vw, 68px); position: absolute; top: 12%; right: max(var(--marge), (100% - var(--largeur-contenu)) / 2); display: grid; gap: var(--espace-3); margin: 0; padding: 0; list-style: none; }
+  .v2-terrain li { --q: clamp(0, (var(--p, 1) - 0.52 - var(--i) * 0.15) * 1000, 1); display: flex; align-items: center; justify-self: start; gap: 0.7em; height: var(--h); padding: 0 1.4em 0 calc(var(--h) * 0.3); border-radius: var(--rayon-rond); background: var(--abysse); font: 500 clamp(15px, 1.5vw, 21px)/1 var(--font-texte); white-space: nowrap; color: var(--encre); opacity: var(--q); clip-path: inset(0 calc((1 - var(--q)) * (100% - var(--h))) 0 0 round 99px); transition: opacity var(--duree-courte), clip-path var(--duree-longue) var(--courbe) 120ms; }
+  .v2-terrain li > i { flex: none; width: calc(var(--h) * 0.4); aspect-ratio: 1; border: calc(var(--h) * 0.11) solid var(--ambre); border-radius: 50%; }
+  .v2-terrain li > small { font-size: 0.82em; font-weight: 400; color: var(--encre-douce); }
+  .v2-terrain li:last-child { background: var(--ambre); color: var(--abysse); }
+  .v2-terrain li:last-child > i { border-color: var(--abysse); }
+  .v2-terrain .em-etiquette { position: absolute; left: max(var(--marge), (100% - var(--largeur-contenu)) / 2); bottom: var(--espace-6); }
+  .v2-terrain .v2-boucle__arret { right: max(var(--marge) - 8px, (100% - var(--largeur-contenu)) / 2 - 8px); bottom: var(--espace-4); }
   /* Les tâches (« L'IA prépare. Vous décidez. ») : chaque ligne se coche à son tour (--v de .v2-moment), la dernière attend l'accord. */
   .v2-taches { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: clamp(20px, 3.4vw, 56px); margin: 0; padding: clamp(14px, 2.6vw, 36px); border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); box-shadow: var(--ombre-carte); }
   .v2-taches__demande { display: flex; flex-direction: column; gap: var(--espace-4); }
@@ -546,15 +659,68 @@
     .v2-bande { --fondu: linear-gradient(90deg, transparent, #000 10%, #000 calc(90% - 44px), transparent calc(100% - 44px)); overflow: hidden; -webkit-mask: var(--fondu); mask: var(--fondu); }
     .v2-bande ul, .v2-bande ul[aria-hidden] { flex: none; display: flex; flex-wrap: nowrap; padding-right: var(--espace-8); }
     .v2-boucle[data-joue] > .v2-bande ul { animation: v2-defile 34s linear infinite; }
-    /* Accueil : la miniature d'une expertise joue sa boucle tant que sa carte est survolée ou a le focus. */
+    /* Accueil : l'illustration d'une expertise joue sa boucle tant que son panneau est survolé ou a le focus. */
     @media (hover: hover) {
-      .em-service:is(:hover, :focus-visible) > :first-child { animation: v2-boucle var(--tour, 10s) linear infinite; }
+      .v2-panneau:is(:hover, :focus-visible) .v2-panneau__visuel > * { animation: v2-boucle var(--tour, 10s) linear infinite; }
     }
+    /* Passage : le logo tient seul le premier écran, qui reste en place pendant qu'on avance (--p) jusqu'à traverser le o.
+       Le logo grossit autour du centre du o, d'un facteur constant par pas : on avance à vitesse régulière. Le rideau qui
+       l'accompagne ne laisse voir la suite que par le creux : le titre, au fond, puis le premier panneau qui monte. */
+    @supports (scale: pow(2, 2)) and (overflow: clip) {
+      .v2-passage { position: relative; z-index: 1; height: calc(100lvh + 150svh); margin: calc(-1 * (var(--tete-haut) + var(--tete-h) + var(--espace-12))) 0 -28lvh; pointer-events: none; }
+      .v2-passage__cadre { position: sticky; top: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: center; height: 100lvh; overflow: clip; }
+      .v2-passage__cadre > * { grid-area: 1 / 1; min-width: 0; }
+      .v2-passage .v2-logo { --approche: min(var(--p, 0) * 2, 1); translate: calc((50% * (1 + var(--reserve)) - var(--ox)) * var(--approche)) calc((50% - var(--oy)) * var(--approche)); scale: pow(var(--zoom, 1), var(--p, 0)); transform-origin: var(--ox) var(--oy); }
+      .v2-passage .v2-logo__rideau { display: block; }
+      /* Le titre vient à notre rencontre moins vite que le logo : il tient toujours dans le creux. */
+      .v2-passage__suite { order: -1; margin-block: 0; opacity: clamp(0, (var(--p, 0) - 0.22) * 5, 1); scale: pow(var(--zoom, 1), (var(--p, 0) - 1) * 0.5); pointer-events: auto; }
+      /* Au premier pas, la bande s'efface et le logo ne réagit plus au survol. */
+      .v2-passage__bande { z-index: 1; align-self: end; margin-block: 0 calc(100lvh - 100svh + var(--barre, 0px) + var(--espace-12)); }
+      .v2-passage__bande, .v2-passage .v2-ouverture__logo { animation: 1s linear calc(var(--p, 0) * -1s) paused both; }
+      .v2-passage__bande { animation-name: v2-efface; }
+      .v2-passage .v2-ouverture__logo { animation-name: v2-sourd; }
+
+      /* La visite (page Vidéo) : la scène reste en place. Le drone avance vers la baie (--vol) ; le séjour s'y ouvre (--r), d'abord petit
+         et lointain, puis il remplit l'écran. Le tout suit le défilement (--p). */
+      .v2-visite { --haut: calc(var(--tete-haut) + var(--tete-h)); --bas: calc(100lvh - 100svh + var(--barre, 0px)); --vol: min(var(--p, 0) / 0.62, 1); --ouvre: clamp(0, (var(--p, 0) - 0.26) / 0.48, 1); --r: calc(var(--ouvre) * var(--ouvre)); height: calc(100lvh + 180svh); }
+      .v2-visite__cadre { position: sticky; top: 0; display: block; width: auto; height: 100lvh; overflow: clip; }
+      .v2-visite__plan { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
+      .v2-visite__ciel > figure > :is(img, video) { scale: pow(3.4, var(--vol)); }
+      .v2-visite__ciel > :is(p, .em-etiquette), .v2-vol { opacity: clamp(0, (0.36 - var(--p, 0)) * 8, 1); }
+      .v2-visite__sejour { --reste: calc(1 - var(--r)); clip-path: inset(calc(var(--oy) * var(--reste)) calc((100% - var(--ox)) * var(--reste)) calc((100% - var(--oy)) * var(--reste)) calc(var(--ox) * var(--reste)) round calc(var(--reste) * 50lvh)); }
+      .v2-visite__sejour > figure > :is(img, video) { scale: calc(0.4 + var(--r) * 0.6 + max(0, var(--p, 0) - 0.74) * 0.3); }
+      .v2-visite__sejour > :is(p, .em-etiquette) { opacity: clamp(0, (var(--p, 0) - 0.66) * 8, 1); }
+      @media (min-width: 769px) { .v2-vol { bottom: calc(var(--bas) + var(--espace-8)); } } /* sur téléphone et à l'arrêt, au-dessus de la légende */
+      .v2-visite .v2-boucle__arret { right: calc(var(--marge) - 8px); bottom: calc(var(--bas) + var(--espace-6)); }
+    }
+    @keyframes v2-efface { from { pointer-events: auto; } 14%, to { opacity: 0; visibility: hidden; } }
+    @keyframes v2-sourd { from, 3% { pointer-events: auto; } 4%, to { pointer-events: none; } }
+    /* Superposition des panneaux. Chaque ligne s'étend jusqu'au bas de la liste (grid-row) : son panneau y reste collé sous
+       l'en-tête pendant que les suivants arrivent. Un panneau couvert recule et s'assombrit, au rythme de l'arrivée du suivant
+       (repère --suite-i, posé au sommet de la ligne suivante). Au clavier, le panneau actif repasse devant. */
+    @media (min-width: 1081px) and (min-height: 700px) {
+      .v2-panneaux { --h: clamp(480px, 100svh - 190px, 680px); grid-template-rows: repeat(4, var(--h)); timeline-scope: --suite-1, --suite-2, --suite-3; }
+      .v2-panneaux > li { position: relative; grid-area: calc(var(--i) + 1) / 1 / -1; pointer-events: none; }
+      .v2-panneaux > li:focus-within { z-index: 1; }
+      .v2-panneau { position: sticky; top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6) + var(--i) * 14px); height: var(--h); transform-origin: 50% 0; pointer-events: auto; }
+      @supports (animation-timeline: view()) {
+        .v2-panneaux > li::before { content: ""; position: absolute; top: 0; height: 1px; view-timeline: var(--repere); }
+        .v2-panneaux > li:nth-child(2) { --repere: --suite-1; }
+        .v2-panneaux > li:nth-child(3) { --repere: --suite-2; }
+        .v2-panneaux > li:nth-child(4) { --repere: --suite-3; }
+        .v2-panneaux > li:not(:last-child) .v2-panneau { animation: v2-recule linear both; animation-range: cover 35% cover 88%; }
+        .v2-panneaux > li:not(:last-child) .v2-panneau:focus-visible { animation: none; } /* au clavier : devant, et en pleine lumière */
+        .v2-panneaux > li:nth-child(1) .v2-panneau { animation-timeline: --suite-1; }
+        .v2-panneaux > li:nth-child(2) .v2-panneau { animation-timeline: --suite-2; }
+        .v2-panneaux > li:nth-child(3) .v2-panneau { animation-timeline: --suite-3; }
+      }
+    }
+    @keyframes v2-recule { to { scale: 0.94; filter: brightness(0.5); } }
 
     /* Le drone (page Vidéo, composant Survol) : il traverse l'écran dans la marge entre deux sections, sur une ligne à mi-hauteur
        de cette marge (--saut). --p va de 0 (la ligne entre en bas de l'écran) à 1 (elle arrive en haut) ; --dx est le bord gauche du drone.
        Sa trace le suit et s'efface derrière lui. La scène n'a pas de hauteur : elle ne déplace rien dans la page. */
-    .v2-ciel__rec::before { animation: v2-enregistre 1.2s steps(2, jump-none) infinite; }
+    .v2-vol__rec::before { animation: v2-enregistre 1.2s steps(2, jump-none) infinite; }
     @supports (overflow-x: clip) {
       .v2-survol { --saut: var(--espace-40); --dw: clamp(110px, 15vw, 230px); --dx: calc(var(--p, 0) * (100vw + var(--dw)) - var(--dw)); display: block; position: relative; z-index: 1; top: calc(var(--saut) / 2); height: 0; overflow-x: clip; pointer-events: none; }
       .v2-survol__drone { position: absolute; top: 0; left: 0; width: var(--dw); height: auto; translate: var(--dx) -50%; rotate: 5deg; scale: calc(0.8 + sin(var(--p, 0) * 0.5turn) * 0.25); animation: v2-stationnaire 2.2s ease-in-out infinite alternate; }
@@ -592,7 +758,19 @@
     .v2-tete .em-nav__liens, .v2-tete__appel { display: none; }
     .v2-chantier__cadre { grid-template-columns: minmax(0, 1fr); gap: var(--espace-8); padding-bottom: 76px; }
     .v2-chantier__ecran { position: static; order: -1; }
-    /* La barre d'action ne doit pas recouvrir la fin du pied de page. */
+    .v2-panneau { grid-template-columns: minmax(0, 1fr); border-radius: var(--rayon-m); }
+    .v2-panneau__photo { order: -1; }
+    .v2-panneau__texte { padding: var(--espace-8) var(--espace-6) var(--espace-6); }
+    /* La méthode, en colonne : le trait descend à gauche et relie les ronds. */
+    .v2-fil .em-etapes { grid-template-columns: minmax(0, 1fr); gap: var(--espace-12); }
+    .v2-fil .em-etapes::before { inset: 0 auto 0 21px; width: 2px; height: auto; background: linear-gradient(var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
+    .v2-fil .em-etape { min-height: 44px; padding-left: 100px; gap: var(--espace-2); }
+    .v2-fil .em-etape::before { position: absolute; top: 0; left: 0; }
+    .v2-fil .em-etape .em-titre-3 { padding-top: 8px; }
+    .v2-portrait { grid-template-columns: minmax(0, 1fr); gap: var(--espace-12); }
+    .v2-portrait__image { width: min(100%, 560px); margin-inline: auto; }
+    /* La barre d'action ne doit recouvrir ni la bande du premier écran, ni la fin du pied de page. */
+    .v2-passage__bande, .v2-visite { --barre: calc(52px + 2 * var(--espace-3) + env(safe-area-inset-bottom, 0px)); }
     body { padding-bottom: calc(52px + 2 * var(--espace-3) + env(safe-area-inset-bottom, 0px)); }
   }
   @media (max-width: 768px) {
@@ -605,7 +783,13 @@
     .v2-survol { --saut: var(--espace-24); }
     .v2-bloc { gap: var(--espace-12); margin-top: var(--espace-24); }
     .v2-deux { grid-template-columns: 1fr; gap: var(--espace-3); }
-    .v2-rea { grid-template-columns: 1fr; gap: var(--espace-8); }
+    .v2-rea, .v2-rea:nth-of-type(even), .v2-lignes > li { grid-template-columns: minmax(0, 1fr); }
+    .v2-rea { gap: var(--espace-8); }
+    .v2-lignes > li { padding-block: var(--espace-6) var(--espace-12); }
+    .v2-portrait, .v2-atelier, .v2-visite, .v2-terrain { margin-top: var(--espace-24); }
+    .v2-terrain__cadre { height: 130vw; }
+    .v2-terrain ul { top: var(--espace-6); right: auto; left: var(--marge); }
+    .v2-atelier { height: 120vw; clip-path: inset(calc(var(--f) * 36%) calc(var(--f) * 12%) round calc(var(--f) * 400px)); }
     .v2-rea > :first-child { order: 1; }
     .em-pied { margin-top: var(--espace-16); }
   }

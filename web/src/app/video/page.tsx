@@ -4,7 +4,7 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
-import { ImagesCles, Montage, Regie, Survol, VueDuCiel } from "@/components/interfaces/Video";
+import { Formats, ImagesCles, Montage, Regie, Survol, Visite } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { combinaison, euros, minimum } from "@/lib/prix";
@@ -24,7 +24,7 @@ const SITUATIONS = [
   { titre: "Votre lieu se raconte mal en photo.", texte: "Un tournage au drone montre l’ensemble : un bâtiment, un chantier, un domaine, un stade." },
 ];
 
-// Motion design : une animation dessinée en CSS. Drone : une vue du ciel générée (Higgsfield), étiquetée « Exemple ». Aucune n'est une réalisation.
+// Motion design : une animation dessinée en CSS. Drone : une photo générée (Higgsfield), étiquetée « Exemple ». Aucune n'est une réalisation.
 const PRESTATIONS: Prestation[] = [
   {
     nom: "Motion design",
@@ -42,11 +42,7 @@ const PRESTATIONS: Prestation[] = [
     pour: "Pour donner envie de visiter.",
     points: ["Photos et vidéo, au sol et vues du ciel", "Tout est retouché et monté, prêt à publier", "Format portrait et format paysage pour vos réseaux"],
     choix: "Pour une annonce qui se remarque et un mandat qui se signe.",
-    visuel: (
-      <Boucle>
-        <VueDuCiel />
-      </Boucle>
-    ),
+    visuel: <Formats />,
   },
 ];
 
@@ -108,8 +104,10 @@ export default function Video() {
         </Scene>
       </section>
 
-      {/* Le drone traverse la page dans la marge entre deux sections, puis se pose sur le contact. */}
+      {/* Le drone traverse la page dans la marge entre deux sections, puis se pose sur le contact. Ici, il annonce ce qu'il filme. */}
       <Survol />
+
+      <Visite />
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">

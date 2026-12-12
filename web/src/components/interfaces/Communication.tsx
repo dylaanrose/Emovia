@@ -1,5 +1,6 @@
 import type { CSSProperties } from "react";
 import { Coche } from "@/components/ds/Bouton";
+import { Scene } from "@/components/scroll/Scene";
 import { Exemple, MarqueExemple } from "./Navigateur";
 
 // Les illustrations de la page Communication : le mois d'un commerce d'exemple, une boulangerie. Ses photos sont
@@ -88,6 +89,38 @@ export const Fil = ({ tot }: { tot?: boolean }) => (
       </p>
     </div>
   </div>
+);
+
+// ——— Le tournage : les photos du mois, côte à côte. Fermée, une photo est une haute pilule ; ouverte, elle s'étire jusqu'au
+// carré et montre sa légende. Au défilement (--p de Scene), l'ouverture passe de l'une à l'autre ; au survol, c'est la
+// photo survolée qui s'ouvre. Sur téléphone : une rangée de photos ouvertes, à faire glisser au doigt. ———
+
+const TOURNAGE = [
+  ["comptoir", "Avant l’ouverture."],
+  ["pains", "Les pains du jour."],
+  ["croissants", "Sortie du four, dès l’aube."],
+  ["mains", "Le pétrissage, à la main."],
+  ["tartes", "Les tartes du dimanche."],
+  ["four", "La fournée du vendredi."],
+  ["cafe", "Le café du matin."],
+];
+
+export const Tournage = () => (
+  <Scene className="v2-tournage">
+    <ul aria-label="Exemple : les photos d’un tournage dans une boulangerie">
+      {TOURNAGE.map(([nom, texte], n) => (
+        <li key={nom} style={{ "--i": n } as CSSProperties}>
+          <figure>
+            <span>
+              <Exemple src={photo(nom)} sizes="(max-width: 768px) 100vw, 580px" />
+            </span>
+            <MarqueExemple />
+            <figcaption>{texte}</figcaption>
+          </figure>
+        </li>
+      ))}
+    </ul>
+  </Scene>
 );
 
 // ——— Le calendrier du mois : quatre semaines, trois publications par semaine (lundi, mercredi, vendredi).

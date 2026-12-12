@@ -8,7 +8,7 @@ import { gsap } from "@/lib/gsap";
 // Sans JavaScript ou avec « mouvement réduit », --p n'existe pas : chaque illustration garde son état de repos.
 type Props = {
   className?: string;
-  debut?: string; // repères ScrollTrigger : « haut du bloc, position dans l'écran »
+  debut?: string | number; // repères ScrollTrigger : « haut du bloc, position dans l'écran » ; un nombre = pixels depuis le haut de la page
   fin?: string;
   children: ReactNode;
 };

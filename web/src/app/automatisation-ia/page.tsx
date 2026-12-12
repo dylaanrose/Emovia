@@ -3,7 +3,7 @@ import { Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
-import { Demande, Taches } from "@/components/interfaces/Automatisation";
+import { Demande, PendantCeTemps, Taches } from "@/components/interfaces/Automatisation";
 import { Boucle } from "@/components/interfaces/Boucle";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
@@ -89,12 +89,14 @@ export default function AutomatisationIA() {
         <Piliers items={SITUATIONS} />
       </section>
 
+      <PendantCeTemps />
+
       <section id="prestations" className="v2-conteneur v2-bloc">
         <Entete titre="L’IA prépare. Vous décidez." />
         <Boucle>
           <Taches />
         </Boucle>
-        <Piliers items={MAIN} numerote={false} />
+        <Piliers items={MAIN} />
       </section>
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
@@ -108,7 +110,7 @@ export default function AutomatisationIA() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
-        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+        <Scene className="v2-fil" debut="top 80%" fin="bottom 60%">
           <Etapes items={METHODE} />
         </Scene>
       </section>

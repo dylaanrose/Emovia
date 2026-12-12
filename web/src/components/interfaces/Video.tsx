@@ -2,6 +2,7 @@ import Image from "next/image";
 import type { CSSProperties, ReactNode } from "react";
 import { Coche } from "@/components/ds/Bouton";
 import { Scene } from "@/components/scroll/Scene";
+import { Boucle } from "./Boucle";
 import { Clip, Exemple, MarqueExemple, Navigateur } from "./Navigateur";
 import { PasAPas, rang } from "./PasAPas";
 
@@ -188,30 +189,54 @@ export function Survol({ className = "" }: { className?: string }) {
   );
 }
 
-// Le visuel de la carte « Drone immobilier » : ce que voit le drone, avec son affichage de vol. La vidéo est générée
-// (Higgsfield) et étiquetée « Exemple » : ce n'est pas une réalisation. Dans un composant Boucle, elle joue ; sinon seule
-// sa première image est affichée. Pendant le défilement (--p de la scène qui contient la carte), le drone prend de
-// l'altitude : l'image recule et le compteur monte. Au repos : l'état final.
-export function VueDuCiel() {
+// La visite : les deux boucles de la maison d'exemple, en plein écran. Au défilement, le drone descend vers la baie éclairée,
+// puis on y entre : le séjour s'ouvre dans la forme du o, au même endroit (voir « La visite » dans globals.css).
+// Vidéos générées (Higgsfield), étiquetées « Exemple » : ce ne sont pas des réalisations.
+// Sans JavaScript ou en mouvement réduit : les deux images, côte à côte.
+export function Visite() {
   return (
-    <figure
-      className="em-media em-media--m v2-ciel"
-      role="img"
-      aria-label="Exemple de retour vidéo d’un drone : une maison et son jardin vus du ciel, à la tombée du jour."
-    >
-      <Clip src="video/ciel" sizes="(max-width: 768px) 92vw, 45vw" />
-      <figcaption aria-hidden="true">
-        <span className="v2-ciel__rec">REC</span>
-        <span className="v2-ciel__batterie">86&nbsp;%</span>
-        <span className="v2-ciel__vol">
-          ALT <b /> m<i />
-          18 km/h
-        </span>
-        <MarqueExemple />
-      </figcaption>
-    </figure>
+    <Scene className="v2-visite" debut="top top" fin="bottom bottom">
+      <Boucle className="v2-visite__cadre">
+        <div className="v2-visite__plan v2-visite__ciel">
+          <figure role="img" aria-label="Exemple de vidéo immobilière au drone : une maison et son jardin vus du ciel, à la tombée du jour.">
+            <Clip src="video/ciel-grand" sizes="100vw" leger />
+            <figcaption className="v2-vol" aria-hidden="true">
+              <span className="v2-vol__rec">REC</span>
+              <span className="v2-vol__batterie">86&nbsp;%</span>
+              <span className="v2-vol__altitude">
+                ALT <b /> m<i />
+                18 km/h
+              </span>
+            </figcaption>
+          </figure>
+          <MarqueExemple />
+          <p>Vue du ciel.</p>
+        </div>
+        <div className="v2-visite__plan v2-visite__sejour">
+          <figure role="img" aria-label="La même maison, de l’intérieur : le séjour éclairé, ouvert sur la terrasse.">
+            <Clip src="video/sejour-grand" sizes="100vw" leger />
+          </figure>
+          <MarqueExemple />
+          <p>Puis de l’intérieur.</p>
+        </div>
+      </Boucle>
+    </Scene>
   );
 }
+
+// Le visuel de la carte « Drone immobilier » : la même image livrée dans les deux formats, paysage et portrait.
+// Le portrait glisse à sa place pendant que la carte monte dans l'écran (--p de la scène qui la contient).
+export const Formats = () => (
+  <figure className="em-media em-media--m v2-formats" aria-hidden="true">
+    {["Paysage", "Portrait"].map((format) => (
+      <span key={format}>
+        <Exemple src="video/facade" sizes="(max-width: 768px) 80vw, 40vw" />
+        <small>{format}</small>
+      </span>
+    ))}
+    <MarqueExemple />
+  </figure>
+);
 
 // Le visuel de la carte « Motion design » : une animation et sa ligne de temps. Les formes vont d'une image clé à l'autre
 // pendant que la tête de lecture avance, en boucle (composant Boucle). Tout est dessiné : rien ici n'est une réalisation.

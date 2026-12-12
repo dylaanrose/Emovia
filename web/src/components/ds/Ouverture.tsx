@@ -18,7 +18,7 @@ export function Ouverture({ titre, chapeau, lien, mention, visuel, logo }: Props
     <section className="v2-conteneur v2-ouverture">
       {logo && (
         <h1 className="v2-ouverture__logo">
-          <Logo className="v2-grandlogo" />
+          <Logo rideau className="v2-grandlogo" />
           <span className="sr-only"> Agency&nbsp;: sites web, vidéo, communication et automatisation IA dans le Bas-Rhin</span>
         </h1>
       )}

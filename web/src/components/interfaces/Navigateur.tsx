@@ -26,12 +26,16 @@ const CAPTURES = {
   eclipsia: "Page d’accueil du site Eclipsia",
 };
 
-// decor : la capture sert de simple photo dans une illustration, elle n'est pas annoncée aux lecteurs d'écran.
-export function Capture({ nom, decor, sizes = "(max-width: 768px) 90vw, 45vw" }: { nom: keyof typeof CAPTURES; decor?: boolean; sizes?: string }) {
-  return <Image src={`/realisations/${nom}.webp`} alt={decor ? "" : CAPTURES[nom]} fill sizes={sizes} style={{ objectFit: "cover" }} />;
+export function Capture({ nom, sizes = "(max-width: 768px) 90vw, 45vw" }: { nom: keyof typeof CAPTURES; sizes?: string }) {
+  return <Image src={`/realisations/${nom}.webp`} alt={CAPTURES[nom]} fill sizes={sizes} style={{ objectFit: "cover" }} />;
 }
 
-// Les photos d'exemple (public/exemples), générées avec Higgsfield : celles qu'aurait le client d'exemple de la page.
+// Le même site, sur plusieurs écrans de haut : la page défile dans sa fenêtre (.v2-rea__page dans globals.css).
+export function Page({ nom, hauteur, sizes }: { nom: keyof typeof CAPTURES; hauteur: number; sizes: string }) {
+  return <Image className="v2-rea__page" src={`/realisations/${nom}-page.webp`} alt={CAPTURES[nom]} width={1440} height={hauteur} sizes={sizes} />;
+}
+
+// Les photos d'exemple (public/exemples) : celles qu'aurait le client d'exemple de la page. Origine et licence : SOURCES-VISUELS.md.
 // Toujours décoratives (alt vide) et toujours dans un cadre étiqueté « Exemple » : jamais présentées comme des réalisations.
 // tot : la photo est en haut de page, elle se charge sans attendre.
 type Photo = { src: string; sizes?: string; tot?: boolean };
@@ -44,11 +48,15 @@ export function Exemple({ src, sizes = "(max-width: 1080px) 92vw, 45vw", tot }: 
 
 // Une boucle vidéo d'exemple : sa première image, puis la vidéo par-dessus quand le composant Boucle la lance.
 // Jamais d'autoPlay : sans Boucle (carte de l'accueil, mouvement réduit, sans JavaScript), seule l'image est chargée.
-export function Clip(photo: Photo) {
+// leger : il existe une version plus petite pour téléphone (« -m »).
+export function Clip({ leger, ...photo }: Photo & { leger?: boolean }) {
   return (
     <>
       <Exemple {...photo} />
-      <video className="v2-clip" src={`/exemples/${photo.src}.mp4`} muted loop playsInline preload="none" disableRemotePlayback tabIndex={-1} />
+      <video className="v2-clip" muted loop playsInline preload="none" disableRemotePlayback tabIndex={-1}>
+        {leger && <source src={`/exemples/${photo.src}-m.mp4`} type="video/mp4" media="(max-width: 768px)" />}
+        <source src={`/exemples/${photo.src}.mp4`} type="video/mp4" />
+      </video>
     </>
   );
 }

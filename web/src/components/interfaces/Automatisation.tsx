@@ -1,6 +1,8 @@
 import type { CSSProperties } from "react";
 import { Coche } from "@/components/ds/Bouton";
-import { Exemple, MarqueExemple } from "./Navigateur";
+import { Scene } from "@/components/scroll/Scene";
+import { Boucle } from "./Boucle";
+import { Clip, Exemple, MarqueExemple } from "./Navigateur";
 
 // Les illustrations de la page Automatisation IA : les demandes que reçoit un indépendant d'exemple, un paysagiste.
 // Les photos jointes sont générées (Higgsfield) et étiquetées « Exemple ». Mise en forme : « Page Automatisation IA »
@@ -58,6 +60,33 @@ export const Demande = ({ tot }: { tot?: boolean }) => (
       </div>
     </div>
   </div>
+);
+
+// ——— Pendant ce temps : l'indépendant a les mains dans les plantes (vidéo libre de droits, voir SOURCES-VISUELS.md), les
+// notifications arrivent sur l'image au défilement (--p de Scene). Chacune est d'abord un rond, qui s'étire. ———
+
+const NOTIFICATIONS = [
+  ["14:02", "Demande reçue"],
+  ["14:03", "Réponse rédigée"],
+  ["", "En attente de votre accord"],
+];
+
+export const PendantCeTemps = () => (
+  <Scene className="v2-terrain" debut="top 90%" fin="bottom 85%">
+    <Boucle className="v2-terrain__cadre">
+      <Clip src="ia/jardin" sizes="100vw" leger />
+      <ul aria-hidden="true">
+        {NOTIFICATIONS.map(([heure, texte], n) => (
+          <li key={texte} style={{ "--i": n } as CSSProperties}>
+            <i />
+            {heure && <small>{heure}</small>}
+            {texte}
+          </li>
+        ))}
+      </ul>
+      <span className="em-etiquette em-etiquette--image">Vidéo d’illustration</span>
+    </Boucle>
+  </Scene>
 );
 
 // ——— L'IA prépare, vous décidez : les tâches se cochent une à une, la dernière attend l'accord. ———

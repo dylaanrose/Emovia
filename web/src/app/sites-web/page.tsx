@@ -4,6 +4,7 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
+import { Exemple } from "@/components/interfaces/Navigateur";
 import {
   Chantier,
   FenetreAccueil,
@@ -150,6 +151,12 @@ export default function SitesWeb() {
         </Scene>
       </section>
 
+      {/* L'atelier de l'ébéniste d'exemple : la photo s'ouvre depuis la forme du o jusqu'aux bords de l'écran, puis son site se construit. */}
+      <Scene className="v2-atelier" debut="top 90%" fin="center 50%">
+        <Exemple src="sites-web/atelier-grand" sizes="100vw" />
+        <span className="em-etiquette em-etiquette--image">Image d’illustration</span>
+      </Scene>
+
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Cinq étapes comprises dans chaque site." />
         <Chantier etapes={ETAPES.map(([titre, texte]) => [titre, typo(texte)])} />
@@ -176,7 +183,7 @@ export default function SitesWeb() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
-        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+        <Scene className="v2-fil" debut="top 80%" fin="bottom 60%">
           <Etapes items={METHODE} />
         </Scene>
       </section>

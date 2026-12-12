@@ -1,18 +1,29 @@
 import Link from "next/link";
-import type { ReactNode } from "react";
+import type { CSSProperties, ReactNode } from "react";
 import { typo } from "@/lib/typo";
 import { Coche, Fleche } from "./Bouton";
 
 // Les blocs que les pages services ont en commun. Les textes viennent de la V1 ; typo() pose les espaces insécables.
 
-// Trois cartes côte à côte. `visuel` illustre une carte quand la page en fournit un.
-export function Piliers({ items, numerote = true }: { items: { titre: string; texte: string; visuel?: ReactNode }[]; numerote?: boolean }) {
+// Trois idées. Illustrées (`visuel`) : trois cartes numérotées, côte à côte. Sinon : trois grandes lignes, sans cadre ni numéro.
+export function Piliers({ items }: { items: { titre: string; texte: string; visuel?: ReactNode }[] }) {
+  if (!items.some((item) => item.visuel))
+    return (
+      <ul className="v2-lignes">
+        {items.map(({ titre, texte }) => (
+          <li key={titre}>
+            <h3 className="em-titre-2">{titre}</h3>
+            <p className="em-chapeau">{typo(texte)}</p>
+          </li>
+        ))}
+      </ul>
+    );
   return (
     <ol className="em-piliers">
       {items.map(({ titre, texte, visuel }, i) => (
         <li key={titre} className={i === 1 ? "em-pilier em-pilier--haute" : "em-pilier"}>
           {visuel}
-          {numerote && <span className={visuel ? "em-etiquette mt-4 self-start" : "em-etiquette self-start"}>{i + 1}</span>}
+          <span className="em-etiquette mt-4 self-start">{i + 1}</span>
           <h3 className="em-titre-3">{titre}</h3>
           <p className="em-corps-s">{typo(texte)}</p>
         </li>
@@ -50,12 +61,12 @@ export function CartePrestation({ nom, pour, points, choix, visuel }: Prestation
   );
 }
 
-// Les étapes de la méthode, numérotées par le CSS.
+// Les étapes de la méthode, numérotées par le CSS. Dans une Scene « v2-fil », chacune s'allume quand le trait l'atteint (--i sur --n).
 export function Etapes({ items }: { items: string[][] }) {
   return (
-    <ol className="em-etapes">
-      {items.map(([titre, texte]) => (
-        <li key={titre} className="em-etape">
+    <ol className="em-etapes" style={{ "--n": items.length } as CSSProperties}>
+      {items.map(([titre, texte], i) => (
+        <li key={titre} className="em-etape" style={{ "--i": i } as CSSProperties}>
           <h3 className="em-titre-3">{titre}</h3>
           <p className="em-corps-s">{typo(texte)}</p>
         </li>

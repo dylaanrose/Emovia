@@ -4,7 +4,7 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
-import { Calendrier, Fil } from "@/components/interfaces/Communication";
+import { Calendrier, Fil, Tournage } from "@/components/interfaces/Communication";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
@@ -81,6 +81,7 @@ export default function Communication() {
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Trois raisons pour lesquelles on arrête de publier." />
         <Piliers items={RAISONS} />
+        <Tournage />
       </section>
 
       <section id="prestations" className="v2-conteneur v2-bloc">
@@ -88,7 +89,7 @@ export default function Communication() {
         <Boucle>
           <Calendrier />
         </Boucle>
-        <Piliers items={PRIS_EN_CHARGE} numerote={false} />
+        <Piliers items={PRIS_EN_CHARGE} />
       </section>
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
@@ -102,7 +103,7 @@ export default function Communication() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Un appel, puis un rythme simple chaque mois." />
-        <Scene className="v2-fil" debut="top 80%" fin="top 30%">
+        <Scene className="v2-fil" debut="top 80%" fin="bottom 60%">
           <Etapes items={METHODE} />
         </Scene>
       </section>
