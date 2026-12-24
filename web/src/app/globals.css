@@ -702,22 +702,25 @@
        Le logo grossit autour du centre du o, d'un facteur constant par pas : on avance à vitesse régulière. Le rideau qui
        l'accompagne ne laisse voir la suite que par le creux : le titre, au fond, puis le premier panneau qui monte. */
     @supports (scale: pow(2, 2)) and (overflow: clip) {
-      /* Sur téléphone (portrait), le logo ne remplirait qu'une bande au milieu d'un écran vide : le logo, la bande et le titre
-         s'y suivent simplement, et le premier panneau arrive tout de suite. */
-      @media (min-width: 769px) {
-        .v2-passage { position: relative; z-index: 1; height: calc(100lvh + 150svh); margin: calc(-1 * (var(--tete-haut) + var(--tete-h) + var(--espace-12))) 0 -28lvh; pointer-events: none; }
-        .v2-passage__cadre { position: sticky; top: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: center; height: 100lvh; overflow: clip; }
-        .v2-passage__cadre > * { grid-area: 1 / 1; min-width: 0; }
-        .v2-passage .v2-logo { --approche: min(var(--p, 0) * 2, 1); translate: calc((50% * (1 + var(--reserve)) - var(--ox)) * var(--approche)) calc((50% - var(--oy)) * var(--approche)); scale: pow(var(--zoom, 1), var(--p, 0)); transform-origin: var(--ox) var(--oy); }
-        .v2-passage .v2-logo__rideau { display: block; }
-        /* Le titre vient à notre rencontre moins vite que le logo : il tient toujours dans le creux. */
-        .v2-passage__suite { order: -1; margin-block: 0; opacity: clamp(0, (var(--p, 0) - 0.22) * 5, 1); scale: pow(var(--zoom, 1), (var(--p, 0) - 1) * 0.5); pointer-events: auto; }
-        /* Au premier pas, la bande s'efface et le logo ne réagit plus au survol. */
-        .v2-passage__bande { z-index: 1; align-self: end; margin-block: 0 calc(100lvh - 100svh + var(--barre, 0px) + var(--espace-12)); }
-        .v2-passage__bande, .v2-passage .v2-ouverture__logo { animation: 1s linear calc(var(--p, 0) * -1s) paused both; }
-        .v2-passage__bande { animation-name: v2-efface; }
-        .v2-passage .v2-ouverture__logo { animation-name: v2-sourd; }
-      }
+      .v2-passage { position: relative; z-index: 1; height: calc(100lvh + 150svh); margin: calc(-1 * (var(--tete-haut) + var(--tete-h) + var(--espace-12))) 0 -28lvh; pointer-events: none; }
+      .v2-passage__cadre { position: sticky; top: 0; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); align-items: center; height: 100lvh; overflow: clip; }
+      .v2-passage__cadre > * { grid-area: 1 / 1; min-width: 0; }
+      .v2-passage .v2-logo { --approche: min(var(--p, 0) * 2, 1); translate: calc((50% * (1 + var(--reserve)) - var(--ox)) * var(--approche)) calc((50% - var(--oy)) * var(--approche)); scale: pow(var(--zoom, 1), var(--p, 0)); transform-origin: var(--ox) var(--oy); }
+      .v2-passage .v2-logo__rideau { display: block; }
+      /* Le titre vient à notre rencontre moins vite que le logo : il tient toujours dans le creux. */
+      .v2-passage__suite { order: -1; margin-block: 0; opacity: clamp(0, (var(--p, 0) - 0.22) * 5, 1); scale: pow(var(--zoom, 1), (var(--p, 0) - 1) * 0.5); pointer-events: auto; }
+      /* Au premier pas, la bande s'efface et le logo ne réagit plus au survol. */
+      .v2-passage__bande { z-index: 1; align-self: end; margin-block: 0 calc(100lvh - 100svh + var(--barre, 0px) + var(--espace-12)); }
+      .v2-passage__bande, .v2-passage .v2-ouverture__logo { animation: 1s linear calc(var(--p, 0) * -1s) paused both; }
+      .v2-passage__bande { animation-name: v2-efface; }
+      .v2-passage .v2-ouverture__logo { animation-name: v2-sourd; }
+      /* Sur téléphone (portrait), le logo seul laisserait un grand vide autour de lui. Le composant Portail mesure l'écran
+         et regroupe sous l'en-tête le logo, la bande et le titre (--dy-*, attribut data-place). Au premier pas, le titre
+         et la bande s'effacent et le logo glisse au centre de l'écran, puis on entre dans le o comme sur ordinateur. */
+      .v2-passage__cadre[data-place] { --glisse: min(var(--p, 0) * 2, 1); --avant: clamp(0, 1 - var(--p, 0) * 10, 1); --apres: clamp(0, (var(--p, 0) - 0.1) * 1000, 1); }
+      .v2-passage__cadre[data-place] > .v2-ouverture { translate: 0 calc(var(--dy-logo) * (1 - var(--glisse))); }
+      .v2-passage__cadre[data-place] > .v2-passage__bande { align-self: center; margin-block: 0; translate: 0 var(--dy-bande); }
+      .v2-passage__cadre[data-place] > .v2-passage__suite { z-index: calc(2 - 2 * var(--apres)); translate: 0 calc(var(--dy-suite) * (1 - var(--apres))); opacity: max(var(--avant), clamp(0, (var(--p, 0) - 0.22) * 5, 1)); scale: pow(var(--zoom, 1), (var(--p, 0) - 1) * 0.5 * var(--apres)); }
 
       /* La visite (page Vidéo) : la scène reste en place. Le drone avance vers la baie (--vol) ; le séjour s'y ouvre (--r), d'abord petit
          et lointain, puis il remplit l'écran. Le tout suit le défilement (--p). */
