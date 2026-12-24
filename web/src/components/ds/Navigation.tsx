@@ -53,11 +53,6 @@ export function Navigation() {
               </Link>
             </li>
           ))}
-          <li>
-            <a className="em-nav__lien" href="#contact">
-              Contact
-            </a>
-          </li>
         </ul>
         <BoutonAppel className="em-btn--s v2-tete__appel" />
         <button className="em-btn em-btn--secondaire em-btn--simple em-btn--s v2-tete__menu" type="button" popoverTarget="nav-menu">
@@ -72,11 +67,6 @@ export function Navigation() {
       <div id="nav-menu" popover="auto" className="em-menu v2-tete__panneau" onClick={fermer}>
         <ul className="em-menu__liens">
           {[{ href: "/", nom: "Accueil" }, ...SERVICES, ...PAGES].map(lienMenu)}
-          <li>
-            <a className="em-menu__lien" href="#contact">
-              Contact <Fleche />
-            </a>
-          </li>
         </ul>
       </div>
     </header>

@@ -1,10 +1,10 @@
 import type { CSSProperties } from "react";
 import { Coche } from "@/components/ds/Bouton";
-import { Capture, Exemple, MarqueExemple, Navigateur } from "./Navigateur";
+import { Capture, Exemple, Navigateur, Page } from "./Navigateur";
 import { PasAPas, rang } from "./PasAPas";
 
-// Les illustrations de la page Sites web. Elles montrent un site d'exemple (« votre-site.fr », celui d'un ébéniste,
-// avec des photos générées) et les vraies captures des sites réalisés. Elles sont décoratives : le texte de la page
+// Les illustrations de la page Sites web. Les vraies captures des sites réalisés, et, pour les cinq étapes seulement,
+// un site d'exemple (« votre-site.fr », celui d'un ébéniste, avec des photos générées). Elles sont décoratives : le texte de la page
 // dit déjà tout, d'où aria-hidden.
 
 const icone = { viewBox: "0 0 16 16", fill: "none", stroke: "currentColor", strokeWidth: 1.5, strokeLinecap: "round", strokeLinejoin: "round" } as const;
@@ -27,11 +27,8 @@ const Telephone = () => (
   </svg>
 );
 
-// vient(a) : dans une boucle, l'élément (classe v2-vient) revient à ce moment du tour, de 0 à 1.
-const vient = (a: number) => ({ "--a": a }) as CSSProperties;
-
 const MenuSite = () => (
-  <div className="v2-site__nav v2-vient" style={vient(0.05)}>
+  <div className="v2-site__nav">
     <b>Votre logo</b>
     <span>Réalisations</span>
     <span>Atelier</span>
@@ -39,90 +36,30 @@ const MenuSite = () => (
   </div>
 );
 
-const REALISATIONS = ["table", "bibliotheque", "escalier"];
 const PETITE = "(max-width: 1080px) 30vw, 17vw";
 
 // La page d'accueil du site d'exemple. filaire : la même page en maquette filaire (mêmes blocs, sans contenu).
-// complet : avec ses trois réalisations, pour l'ouverture de la page. tot : la photo se charge sans attendre.
-function SiteExemple({ filaire, complet, tot }: { filaire?: boolean; complet?: boolean; tot?: boolean }) {
+function SiteExemple({ filaire }: { filaire?: boolean }) {
   return (
     <div className={filaire ? "v2-site v2-site--filaire" : "v2-site"} data-theme={filaire ? undefined : "jour"}>
       <MenuSite />
       <div className="v2-site__texte">
-        <strong className="v2-vient" style={vient(0.2)}>
-          Meubles sur mesure.
-        </strong>
-        <p className="v2-vient" style={vient(0.26)}>
-          Tables, bibliothèques, escaliers&nbsp;: dessinés et fabriqués à l’atelier.
-        </p>
-        <i className="v2-vient" style={vient(0.32)}>
-          Demander un devis
-        </i>
+        <strong>Meubles sur mesure.</strong>
+        <p>Tables, bibliothèques, escaliers&nbsp;: dessinés et fabriqués à l’atelier.</p>
+        <i>Demander un devis</i>
       </div>
-      <div className="v2-site__image v2-vient" style={vient(0.12)}>
-        {!filaire && <Exemple src="sites-web/atelier" sizes="(max-width: 1080px) 42vw, 25vw" tot={tot} />}
+      <div className="v2-site__image">
+        {!filaire && <Exemple src="sites-web/atelier" sizes="(max-width: 1080px) 42vw, 25vw" />}
       </div>
-      {complet && (
-        <div className="v2-site__reas">
-          {REALISATIONS.map((nom, n) => (
-            <span key={nom} className="v2-vient" style={vient(0.42 + n * 0.05)}>
-              <Exemple src={`sites-web/${nom}`} sizes={PETITE} />
-            </span>
-          ))}
-        </div>
-      )}
     </div>
   );
 }
 
-// ——— L'ouverture de la page : le site d'exemple se monte, en boucle (composant Boucle) ———
+// ——— L'ouverture de la page : le vrai site de Crescend'eau défile dans sa fenêtre, jusqu'en bas puis retour (composant Boucle) ———
 
-export const SiteArtisan = ({ tot }: { tot?: boolean }) => (
-  <Navigateur adresse="votre-site.fr" outils={<MarqueExemple />}>
-    <div aria-hidden="true">
-      <SiteExemple complet tot={tot} />
-    </div>
-  </Navigateur>
-);
-
-// ——— Un bon site fait trois choses : trois pages du site d'exemple ———
-
-export const FenetreAccueil = () => (
-  <Navigateur adresse="votre-site.fr" outils={<MarqueExemple />}>
-    <div aria-hidden="true">
-      <SiteExemple />
-    </div>
-  </Navigateur>
-);
-
-export const FenetreRealisations = () => (
-  <Navigateur adresse="votre-site.fr/realisations" outils={<MarqueExemple />}>
-    <div className="v2-site v2-site--pleine" data-theme="jour" aria-hidden="true">
-      <MenuSite />
-      <div className="v2-galerie">
-        {REALISATIONS.map((nom) => (
-          <span key={nom}>
-            <Exemple src={`sites-web/${nom}`} sizes={PETITE} />
-          </span>
-        ))}
-      </div>
-    </div>
-  </Navigateur>
-);
-
-export const FenetreContact = () => (
-  <Navigateur adresse="votre-site.fr/contact" outils={<MarqueExemple />}>
-    <div className="v2-site v2-site--pleine" data-theme="jour" aria-hidden="true">
-      <MenuSite />
-      <div className="v2-site__texte">
-        <strong>Parlons de votre projet.</strong>
-        <div className="v2-site__actions">
-          <i>Appeler</i>
-          <span>Demander un devis</span>
-          <span>Prendre rendez-vous</span>
-        </div>
-      </div>
-    </div>
+export const SiteCrescendeau = () => (
+  <Navigateur adresse="crescendeau.fr">
+    <Page nom="crescendeau" hauteur={5756} sizes="(max-width: 1080px) 92vw, 1040px" tot />
   </Navigateur>
 );
 

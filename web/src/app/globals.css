@@ -178,9 +178,6 @@
   .v2-portrait__image { --f: calc(1 - var(--p, 1)); overflow: hidden; aspect-ratio: 4 / 5; clip-path: inset(calc(var(--f) * 14%) calc(var(--f) * 12%) calc(var(--f) * 50%) round calc(var(--rayon-l) + var(--f) * 300px)); }
   .v2-portrait__image img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--f) * 0.12); transform-origin: 50% 30%; }
   /* Sites web, l'atelier : la même ouverture, jusqu'aux bords de l'écran. */
-  .v2-atelier { --f: calc(1 - var(--p, 1)); position: relative; overflow: hidden; height: min(56.5vw, 92svh); margin-top: var(--espace-24); clip-path: inset(calc(var(--f) * 27%) calc(var(--f) * 28%) round calc(var(--f) * 400px)); }
-  .v2-atelier > img { object-position: 56% 62%; scale: calc(1 + var(--f) * 0.22); transform-origin: 54% 62%; }
-  .v2-atelier > .em-etiquette { position: absolute; right: var(--marge); bottom: var(--espace-6); opacity: calc(1 - var(--f) * 5); }
   .v2-portrait__texte { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-8); }
   /* Lecture : chaque mot s'éclaire à son tour (--n sur --mots), avec une traîne de huit mots. Avant cela il reste lisible (4,6:1). */
   .v2-lecture-mots p { margin: 0; font: 400 clamp(21px, 2.1vw, 30px)/1.45 var(--font-texte); text-wrap: pretty; }
@@ -232,8 +229,38 @@
   .v2-blog:has([value="video"]:checked) [data-cat]:not([data-cat="video"]),
   .v2-blog:has([value="comm"]:checked) [data-cat]:not([data-cat="comm"]),
   .v2-blog:has([value="ia"]:checked) [data-cat]:not([data-cat="ia"]) { display: none; }
-  /* À propos : la pastille de démonstration s'étire au survol de sa carte. */
-  .em-pilier:hover > .em-service__icone { width: calc(52px * var(--etirement)); }
+  /* Blog : la photo de chaque article, sur sa carte puis en tête de l'article. */
+  /* Même format (16/9) des deux côtés : pendant le passage, l'image s'agrandit d'un bloc, sans deux cadrages superposés. */
+  .v2-article__photo { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: var(--espace-4); border-radius: var(--rayon-m); }
+  .v2-article__une { position: relative; width: min(100%, 1040px); margin: 0 auto; }
+  .v2-article__une .v2-article__photo { margin: 0; border-radius: var(--rayon-l); }
+  .v2-article__une .em-etiquette { position: absolute; left: var(--espace-6); bottom: var(--espace-6); }
+
+  /* Contact : le formulaire à gauche, l'interlocuteur et la suite à droite (dessous sous 1080px). */
+  .v2-ecrire { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); gap: var(--espace-16); align-items: start; margin-top: var(--espace-24); }
+  .v2-formulaire { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--espace-6); }
+  .v2-formulaire__large { grid-column: 1 / -1; }
+  .v2-formulaire .em-choix-groupe { justify-content: flex-start; }
+  .v2-formulaire legend small { font: 400 14px/1.4 var(--font-texte); color: var(--encre-douce); }
+  .v2-formulaire__envoi { display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-4); margin-top: var(--espace-2); }
+  /* Le champ piège sort de l'écran sans display: none, que certains robots savent repérer. */
+  .v2-formulaire__piege { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .v2-formulaire__envoye { display: flex; flex-direction: column; gap: var(--espace-4); padding-block: var(--espace-8); }
+  .v2-formulaire__envoye h2:focus { outline: none; }
+  .v2-ecrire__cote { position: sticky; top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-8)); display: flex; flex-direction: column; align-items: flex-start; gap: var(--espace-4); padding: var(--espace-8); border: 1px solid var(--trait); border-radius: var(--rayon-l); }
+  .v2-ecrire__qui { display: flex; align-items: center; gap: var(--espace-4); margin-bottom: var(--espace-2); }
+  .v2-ecrire__qui img { width: 72px; height: 72px; border-radius: var(--rayon-rond); object-fit: cover; object-position: 50% 20%; }
+  .v2-ecrire__qui p { display: flex; flex-direction: column; margin: 0; }
+  @media (max-width: 1080px) {
+    .v2-ecrire { grid-template-columns: minmax(0, 1fr); gap: var(--espace-12); }
+    .v2-ecrire__cote { position: static; }
+  }
+  @media (max-width: 768px) {
+    .v2-ecrire { margin-top: var(--espace-16); }
+    .v2-formulaire { grid-template-columns: minmax(0, 1fr); }
+    .v2-ecrire__cote { padding: var(--espace-6); }
+  }
+  /* Blog : la flèche de « Lire l'article » avance au survol de la carte. */
   .em-pilier:hover > .em-service__pied svg { transform: translateX(6px); }
 
   /* ——— Mouvement (composants Mouvement et Entete) ———
@@ -247,6 +274,19 @@
     .v2-ouverture__visuel { --rang: 2; }
   }
   @keyframes v2-entre { from { opacity: 0; translate: 0 28px; } }
+  /* Passage d'une page à l'autre (app/template.tsx) : l'ancienne page s'efface vite, la nouvelle apparaît juste après.
+     La photo d'un article passe de sa carte à l'en-tête de l'article (classe morph), avec un léger flou en chemin. */
+  ::view-transition { pointer-events: none; }
+  ::view-transition-old(.fondu) { animation: var(--duree-courte) var(--courbe) both v2-quitte; }
+  ::view-transition-new(.fondu) { animation: var(--duree) var(--courbe) 80ms both v2-arrive; }
+  ::view-transition-group(.morph) { animation-duration: 520ms; animation-timing-function: var(--courbe); }
+  ::view-transition-image-pair(.morph) { animation-name: v2-flou; }
+  @keyframes v2-quitte { to { opacity: 0; } }
+  @keyframes v2-arrive { from { opacity: 0; } }
+  @keyframes v2-flou { 30% { filter: blur(3px); } }
+  @media (prefers-reduced-motion: reduce) {
+    ::view-transition-old(*), ::view-transition-new(*), ::view-transition-group(*), ::view-transition-image-pair(*) { animation-duration: 0s !important; animation-delay: 0s !important; }
+  }
   /* Lueur : au survol, une lumière ambre suit le curseur sur la carte (--x, --y viennent du composant Mouvement),
      et le bord s'éclaire au même endroit. */
   @media (hover: hover) {
@@ -296,6 +336,12 @@
   .v2-boucle { position: relative; }
   /* Une lecture (tête qui parcourt une vidéo) n'a pas d'état fini à tenir : son tour commence à 0. */
   .v2-boucle--lecture { --depart: 0; }
+  /* Le vrai film de la Meinau dans le moniteur : la boucle dure autant que lui, et la tête de lecture reste calée sur l'image. */
+  .v2-boucle--film { --tour: 18.1s; }
+  /* Un vrai site qui défile dans sa fenêtre : il descend jusqu'en bas puis remonte, en ralentissant aux deux bouts.
+     Au repos (--b à 1), la page est en haut. 62.5cqi : la hauteur de l'écran, au format 16/10. */
+  .v2-defile { --tour: 36s; }
+  .v2-defile .v2-rea__page { --t: calc(min(var(--b), 1 - var(--b)) * 2); translate: 0 calc(var(--t) * var(--t) * (3 - 2 * var(--t)) * (62.5cqi - 100%)); }
   .v2-vient, .v2-moment { --v: max(clamp(0, 1 - var(--b) * 30, 1), clamp(0, (var(--b) - var(--a, 0)) * 14, 1)); }
   .v2-vient { opacity: var(--v); translate: 0 calc((1 - var(--v)) * 1.6cqi); }
   /* .v2-moment : la même valeur --v (0 puis 1 à partir de --a), pour changer d'état autrement qu'en apparaissant. */
@@ -306,6 +352,11 @@
   .v2-boucle__arret { display: none; position: absolute; right: 0; bottom: 0; z-index: 2; width: 44px; height: 44px; place-items: center; padding: 0; border: 0; background: none; color: var(--givre); cursor: pointer; }
   .v2-boucle__arret svg { box-sizing: content-box; width: 12px; height: 12px; padding: 8px; border-radius: 50%; background: rgb(6 20 27 / 0.72); }
   .v2-boucle__arret:focus-visible { outline: 2px solid transparent; }
+  /* Le bouton du son, à gauche du bouton d'arrêt : une pastille avec son texte, pour qu'on la remarque. */
+  .v2-boucle__son { display: none; position: absolute; right: 44px; bottom: 6px; z-index: 2; min-height: 32px; align-items: center; gap: 8px; padding: 0 14px 0 12px; border: 0; border-radius: var(--rayon-rond); background: rgb(6 20 27 / 0.72); font: 500 13px/1 var(--font-texte); color: var(--givre); cursor: pointer; }
+  .v2-boucle__son svg { width: 15px; height: 15px; }
+  .v2-boucle__son:hover { background: rgb(6 20 27 / 0.9); }
+  .v2-boucle__son:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
   .v2-boucle__arret:focus-visible svg { box-shadow: var(--anneau-focus); }
   /* Une boucle vidéo (composant Clip) : posée sur sa première image, elle reste transparente tant qu'elle n'est pas lancée. */
   /* La vidéo ne se montre que pendant la boucle : sans JavaScript, le navigateur afficherait un lecteur vide sur la photo. */
@@ -321,18 +372,7 @@
   .v2-site i { padding: 1.3cqi 2.6cqi; border-radius: var(--rayon-rond); background: var(--ambre); font-style: normal; font-weight: 500; color: var(--abysse); }
   .v2-site__image { position: relative; overflow: hidden; margin: 0 4cqi 5cqi 0; border-radius: 3cqi; background: var(--surface); }
   /* La page d'accueil complète (ouverture de la page Sites web) : trois réalisations sous le premier écran. */
-  .v2-site__reas { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.6cqi; padding: 0 4cqi 4cqi; }
-  .v2-site__reas span { position: relative; overflow: hidden; aspect-ratio: 2 / 1; border-radius: 2cqi; }
-  .v2-site:has(.v2-site__reas) .v2-site__texte { padding-bottom: 3cqi; }
-  .v2-site:has(.v2-site__reas) .v2-site__image { margin-bottom: 3cqi; }
   /* Une page sans photo à droite : réalisations, contact. */
-  .v2-site--pleine { grid-template-columns: minmax(0, 1fr); }
-  .v2-site--pleine .v2-site__texte { align-items: center; padding: 0 4cqi 5cqi; text-align: center; }
-  .v2-site__actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 1.4cqi; }
-  .v2-site__actions span { padding: 1.3cqi 2.6cqi; border: 1px solid var(--trait-fort); border-radius: var(--rayon-rond); font-weight: 500; }
-  .v2-galerie { display: grid; grid-template: repeat(2, minmax(0, 1fr)) / minmax(0, 3fr) minmax(0, 2fr); gap: 1.6cqi; padding: 0 4cqi 4cqi; }
-  .v2-galerie span { position: relative; overflow: hidden; border-radius: 2cqi; }
-  .v2-galerie span:first-child { grid-row: span 2; }
   /* La maquette filaire : les mêmes blocs, vidés de leur contenu. */
   .v2-site--filaire { background: var(--nuit); }
   .v2-site--filaire :is(b, span, strong, p, i) { border-radius: 0.8cqi; background: var(--ardoise); color: transparent; }
@@ -419,12 +459,11 @@
   .v2-plan i:nth-child(3) { left: 8cqi; bottom: 26%; width: calc(34cqi - var(--n) * 4cqi); height: 3.4cqi; border-radius: 3cqi; background: var(--givre); box-shadow: 0 6.4cqi 0 var(--acier); }
   /* La visite (composant Visite) : la maison vue du ciel, puis son séjour. Par défaut, deux images côte à côte ;
      avec JavaScript, une seule scène en plein écran (plus bas). --ox et --oy : la baie éclairée, vers laquelle on avance. */
-  .v2-visite { --ox: 54%; --oy: 60.5%; margin-top: var(--espace-40); }
+  .v2-visite { --ox: 52%; --oy: 47%; margin-top: var(--espace-40); }
   .v2-visite__cadre { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); gap: var(--espace-4); width: min(100% - 2 * var(--marge), var(--largeur-contenu)); margin-inline: auto; }
   .v2-visite__plan { position: relative; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--rayon-m); }
   .v2-visite__plan > figure { position: absolute; inset: 0; margin: 0; }
   .v2-visite__plan > figure > :is(img, video) { object-position: var(--cadrage, var(--ox)) var(--oy); transform-origin: var(--ox) var(--oy); }
-  .v2-visite__sejour { --cadrage: 44%; }
   .v2-visite__plan > p { position: absolute; inset: auto 0 0; margin: 0; padding: var(--espace-24) var(--marge) calc(var(--bas, 0px) + var(--espace-8)); background: linear-gradient(transparent, rgb(6 20 27 / 0.82)); text-align: center; font: 400 clamp(26px, 3.6vw, 52px)/1.1 var(--font-titre); letter-spacing: -0.03em; color: var(--givre); }
   .v2-visite__plan > .em-etiquette { position: absolute; z-index: 1; top: calc(var(--haut, 0px) + var(--espace-6)); left: 50%; translate: -50% 0; border-color: var(--givre); background: rgb(6 20 27 / 0.5); color: var(--givre); }
   /* L'affichage de vol du drone : coins du cadre, viseur posé sur la baie, enregistrement, batterie, altitude et vitesse. */
@@ -477,8 +516,8 @@
   .v2-montage__moniteur :is(img, video) { scale: calc(1.1 - var(--tete) * 0.1); }
   /* Le titre passe à l'image pendant que la tête traverse son clip (piste Titres). */
   .v2-montage__moniteur b { position: absolute; left: 2.2cqi; bottom: 7.4cqi; padding: 0.9cqi 1.8cqi; border-radius: 0.8cqi; background: var(--ambre); font: 500 2.1cqi/1.2 var(--font-titre); letter-spacing: -0.02em; color: var(--abysse); opacity: clamp(0, min((var(--tete) - 0.03) * 40, (0.23 - var(--tete)) * 40), 1); }
-  .v2-montage__moniteur small { position: absolute; left: 2.2cqi; bottom: 2.2cqi; padding: 0.5cqi 1.3cqi; border-radius: var(--rayon-rond); background: var(--abysse); font-variant-numeric: tabular-nums; color: var(--givre); counter-reset: seconde calc(var(--tete) * 30); }
-  .v2-montage__moniteur small::after { content: "00:" counter(seconde, decimal-leading-zero) " / 00:30"; }
+  .v2-montage__moniteur small { position: absolute; left: 2.2cqi; bottom: 2.2cqi; padding: 0.5cqi 1.3cqi; border-radius: var(--rayon-rond); background: var(--abysse); font-variant-numeric: tabular-nums; color: var(--givre); counter-reset: seconde calc(var(--tete) * var(--secondes, 30)) total var(--secondes, 30); }
+  .v2-montage__moniteur small::after { content: "00:" counter(seconde, decimal-leading-zero) " / 00:" counter(total, decimal-leading-zero); }
   .v2-montage__chutier { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); align-content: start; gap: 1cqi; padding: 1.4cqi; }
   .v2-montage__chutier small { grid-column: 1 / -1; }
   /* Un plan, dans le chutier ou sur la piste Image : sa vignette en fond, un contour ambre tant que la tête le traverse (--de à --fin). */
@@ -504,11 +543,6 @@
   .v2-export small { white-space: nowrap; }
   .v2-export > div > i { height: 0.7cqi; border-radius: 1cqi; background: linear-gradient(90deg, var(--ambre) calc(clamp(0, var(--l) * 4 - var(--n) * 0.8 - 0.6, 1) * 100%), var(--trait-fort) 0); }
   .v2-export .v2-chantier__bulle { --vu: clamp(0, var(--l) * 7 - 5.6, 1); }
-
-  /* À propos : le o d'Emovia. Dans la boucle, la pilule se resserre en rond puis s'étire de nouveau (--f de 1 à 0 puis 1). */
-  .v2-rond { display: flex; flex-direction: column; gap: var(--espace-4); margin: 0; }
-  .v2-rond .v2-cadre { display: grid; place-items: center; }
-  .v2-rond i { --f: calc(1 - sin(clamp(0, (var(--b) - 0.08) / 0.52, 1) * 180deg)); width: calc(24cqi * (1 + (var(--etirement) - 1) * var(--f))); height: 24cqi; border: 5.6cqi solid var(--ambre); border-radius: 24cqi; }
 
   /* ——— Page Communication : le mois d'un commerce d'exemple (components/interfaces/Communication.tsx) ———
      Le fil (ouverture) : --s est le nombre de publications déjà passées dans le téléphone. Au début du tour le fil remonte
@@ -653,6 +687,7 @@
   @media (scripting: enabled) and (prefers-reduced-motion: no-preference) {
     .v2-boucle[data-joue] { animation: v2-boucle var(--tour, 10s) linear calc(var(--tour, 10s) * var(--depart, -0.72)) infinite; }
     .v2-boucle__arret { display: grid; }
+    .v2-boucle__son { display: flex; }
     .v2-boucle[data-joue] .v2-clip { visibility: visible; }
     /* La bande tient sur une ligne, fondue aux deux bords (à droite, elle s'efface avant le bouton pause) ;
        elle défile tant que sa boucle joue. */
@@ -687,9 +722,9 @@
       .v2-visite__plan { position: absolute; inset: 0; aspect-ratio: auto; border-radius: 0; }
       .v2-visite__ciel > figure > :is(img, video) { scale: pow(3.4, var(--vol)); }
       .v2-visite__ciel > :is(p, .em-etiquette), .v2-vol { opacity: clamp(0, (0.36 - var(--p, 0)) * 8, 1); }
-      .v2-visite__sejour { --reste: calc(1 - var(--r)); clip-path: inset(calc(var(--oy) * var(--reste)) calc((100% - var(--ox)) * var(--reste)) calc((100% - var(--oy)) * var(--reste)) calc(var(--ox) * var(--reste)) round calc(var(--reste) * 50lvh)); }
-      .v2-visite__sejour > figure > :is(img, video) { scale: calc(0.4 + var(--r) * 0.6 + max(0, var(--p, 0) - 0.74) * 0.3); }
-      .v2-visite__sejour > :is(p, .em-etiquette) { opacity: clamp(0, (var(--p, 0) - 0.66) * 8, 1); }
+      .v2-visite__suite { --reste: calc(1 - var(--r)); clip-path: inset(calc(var(--oy) * var(--reste)) calc((100% - var(--ox)) * var(--reste)) calc((100% - var(--oy)) * var(--reste)) calc(var(--ox) * var(--reste)) round calc(var(--reste) * 50lvh)); }
+      .v2-visite__suite > figure > :is(img, video) { scale: calc(0.4 + var(--r) * 0.6 + max(0, var(--p, 0) - 0.74) * 0.3); }
+      .v2-visite__suite > :is(p, .em-etiquette) { opacity: clamp(0, (var(--p, 0) - 0.66) * 8, 1); }
       @media (min-width: 769px) { .v2-vol { bottom: calc(var(--bas) + var(--espace-8)); } } /* sur téléphone et à l'arrêt, au-dessus de la légende */
       .v2-visite .v2-boucle__arret { right: calc(var(--marge) - 8px); bottom: calc(var(--bas) + var(--espace-6)); }
     }
@@ -786,10 +821,11 @@
     .v2-rea, .v2-rea:nth-of-type(even), .v2-lignes > li { grid-template-columns: minmax(0, 1fr); }
     .v2-rea { gap: var(--espace-8); }
     .v2-lignes > li { padding-block: var(--espace-6) var(--espace-12); }
-    .v2-portrait, .v2-atelier, .v2-visite, .v2-terrain { margin-top: var(--espace-24); }
+    .v2-portrait, .v2-visite, .v2-terrain { margin-top: var(--espace-24); }
     .v2-terrain__cadre { height: 130vw; }
     .v2-terrain ul { top: var(--espace-6); right: auto; left: var(--marge); }
-    .v2-atelier { height: 120vw; clip-path: inset(calc(var(--f) * 36%) calc(var(--f) * 12%) round calc(var(--f) * 400px)); }
+    .v2-article__une .v2-article__photo { border-radius: var(--rayon-m); }
+    .v2-article__une .em-etiquette { left: var(--espace-4); bottom: var(--espace-4); }
     .v2-rea > :first-child { order: 1; }
     .em-pied { margin-top: var(--espace-16); }
   }

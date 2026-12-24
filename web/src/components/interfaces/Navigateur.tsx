@@ -24,6 +24,9 @@ const CAPTURES = {
   ceremonia: "Page d’accueil du site Ceremonia",
   fitbyval: "Page d’accueil du site FITBYVAL",
   eclipsia: "Page d’accueil du site Eclipsia",
+  crescendeau: "Page d’accueil du site Crescend’eau",
+  "crescendeau-travail": "Section « Avant, après » du site Crescend’eau",
+  "crescendeau-contact": "Formulaire de demande de devis du site Crescend’eau",
 };
 
 export function Capture({ nom, sizes = "(max-width: 768px) 90vw, 45vw" }: { nom: keyof typeof CAPTURES; sizes?: string }) {
@@ -31,8 +34,21 @@ export function Capture({ nom, sizes = "(max-width: 768px) 90vw, 45vw" }: { nom:
 }
 
 // Le même site, sur plusieurs écrans de haut : la page défile dans sa fenêtre (.v2-rea__page dans globals.css).
-export function Page({ nom, hauteur, sizes }: { nom: keyof typeof CAPTURES; hauteur: number; sizes: string }) {
-  return <Image className="v2-rea__page" src={`/realisations/${nom}-page.webp`} alt={CAPTURES[nom]} width={1440} height={hauteur} sizes={sizes} />;
+// tot : la page est en haut de l'écran, elle se charge sans attendre.
+type PageProps = { nom: keyof typeof CAPTURES; hauteur: number; sizes: string; tot?: boolean };
+export function Page({ nom, hauteur, sizes, tot }: PageProps) {
+  return (
+    <Image
+      className="v2-rea__page"
+      src={`/realisations/${nom}-page.webp`}
+      alt={CAPTURES[nom]}
+      width={1440}
+      height={hauteur}
+      sizes={sizes}
+      loading={tot ? "eager" : "lazy"}
+      fetchPriority={tot ? "high" : "auto"}
+    />
+  );
 }
 
 // Les photos d'exemple (public/exemples) : celles qu'aurait le client d'exemple de la page. Origine et licence : SOURCES-VISUELS.md.

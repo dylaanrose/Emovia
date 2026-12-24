@@ -10,6 +10,7 @@ export type Article = {
   cat: Categorie;
   titre: string;
   texte: string; // résumé : carte du blog, chapeau de l'article, description pour les moteurs de recherche
+  photo: string; // image d'illustration, dans public/exemples (sans .webp) : carte du blog et en-tête de l'article
   sections: { titre?: string; blocs: (string | string[])[] }[]; // un bloc : un paragraphe, ou une liste
 };
 
@@ -20,6 +21,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "site-vitrine-ou-tunnel-de-vente",
     cat: "sites",
+    photo: "sites-web/atelier-grand",
     titre: "Site vitrine ou tunnel de vente : lequel choisir ?",
     texte: "Deux formats, deux objectifs. Les questions à se poser avant de commencer.",
     sections: [
@@ -73,6 +75,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "a-quoi-sert-une-video-en-motion-design",
     cat: "video",
+    photo: "blog/tour",
     titre: "À quoi sert une vidéo en motion design ?",
     texte: "Expliquer une offre, présenter un produit, accompagner un lancement.",
     sections: [
@@ -126,6 +129,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "trois-taches-a-automatiser-en-premier",
     cat: "ia",
+    photo: "ia/jardin",
     titre: "Trois tâches à automatiser en premier",
     texte: "Les tâches répétitives les plus simples à confier à un outil.",
     sections: [
@@ -184,6 +188,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "construire-un-calendrier-de-publication",
     cat: "comm",
+    photo: "communication/croissants",
     titre: "Construire un calendrier de publication",
     texte: "Choisir ses canaux, ses sujets et son rythme, puis s’y tenir.",
     sections: [
@@ -242,6 +247,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "preparer-une-prise-de-vue-drone",
     cat: "video",
+    photo: "video/ciel-grand",
     titre: "Préparer une prise de vue drone",
     texte: "Repérage, autorisations et météo : ce qui se décide avant le vol.",
     sections: [
@@ -301,6 +307,7 @@ export const ARTICLES: Article[] = [
   {
     slug: "cinq-points-a-verifier-avant-la-mise-en-ligne",
     cat: "sites",
+    photo: "blog/finition",
     titre: "Cinq points à vérifier avant la mise en ligne",
     texte: "Contenus, affichage mobile, formulaires, liens et mentions légales.",
     sections: [

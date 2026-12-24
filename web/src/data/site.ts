@@ -16,5 +16,5 @@ export const SERVICES = [
 
 export const PAGES = [
   { href: "/a-propos", nom: "À propos" },
-  { href: "/blog", nom: "Blog" },
+  { href: "/blog", nom: "Blog" }, { href: "/contact", nom: "Contact" },
 ];

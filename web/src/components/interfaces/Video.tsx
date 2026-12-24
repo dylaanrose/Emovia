@@ -3,12 +3,12 @@ import type { CSSProperties, ReactNode } from "react";
 import { Coche } from "@/components/ds/Bouton";
 import { Scene } from "@/components/scroll/Scene";
 import { Boucle } from "./Boucle";
-import { Clip, Exemple, MarqueExemple, Navigateur } from "./Navigateur";
+import { Clip, Exemple, Navigateur } from "./Navigateur";
 import { PasAPas, rang } from "./PasAPas";
 
-// Les illustrations de la page Vidéo. La vidéo d'exemple (« votre-video.mp4 ») est celle d'une maison à vendre : ses plans
-// sont des photos et deux boucles vidéo générées (Higgsfield), toujours étiquetées « Exemple », jamais présentées comme
-// des réalisations. Le reste est dessiné en CSS (voir « Page Vidéo » dans globals.css). Décoratif : le texte de la page dit déjà tout.
+// Les illustrations de la page Vidéo. Les images et les boucles viennent d'un vrai tournage au drone d'Emovia, le stade de la
+// Meinau à Strasbourg (public/exemples/meinau, voir SOURCES-VISUELS.md). Le reste est dessiné en CSS (voir « Page Vidéo » dans
+// globals.css) ; le drone qui traverse la page est une image générée, décorative. Le texte de la page dit déjà tout.
 
 const ordre = (n: number) => ({ "--n": n }) as CSSProperties;
 
@@ -38,34 +38,39 @@ const ONDE = [3, 7, 5, 9, 4, 8, 6, 9, 3, 7, 5, 8, 4, 6, 9, 5, 7, 3, 8, 6];
 const bord = (sens: number) => ONDE.map((a, k) => `${((k / (ONDE.length - 1)) * 100).toFixed(1)}% ${50 + sens * a * 5}%`);
 const onde = `polygon(${[...bord(-1), ...bord(1).reverse()].join(",")})`;
 
-// Les quatre plans de la vidéo d'exemple, dans l'ordre du montage : la photo, puis son début et sa fin sur la piste.
+// Les quatre plans du tournage, dans l'ordre du montage : la photo, puis son début et sa fin sur la piste (en part des 18 s du film).
 // Le dernier finit un peu après 1 : au repos d'une scène pas à pas (tête en bout de piste), il reste le plan à l'image.
 const PLANS: [string, number, number][] = [
-  ["ciel", 0, 0.26],
-  ["facade", 0.26, 0.5],
-  ["cuisine", 0.5, 0.72],
-  ["sejour", 0.72, 1.01],
+  ["approche", 0, 0.33],
+  ["pelouse", 0.33, 0.58],
+  ["stade", 0.58, 0.8],
+  ["ville", 0.8, 1.01],
 ];
 const plan = ([nom, de, fin]: (typeof PLANS)[number], n: number) =>
-  ({ ...clip(de, Math.min(fin, 1) - de, n), "--de": de, "--fin": fin, backgroundImage: `url(/exemples/video/${nom}-v.webp)` }) as CSSProperties;
+  ({ ...clip(de, Math.min(fin, 1) - de, n), "--de": de, "--fin": fin, backgroundImage: `url(/exemples/meinau/${nom}-v.webp)` }) as CSSProperties;
 const MONITEUR = "(max-width: 1080px) 62vw, 34vw";
 
-// Le banc de montage : le moniteur, le chutier et les pistes (voir « Le montage » dans globals.css).
-// boucle : la lecture tourne en boucle (composant Boucle), et les plans tournés en vidéo jouent pour de bon.
-function Banc({ boucle, tot, className = "", style }: { boucle?: boolean; tot?: boolean; className?: string; style?: CSSProperties }) {
+// Le banc de montage : le moniteur, le chutier et les pistes (voir « Le montage » dans globals.css), avec les plans du vrai
+// tournage au drone d'Emovia, le stade de la Meinau à Strasbourg.
+// boucle : la lecture tourne en boucle (composant Boucle). film : le moniteur passe le vrai film, calé sur la tête de lecture
+// (la boucle qui le contient dure alors 18 s, classe v2-boucle--film). --secondes : la durée affichée par le chrono (30 par défaut).
+type BancProps = { boucle?: boolean; film?: boolean; className?: string; style?: CSSProperties };
+function Banc({ boucle, film, className = "", style }: BancProps) {
   return (
     <div className={`v2-montage ${boucle ? "v2-montage--boucle" : ""} ${className}`} style={style}>
       <div className="v2-montage__moniteur">
-        {PLANS.map(([nom, de], n) => (
-          <span key={nom} style={{ "--de": de } as CSSProperties}>
-            {boucle && (nom === "ciel" || nom === "sejour") ? (
-              <Clip src={`video/${nom}`} sizes={MONITEUR} tot={tot && n === 0} />
-            ) : (
-              <Exemple src={`video/${nom}`} sizes={MONITEUR} />
-            )}
+        {film ? (
+          <span style={{ "--de": 0 } as CSSProperties}>
+            <Clip src="meinau/film" sizes={MONITEUR} tot />
           </span>
-        ))}
-        <b>Maison familiale avec jardin</b>
+        ) : (
+          PLANS.map(([nom, de]) => (
+            <span key={nom} style={{ "--de": de } as CSSProperties}>
+              <Exemple src={`meinau/${nom}`} sizes={MONITEUR} />
+            </span>
+          ))
+        )}
+        <b>Stade de la Meinau, Strasbourg</b>
         <small />
       </div>
       <div className="v2-montage__chutier">
@@ -96,12 +101,13 @@ function Banc({ boucle, tot, className = "", style }: { boucle?: boolean; tot?: 
   );
 }
 
-// ——— L'ouverture de la page : la vidéo d'exemple en cours de montage, lue en boucle (composant Boucle) ———
+// ——— Le banc en fenêtre : en miniature sur l'accueil (les plans défilent au survol), en grand en ouverture de la page Vidéo (film) ———
+// C'est une vraie réalisation : pas d'étiquette « Exemple ».
 
-export const Regie = ({ tot }: { tot?: boolean }) => (
-  <Navigateur adresse="votre-video.mp4" outils={<MarqueExemple />}>
+export const RegieMeinau = ({ film }: { film?: boolean }) => (
+  <Navigateur adresse="drone-meinau.mp4">
     <div aria-hidden="true">
-      <Banc boucle tot={tot} />
+      <Banc boucle film={film} style={{ "--secondes": 18 } as CSSProperties} />
     </div>
   </Navigateur>
 );
@@ -160,7 +166,7 @@ export function Montage({ etapes }: { etapes: ReactNode[][] }) {
         {FORMATS.map(({ format, usage, l, h }, n) => (
           <div key={format} style={{ ...ordre(n), flexGrow: l / h }}>
             <span style={{ aspectRatio: `${l} / ${h}` }}>
-              <Exemple src="video/sejour" sizes={MONITEUR} />
+              <Exemple src="meinau/ville" sizes={MONITEUR} />
             </span>
             <b>{usage}</b>
             <small>{format}</small>
@@ -189,17 +195,16 @@ export function Survol({ className = "" }: { className?: string }) {
   );
 }
 
-// La visite : les deux boucles de la maison d'exemple, en plein écran. Au défilement, le drone descend vers la baie éclairée,
-// puis on y entre : le séjour s'ouvre dans la forme du o, au même endroit (voir « La visite » dans globals.css).
-// Vidéos générées (Higgsfield), étiquetées « Exemple » : ce ne sont pas des réalisations.
+// La visite : deux boucles du tournage de la Meinau, en plein écran. Au défilement, le drone descend vers le terrain éclairé,
+// puis la vue à la verticale du terrain s'ouvre dans la forme du o, au même endroit (voir « La visite » dans globals.css).
 // Sans JavaScript ou en mouvement réduit : les deux images, côte à côte.
 export function Visite() {
   return (
     <Scene className="v2-visite" debut="top top" fin="bottom bottom">
       <Boucle className="v2-visite__cadre">
         <div className="v2-visite__plan v2-visite__ciel">
-          <figure role="img" aria-label="Exemple de vidéo immobilière au drone : une maison et son jardin vus du ciel, à la tombée du jour.">
-            <Clip src="video/ciel-grand" sizes="100vw" leger />
+          <figure role="img" aria-label="Tournage au drone d’Emovia : le stade de la Meinau, à Strasbourg, vu du ciel la nuit.">
+            <Clip src="meinau/survol" sizes="100vw" leger />
             <figcaption className="v2-vol" aria-hidden="true">
               <span className="v2-vol__rec">REC</span>
               <span className="v2-vol__batterie">86&nbsp;%</span>
@@ -209,32 +214,31 @@ export function Visite() {
               </span>
             </figcaption>
           </figure>
-          <MarqueExemple />
+          <span className="em-etiquette">Tournage Emovia</span>
           <p>Vue du ciel.</p>
         </div>
-        <div className="v2-visite__plan v2-visite__sejour">
-          <figure role="img" aria-label="La même maison, de l’intérieur : le séjour éclairé, ouvert sur la terrasse.">
-            <Clip src="video/sejour-grand" sizes="100vw" leger />
+        <div className="v2-visite__plan v2-visite__suite">
+          <figure role="img" aria-label="Le même stade, filmé à la verticale du terrain.">
+            <Clip src="meinau/terrain" sizes="100vw" leger />
           </figure>
-          <MarqueExemple />
-          <p>Puis de l’intérieur.</p>
+          <span className="em-etiquette">Tournage Emovia</span>
+          <p>Puis au-dessus du terrain.</p>
         </div>
       </Boucle>
     </Scene>
   );
 }
 
-// Le visuel de la carte « Drone immobilier » : la même image livrée dans les deux formats, paysage et portrait.
+// Le visuel de la carte « Drone immobilier » : la même image livrée dans les deux formats, paysage et portrait (tournage de la Meinau).
 // Le portrait glisse à sa place pendant que la carte monte dans l'écran (--p de la scène qui la contient).
 export const Formats = () => (
   <figure className="em-media em-media--m v2-formats" aria-hidden="true">
     {["Paysage", "Portrait"].map((format) => (
       <span key={format}>
-        <Exemple src="video/facade" sizes="(max-width: 768px) 80vw, 40vw" />
+        <Exemple src="meinau/pelouse" sizes="(max-width: 768px) 80vw, 40vw" />
         <small>{format}</small>
       </span>
     ))}
-    <MarqueExemple />
   </figure>
 );
 

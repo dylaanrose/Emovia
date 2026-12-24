@@ -1,7 +1,10 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { typo } from "@/lib/typo";
+import { Scene } from "@/components/scroll/Scene";
 import { Coche, Fleche } from "./Bouton";
+import { Mots } from "./Entete";
 
 // Les blocs que les pages services ont en commun. Les textes viennent de la V1 ; typo() pose les espaces insécables.
 
@@ -122,5 +125,26 @@ export function Faq({ items }: { items: string[][] }) {
         </details>
       ))}
     </div>
+  );
+}
+
+// Dylan Rosé, sur l'accueil et sur À propos. Le portrait s'ouvre depuis la forme du o ; le texte s'éclaire mot à mot,
+// au rythme de la lecture (voir .v2-portrait et .v2-lecture-mots dans globals.css).
+export function Portrait({ id, texte, children }: { id?: string; texte: string; children?: ReactNode }) {
+  return (
+    <section id={id} className="v2-conteneur v2-portrait">
+      <Scene className="v2-portrait__image" debut="top 90%" fin="center 60%">
+        <Image src="/dylan.webp" alt="Portrait de Dylan Rosé" width={1440} height={1800} sizes="(max-width: 1080px) 92vw, 524px" />
+      </Scene>
+      <div className="v2-portrait__texte">
+        <h2 className="em-titre-1">Dylan Rosé, votre interlocuteur.</h2>
+        <Scene className="v2-lecture-mots" debut="top 80%" fin="bottom 72%">
+          <p style={{ "--mots": texte.split(" ").length } as CSSProperties}>
+            <Mots texte={texte} />
+          </p>
+        </Scene>
+        {children}
+      </div>
+    </section>
   );
 }

@@ -11,6 +11,10 @@ const unbounded = localFont({ src: "./fonts/Unbounded-Variable.woff2", variable:
 const funnel = localFont({ src: "./fonts/FunnelSans-Variable.woff2", variable: "--font-funnel", weight: "300 800" });
 
 export const metadata: Metadata = {
+  // L'adresse de production (fournie par Vercel), pour les liens absolus de l'aperçu de partage (opengraph-image.jpg).
+  metadataBase: new URL(`https://${process.env.VERCEL_PROJECT_PRODUCTION_URL ?? "emovia-khaki.vercel.app"}`),
+  openGraph: { siteName: "Emovia Agency", locale: "fr_FR", type: "website" },
+  twitter: { card: "summary_large_image" },
   title: {
     default: "Emovia Agency — Sites web, vidéo et communication dans le Bas-Rhin",
     template: "%s — Emovia Agency",

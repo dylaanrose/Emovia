@@ -4,16 +4,9 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
-import { Exemple } from "@/components/interfaces/Navigateur";
-import {
-  Chantier,
-  FenetreAccueil,
-  FenetreContact,
-  FenetreRealisations,
-  Parcours,
-  Redimensionnement,
-  SiteArtisan,
-} from "@/components/interfaces/SitesWeb";
+import { Capture, Navigateur } from "@/components/interfaces/Navigateur";
+import { Realisations } from "@/components/interfaces/Realisations";
+import { Chantier, Parcours, Redimensionnement, SiteCrescendeau } from "@/components/interfaces/SitesWeb";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { OFFRES } from "@/data/offres";
@@ -28,10 +21,17 @@ export const metadata: Metadata = {
   description: `Site vitrine ou tunnel de vente à partir de ${prixMin} : image de marque, maquette, développement, mise en ligne et référencement compris. Audit de votre site offert.`,
 };
 
+// Trois passages du vrai site de Crescend’eau : son ouverture, ses photos avant et après, son formulaire de devis.
+const extrait = (nom: "crescendeau" | "crescendeau-travail" | "crescendeau-contact") => (
+  <Navigateur adresse="crescendeau.fr">
+    <Capture nom={nom} sizes="(max-width: 1080px) 92vw, 30vw" />
+  </Navigateur>
+);
+
 const BENEFICES = [
-  { titre: "Il dit ce que vous faites en dix secondes.", texte: "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher.", visuel: <FenetreAccueil /> },
-  { titre: "Il montre votre travail.", texte: "Des réalisations, des photos, des cas concrets, plutôt que des promesses.", visuel: <FenetreRealisations /> },
-  { titre: "Il rend le contact évident.", texte: "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi.", visuel: <FenetreContact /> },
+  { titre: "Il dit ce que vous faites en dix secondes.", texte: "Votre métier, votre zone, votre spécialité : le visiteur comprend sans chercher.", visuel: extrait("crescendeau") },
+  { titre: "Il montre votre travail.", texte: "Des réalisations, des photos, des cas concrets, plutôt que des promesses.", visuel: extrait("crescendeau-travail") },
+  { titre: "Il rend le contact évident.", texte: "Un appel, un devis, un rendez-vous : toujours à portée de clic, sur mobile aussi.", visuel: extrait("crescendeau-contact") },
 ];
 
 const PRESTATIONS = [
@@ -58,34 +58,34 @@ const PRESTATIONS = [
 const ETAPES = [
   [
     "Image de marque",
-    "Un moodboard pose l’ambiance : couleurs, typographies, style d’images. Il devient le design system de votre site, la règle qui garde toutes les pages cohérentes.",
+    "Un moodboard fixe vos couleurs, vos typographies et votre style d’images : toutes les pages restent cohérentes.",
   ],
-  ["Maquette", "Vous voyez votre site, sur mobile et sur ordinateur, avant qu’il soit développé. Vous corrigez sur la maquette, pas sur le site fini."],
+  ["Maquette", "Vous voyez et corrigez votre site, sur mobile et sur ordinateur, avant son développement."],
   [
     "Développement",
-    "La maquette validée devient un vrai site : rapide, lisible sur tous les écrans, avec vos formulaires et vos boutons d’appel.",
+    "La maquette validée devient un site rapide, lisible sur tous les écrans.",
   ],
-  ["Mise en ligne", "Nom de domaine, connexion sécurisée, tests, puis prise en main pour modifier vos textes vous-même."],
+  ["Mise en ligne", "Nom de domaine, connexion sécurisée et tests, puis prise en main pour modifier vos textes."],
   [
     "Référencement",
-    "Chaque page est préparée pour Google : titres, descriptions, vitesse. Selon la formule, le travail va jusqu’à la recherche de mots-clés et au suivi de vos positions.",
+    "Chaque page est préparée pour Google. Selon la formule, jusqu’aux mots-clés et au suivi de vos positions.",
   ],
 ];
 
 const METHODE = [
   [
     "Échange",
-    "Trente minutes pour comprendre votre activité, vos clients et ce que le site doit déclencher. Vous recevez un devis ferme sous 48 h.",
+    "Trente minutes pour comprendre votre activité. Vous recevez un devis ferme sous 48 h.",
   ],
-  ["Conception", "Vous validez le moodboard, puis la maquette de votre site, avant qu’une ligne de code soit écrite."],
-  ["Production", "Le site est développé, testé sur mobile et sur ordinateur, puis relu avec vous."],
-  ["Lancement", "Mise en ligne, référencement, prise en main, et un point un mois plus tard sur les premières demandes reçues."],
+  ["Conception", "Vous validez le moodboard, puis la maquette."],
+  ["Production", "Le site est développé, testé, puis relu avec vous."],
+  ["Lancement", "Mise en ligne, prise en main, et un point un mois plus tard sur les premières demandes."],
 ];
 
 const PLUS_LOIN = [
-  { href: "/video", titre: "Site et images", texte: "Voir la page Vidéo" },
-  { href: "/automatisation-ia", titre: "Site et automatisation", texte: "Voir la page Automatisation IA" },
-  { href: "/video", titre: "Tunnel et vidéo", texte: "Voir la page Vidéo" },
+  { href: "/video", titre: "Vidéo", texte: "Une vidéo pour ouvrir votre site ou porter votre page de vente." },
+  { href: "/communication", titre: "Communication digitale", texte: "Des publications régulières qui amènent des visiteurs sur votre site." },
+  { href: "/automatisation-ia", titre: "Automatisation IA", texte: "Les demandes reçues par votre site, traitées toutes seules." },
 ];
 
 const FAQ = [
@@ -95,20 +95,20 @@ const FAQ = [
   ],
   [
     "Qu’est-ce qu’un moodboard ?",
-    "Une planche qui réunit les couleurs, les typographies et le style d’images envisagés pour votre site. Vous la validez avant la maquette : on s’accorde sur l’ambiance avant de dessiner les pages.",
+    "Une planche des couleurs, des typographies et du style d’images de votre site. Vous la validez avant la maquette.",
   ],
   ["Le site m’appartient-il ?", "Oui. Le site, le nom de domaine et les contenus sont à votre nom."],
   [
     "Dois-je fournir les textes et les photos ?",
-    "Vous fournissez la matière : ce que vous faites, pour qui, vos réalisations. La mise en forme est comprise. La rédaction complète et les prises de vue sont proposées en option.",
+    "Vous fournissez la matière : ce que vous faites, pour qui, vos réalisations. La rédaction complète et les prises de vue sont en option.",
   ],
   [
     "Je n’ai pas de logo. Est-ce un problème ?",
-    "Non. Le moodboard et le design system donnent une identité à votre site. La création d’un logo est proposée en complément, sur devis.",
+    "Non. Le moodboard donne une identité à votre site. Un logo peut être créé en complément, sur devis.",
   ],
   [
     "Pourquoi « à partir de » ?",
-    "Parce que le prix dépend du nombre de pages et des contenus à créer. Le devis que vous recevez après l’appel est ferme : il ne bouge plus.",
+    "Le prix dépend du nombre de pages et des contenus à créer. Le devis reçu après l’appel est ferme.",
   ],
   ["J’ai déjà un site. Peut-on le refaire ?", "Oui. L’audit offert indique ce qui peut être gardé et ce qui doit être repris."],
   [
@@ -124,15 +124,14 @@ export default function SitesWeb() {
         titre="Un site à la hauteur de votre travail."
         chapeau={
           <>
-            Site vitrine ou tunnel de vente, conçu pour votre activité. Image de marque, maquette, développement, mise en ligne et
-            référencement&nbsp;: tout est compris, à partir de {prixMin}.
+            Site vitrine ou tunnel de vente&nbsp;: image de marque, maquette, mise en ligne et référencement compris, à partir de {prixMin}.
           </>
         }
         lien={{ href: "#offres", texte: "Voir les offres et les prix" }}
         mention={<>Vous avez déjà un site&nbsp;? Son audit est offert, avec un compte rendu sous 48&nbsp;h.</>}
         visuel={
-          <Boucle>
-            <SiteArtisan tot />
+          <Boucle className="v2-boucle--lecture v2-defile">
+            <SiteCrescendeau />
           </Boucle>
         }
       />
@@ -151,11 +150,10 @@ export default function SitesWeb() {
         </Scene>
       </section>
 
-      {/* L'atelier de l'ébéniste d'exemple : la photo s'ouvre depuis la forme du o jusqu'aux bords de l'écran, puis son site se construit. */}
-      <Scene className="v2-atelier" debut="top 90%" fin="center 50%">
-        <Exemple src="sites-web/atelier-grand" sizes="100vw" />
-        <span className="em-etiquette em-etiquette--image">Image d’illustration</span>
-      </Scene>
+      <section className="v2-conteneur v2-bloc">
+        <Entete titre="Des sites déjà en ligne." />
+        <Realisations />
+      </section>
 
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Cinq étapes comprises dans chaque site." />
@@ -164,10 +162,7 @@ export default function SitesWeb() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete titre="Des prix annoncés avant le premier appel.">
-            Les trois formules suivent les mêmes cinq étapes. Ce qui change, c’est la profondeur de chacune. Le devis final dépend du nombre de
-            pages et des contenus à créer.
-          </Entete>
+          <Entete titre="Des prix annoncés avant le premier appel." />
           <Offres series={["vitrine", "tunnel"]} />
           <div className="flex flex-col gap-3">
             <p className="em-corps-s">
@@ -189,10 +184,7 @@ export default function SitesWeb() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Un site vit mieux avec de vraies images.">
-          Photos et vidéos tournées chez vous, publications régulières, demandes traitées automatiquement&nbsp;: tout peut être réuni dans la
-          même proposition.
-        </Entete>
+        <Entete titre="À combiner avec votre site." />
         <Solutions items={PLUS_LOIN} />
       </section>
 
@@ -209,7 +201,7 @@ export default function SitesWeb() {
           </a>
         }
       >
-        Au programme&nbsp;: votre activité, votre site actuel s’il existe, et la formule qui convient. Sans engagement.
+        Sans engagement.
       </Contact>
     </>
   );

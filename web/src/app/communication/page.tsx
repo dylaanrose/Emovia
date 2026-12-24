@@ -29,15 +29,15 @@ const PRIS_EN_CHARGE = [
 ];
 
 const METHODE = [
-  ["Échange", "Trente minutes pour regarder votre présence actuelle et ce que vous voulez faire savoir."],
+  ["Échange", "Trente minutes pour regarder votre présence actuelle."],
   ["Ligne éditoriale", "Le premier mois, vos sujets, votre ton et vos réseaux sont fixés avec vous."],
-  ["Calendrier", "Chaque mois, vous recevez les publications à venir. Rien n’est publié sans votre accord."],
-  ["Publication et point", "Tout est mis en ligne aux dates prévues. En fin de mois, vous voyez ce qui a marché."],
+  ["Calendrier", "Chaque mois, vous validez les publications à venir."],
+  ["Publication et point", "Tout part aux dates prévues. En fin de mois, vous voyez ce qui a marché."],
 ];
 
 const PLUS_LOIN = [
-  { href: "/sites-web", titre: "Sites web", texte: "Voir la page Sites web" },
-  { href: "/video", titre: "Vidéo", texte: "Voir la page Vidéo" },
+  { href: "/sites-web", titre: "Sites web", texte: "Un site pour accueillir les clients que vos publications attirent." },
+  { href: "/video", titre: "Vidéo", texte: "Une vidéo à publier, qui explique votre offre en trente secondes." },
 ];
 
 const FAQ = [
@@ -45,7 +45,7 @@ const FAQ = [
   ["Puis-je relire avant publication ?", "Oui. Vous validez le calendrier du mois. Rien n’est publié sans votre accord."],
   [
     "Dois-je fournir les photos ?",
-    "Dans les formules Essentiel et Régulier, les publications partent de vos photos. Dans la formule Avec tournage, les images sont réalisées chez vous chaque mois.",
+    "Avec Essentiel et Régulier, oui : les publications partent de vos photos. Avec tournage, les images sont réalisées chez vous chaque mois.",
   ],
   ["La publicité payante est-elle comprise ?", "Non. Les formules couvrent les publications. La publicité peut faire l’objet d’un devis à part."],
   [
@@ -65,12 +65,11 @@ export default function Communication() {
         }
         chapeau={
           <>
-            Emovia choisit vos sujets, crée vos publications et les programme. Vous validez le calendrier du mois, et c’est tout. À partir de{" "}
-            {prixMin} par mois.
+            Vos sujets, vos publications et leur programmation&nbsp;: vous validez seulement le calendrier du mois. À partir de {prixMin} par
+            mois.
           </>
         }
         lien={{ href: "#offres", texte: "Voir les formules et les prix" }}
-        mention="Rien n’est publié sans votre accord."
         visuel={
           <Boucle>
             <Fil tot />
@@ -79,7 +78,7 @@ export default function Communication() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Trois raisons pour lesquelles on arrête de publier." />
+        <Entete titre="Pourquoi on arrête de publier." />
         <Piliers items={RAISONS} />
         <Tournage />
       </section>
@@ -94,9 +93,7 @@ export default function Communication() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete titre="Des prix annoncés avant le premier appel.">
-            Trois rythmes de publication. Vous pouvez en changer quand votre activité évolue.
-          </Entete>
+          <Entete titre="Des prix annoncés avant le premier appel." />
           <Offres series={["comm"]} />
         </div>
       </section>
@@ -109,9 +106,7 @@ export default function Communication() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Une publication doit mener quelque part.">
-          Un site qui reçoit les visiteurs, une vidéo qui explique votre offre&nbsp;: vos publications gagnent à pointer vers eux.
-        </Entete>
+        <Entete titre="À combiner avec vos publications." />
         <Solutions items={PLUS_LOIN} />
       </section>
 
@@ -121,7 +116,7 @@ export default function Communication() {
       </section>
 
       <Contact titre="Trente minutes pour faire le point sur votre présence.">
-        Au programme&nbsp;: ce que vous publiez aujourd’hui, ce que vos clients attendent, et la formule qui convient. Sans engagement.
+        Sans engagement.
       </Contact>
     </>
   );

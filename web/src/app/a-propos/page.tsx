@@ -1,12 +1,11 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { Fleche } from "@/components/ds/Bouton";
+import { Piliers, Portrait } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
-import { Logo } from "@/components/ds/Logo";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
-import { Boucle } from "@/components/interfaces/Boucle";
+import { typo } from "@/lib/typo";
 
 export const metadata: Metadata = {
   title: "À propos",
@@ -27,76 +26,56 @@ const EXPERTISES = [
   { href: "/automatisation-ia", nom: "Automatisation IA", texte: "Les tâches répétitives confiées à des outils d’IA." },
 ];
 
-// Le o d'Emovia : un rond qui s'étire en pilule, puis revient, en boucle (voir .v2-rond dans globals.css). Au repos : étiré.
-const Rond = () => (
-  <figure className="v2-rond">
-    <Boucle>
-      <div className="v2-cadre" aria-hidden="true">
-        <i />
-      </div>
-    </Boucle>
-    <figcaption className="em-legende">Le o d’Emovia&nbsp;: un rond qui s’étire.</figcaption>
-  </figure>
+// L'histoire d'Emovia, en trois grandes lignes : le nom, ce que les projets captent, ce à quoi ils servent.
+const HISTOIRE = [
+  {
+    titre: "Émotion et mouvement",
+    texte:
+      "Emovia réunit ces deux mots : une image en mouvement fait ressentir ce qu’on éprouverait sur place, devant votre lieu ou votre savoir-faire.",
+  },
+  {
+    titre: "Ce que chaque projet capte",
+    texte:
+      "Le geste d’un artisan, la réaction d’un joueur après un but, l’atmosphère d’un lieu : ces moments se retrouvent dans chaque photo, vidéo et site.",
+  },
+  {
+    titre: "Au service de votre activité",
+    texte:
+      "Chaque projet part de votre objectif : être trouvé, recevoir des demandes, gagner du temps. Les premiers résultats sont regardés ensemble.",
+  },
+];
+
+const PORTRAIT = typo(
+  "Photographe, vidéaste et webdesigner dans le Bas-Rhin, Dylan est votre contact unique chez Emovia, de l’appel de découverte à la mise en ligne. Il a conçu les sites de Crescend’eau, d’Eclipsia, de FITBYVAL et de Ceremonia, un restaurant sur les toits d’Ubud.",
 );
 
 export default function APropos() {
   return (
     <>
       <Ouverture
-        titre="Une agence, un interlocuteur, quatre expertises."
+        titre="Un interlocuteur, quatre métiers."
         chapeau={
           <>
-            Emovia Agency accompagne les entreprises dans leur présence digitale&nbsp;: sites web, vidéo, communication digitale et
-            automatisation IA.
+            Emovia, c’est Dylan Rosé&nbsp;: sites web, vidéo, communication digitale et automatisation IA pour les entreprises du Bas-Rhin.
           </>
         }
         lien={{ href: "#expertises", texte: "Voir les expertises" }}
-        visuel={<Rond />}
       />
 
       <section className="v2-conteneur v2-bloc">
-        <div className="em-equipe">
-          <figure className="em-media em-media--portrait">
-            <Image src="/dylan-rose.webp" alt="Portrait de Dylan Rosé" width={960} height={1200} sizes="(max-width: 768px) 90vw, 30vw" />
-          </figure>
-          <div className="em-equipe__texte">
-            <h2 className="em-titre-1">Dylan Rosé, votre interlocuteur.</h2>
-            <p className="em-chapeau">Dylan est votre contact unique chez Emovia, de l’appel de découverte à la mise en ligne.</p>
-            <p className="em-corps flex flex-wrap items-center gap-3">
-              Présentation de Dylan (parcours, façon de travailler) <span className="em-etiquette em-etiquette--etat">à fournir</span>
-            </p>
-          </div>
-        </div>
+        <Entete titre="L’histoire d’Emovia." />
+        <Piliers items={HISTOIRE} />
       </section>
 
-      <section className="v2-conteneur v2-bloc">
-        <Entete titre="Le rond qui s’étire.">
-          Dans le logo, le o d’emovia s’allonge en pilule. Le même geste se retrouve dans toute l’interface&nbsp;: les éléments ronds
-          s’étirent au survol.
-        </Entete>
-        <div className="em-piliers">
-          <div className="em-pilier min-h-0 justify-between gap-12">
-            <span className="em-etiquette self-start">Logo</span>
-            <Logo className="h-auto w-full max-w-[260px] text-encre [&_[data-o]]:fill-ambre" />
-          </div>
-          <div className="em-pilier min-h-0 items-start justify-between gap-12">
-            <span className="em-etiquette">Bouton</span>
-            <span className="em-btn em-btn--primaire">
-              Réserver un appel
-              <span className="em-btn__puce">
-                <Fleche />
-              </span>
-            </span>
-          </div>
-          <div className="em-pilier min-h-0 items-start justify-between gap-12">
-            <span className="em-etiquette">Pastille</span>
-            <span className="em-service__icone">1</span>
-          </div>
-        </div>
-      </section>
+      <Portrait texte={PORTRAIT}>
+        <Link className="em-lien" href="/#realisations">
+          Voir les réalisations
+          <Fleche />
+        </Link>
+      </Portrait>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Trois repères pour travailler ensemble." />
+        <Entete titre="Pour travailler ensemble." />
         <ol className="em-piliers">
           {REPERES.map(([chiffre, titre, texte], i) => (
             <li key={titre} className={i === 1 ? "em-pilier em-pilier--haute min-h-0" : "em-pilier min-h-0"}>
@@ -109,7 +88,7 @@ export default function APropos() {
       </section>
 
       <section id="expertises" className="v2-conteneur v2-bloc">
-        <Entete titre="Quatre expertises, une seule agence." />
+        <Entete titre="Quatre métiers." />
         <ul className="em-solutions">
           {EXPERTISES.map((e) => (
             <li key={e.href}>

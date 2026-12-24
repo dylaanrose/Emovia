@@ -30,7 +30,7 @@ const MAIN = [
   { titre: "Vous validez ce qui compte.", texte: "Vous choisissez ce qui part seul et ce qui attend votre accord." },
   {
     titre: "Tout vous est expliqué avant.",
-    texte: "Les outils utilisés, leur coût et l’usage de vos données vous sont présentés avant la mise en place.",
+    texte: "Les outils, leur coût et l’usage de vos données vous sont présentés avant la mise en place.",
   },
 ];
 
@@ -42,8 +42,8 @@ const METHODE = [
 ];
 
 const PLUS_LOIN = [
-  { href: "/sites-web", titre: "Sites web", texte: "Voir la page Sites web" },
-  { href: "/communication", titre: "Communication digitale", texte: "Voir la page Communication digitale" },
+  { href: "/sites-web", titre: "Sites web", texte: "Un formulaire sur votre site, et les demandes se traitent toutes seules." },
+  { href: "/communication", titre: "Communication digitale", texte: "Vos publications créées et programmées chaque mois." },
 ];
 
 const FAQ = [
@@ -56,7 +56,7 @@ const FAQ = [
   ["Combien coûtent les outils ?", "Leur abonnement reste à votre charge. Son montant vous est indiqué avant la mise en place."],
   [
     "Que deviennent mes données ?",
-    "Les outils utilisés et l’usage de vos données vous sont présentés avant la mise en place. Rien n’est installé sans votre accord.",
+    "Ils vous sont présentés avant la mise en place. Rien n’est installé sans votre accord.",
   ],
   [
     "Et si l’automatisation s’arrête de fonctionner ?",
@@ -71,12 +71,10 @@ export default function AutomatisationIA() {
         titre="Votre temps vaut mieux que la saisie et les relances."
         chapeau={
           <>
-            Emovia repère ce qui peut être automatisé dans votre quotidien, le met en place et forme votre équipe. Diagnostic compris, à partir
-            de {prixMin}.
+            Emovia repère ce qui peut être automatisé, le met en place et forme votre équipe. Diagnostic compris, à partir de {prixMin}.
           </>
         }
         lien={{ href: "#offres", texte: "Voir les formules et les prix" }}
-        mention="Vous choisissez ce qui part seul et ce qui attend votre accord."
         visuel={
           <Boucle>
             <Demande tot />
@@ -85,10 +83,14 @@ export default function AutomatisationIA() {
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Trois situations que vous connaissez." />
+        <Entete titre="Des situations que vous connaissez." />
         <Piliers items={SITUATIONS} />
       </section>
 
+      {/* Le titre donne le sens de la vidéo : la personne travaille (ici, une pépinière), les demandes avancent sans elle. */}
+      <section className="v2-conteneur v2-bloc">
+        <Entete titre="Vous êtes au travail. Pendant ce temps, la demande avance." />
+      </section>
       <PendantCeTemps />
 
       <section id="prestations" className="v2-conteneur v2-bloc">
@@ -101,9 +103,7 @@ export default function AutomatisationIA() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete titre="Des prix annoncés avant le premier appel.">
-            Trois niveaux, de la tâche isolée à l’assistant sur mesure.
-          </Entete>
+          <Entete titre="Des prix annoncés avant le premier appel." />
           <Offres series={["ia"]} />
         </div>
       </section>
@@ -116,9 +116,7 @@ export default function AutomatisationIA() {
       </section>
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Une automatisation commence souvent par un formulaire.">
-          Votre site peut recevoir les demandes et les traiter tout seul. Les deux se conçoivent ensemble.
-        </Entete>
+        <Entete titre="À combiner avec l’automatisation." />
         <Solutions items={PLUS_LOIN} />
       </section>
 
@@ -128,7 +126,7 @@ export default function AutomatisationIA() {
       </section>
 
       <Contact titre="Trente minutes pour repérer ce qui vous prend du temps.">
-        Au programme&nbsp;: vos tâches de la semaine, ce qui peut être automatisé, et la formule qui convient. Sans engagement.
+        Sans engagement.
       </Contact>
     </>
   );

@@ -1,8 +1,10 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { ViewTransition } from "react";
 import { Coche, Fleche } from "@/components/ds/Bouton";
 import { Contact } from "@/components/ds/Pied";
+import { Exemple } from "@/components/interfaces/Navigateur";
 import { ARTICLES, CATEGORIES, PAGES, minutes } from "@/data/articles";
 import { typo } from "@/lib/typo";
 
@@ -35,6 +37,16 @@ export default async function Article({ params }: PageProps<"/blog/[slug]">) {
             </p>
           </div>
         </header>
+
+        {/* La photo de la carte du blog arrive ici (même nom de transition). L'étiquette reste hors du déplacement. */}
+        <figure className="v2-article__une">
+          <ViewTransition name={`photo-${a.slug}`} share="morph" default="none">
+            <span className="v2-article__photo">
+              <Exemple src={a.photo} sizes="(max-width: 1080px) 92vw, 1040px" tot />
+            </span>
+          </ViewTransition>
+          <span className="em-etiquette em-etiquette--image">Image d’illustration</span>
+        </figure>
 
         {/* Le texte, en colonne de lecture sous le titre centré. */}
         <div className="v2-lecture flex flex-col gap-12">

@@ -4,14 +4,13 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
-import { Formats, ImagesCles, Montage, Regie, Survol, Visite } from "@/components/interfaces/Video";
+import { Formats, ImagesCles, Montage, RegieMeinau, Survol, Visite } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
-import { combinaison, euros, minimum } from "@/lib/prix";
+import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
 const prixMin = euros(minimum(["motion", "drone"]));
-const lot = combinaison("tunnelVideo");
 
 export const metadata: Metadata = {
   title: "Vidéo motion design et drone immobilier dans le Bas-Rhin",
@@ -20,11 +19,11 @@ export const metadata: Metadata = {
 
 const SITUATIONS = [
   { titre: "Votre offre ne s’explique pas en une phrase.", texte: "Une vidéo animée la fait comprendre en trente secondes, sans jargon." },
-  { titre: "Vous avez un bien à vendre.", texte: "Des photos soignées et un film vu du ciel donnent envie de visiter avant même d’avoir lu l’annonce." },
+  { titre: "Vous avez un bien à vendre.", texte: "Des photos soignées et un film vu du ciel donnent envie de visiter." },
   { titre: "Votre lieu se raconte mal en photo.", texte: "Un tournage au drone montre l’ensemble : un bâtiment, un chantier, un domaine, un stade." },
 ];
 
-// Motion design : une animation dessinée en CSS. Drone : une photo générée (Higgsfield), étiquetée « Exemple ». Aucune n'est une réalisation.
+// Motion design : une animation dessinée en CSS, pas une réalisation. Drone : une image du vrai tournage de la Meinau.
 const PRESTATIONS: Prestation[] = [
   {
     nom: "Motion design",
@@ -54,16 +53,15 @@ const METHODE = [
 ];
 
 const PLUS_LOIN = [
-  { href: "/sites-web#offres", titre: "Tunnel et vidéo", texte: `Tunnel Vente et vidéo de 30 secondes : ${euros(lot.prix)} au lieu de ${euros(lot.avant)}.` },
-  { href: "/sites-web", titre: "Site et vidéo", texte: "Voir la page Sites web" },
-  { href: "/communication", titre: "Communication avec tournage", texte: "Voir la page Communication digitale" },
+  { href: "/sites-web", titre: "Sites web", texte: "Un site ou une page de vente où votre vidéo est vue." },
+  { href: "/communication", titre: "Communication digitale", texte: "Des publications régulières qui diffusent votre vidéo." },
 ];
 
 const FAQ = [
   ["Dois-je écrire le texte de la vidéo ?", "Non. Vous expliquez votre offre pendant l’appel. Le script vous est proposé, et vous le validez avant l’animation."],
   [
     "Que comprend le prix pour un bien immobilier ?",
-    "Tout : les photos et les vidéos, au sol et au drone, la retouche, le montage, et les formats portrait et paysage pour vos réseaux sociaux.",
+    "Tout : photos et vidéos au sol et au drone, retouche, montage, et formats pour vos réseaux.",
   ],
   ["Peut-on faire voler un drone partout ?", "Non. Certaines zones sont réglementées. La faisabilité du vol est vérifiée avant le tournage."],
   ["Et s’il pleut le jour du tournage ?", "Le tournage est reporté à une autre date."],
@@ -77,21 +75,20 @@ export default function Video() {
         titre="Ce que vous faites mérite d’être vu."
         chapeau={
           <>
-            Une vidéo animée pour expliquer votre offre, un tournage au drone pour vendre un bien. Tout est compris, du scénario aux formats
-            pour vos réseaux, à partir de {prixMin}.
+            Une vidéo animée pour expliquer votre offre, un tournage au drone pour vendre un bien. Scénario, montage et formats compris, à partir
+            de {prixMin}.
           </>
         }
         lien={{ href: "#offres", texte: "Voir les offres et les prix" }}
-        mention="Expliquer ce qui ne se filme pas. Donner envie de visiter."
         visuel={
-          <Boucle className="v2-boucle--lecture">
-            <Regie tot />
+          <Boucle className="v2-boucle--lecture v2-boucle--film" son>
+            <RegieMeinau film />
           </Boucle>
         }
       />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Trois situations où une vidéo fait la différence." />
+        <Entete titre="Quand une vidéo fait la différence." />
         <Piliers items={SITUATIONS} />
       </section>
 
@@ -111,9 +108,7 @@ export default function Video() {
 
       <section id="offres" data-theme="jour" className="em-section v2-section">
         <div className="v2-conteneur flex flex-col gap-16">
-          <Entete titre="Des prix annoncés avant le premier appel.">
-            Chaque prix dit ce qu’il comprend. Pas de supplément caché.
-          </Entete>
+          <Entete titre="Des prix annoncés avant le premier appel." />
           <Offres series={["motion", "drone"]} />
         </div>
       </section>
@@ -122,16 +117,14 @@ export default function Video() {
 
       <section className="v2-conteneur v2-bloc">
         <Entete titre="Quatre rendez-vous. Vous validez à chacun." />
-        {/* Les quatre rendez-vous, une étape à la fois, pendant qu'une vidéo d'exemple se fabrique dans la fenêtre. */}
+        {/* Les quatre rendez-vous, une étape à la fois, pendant qu'une vidéo se fabrique dans la fenêtre (les plans de la Meinau). */}
         <Montage etapes={METHODE} />
       </section>
 
       <Survol />
 
       <section className="v2-conteneur v2-bloc">
-        <Entete titre="Une vidéo sert mieux sur une page faite pour elle.">
-          Votre vidéo peut ouvrir votre site, porter votre page de vente ou nourrir vos publications du mois.
-        </Entete>
+        <Entete titre="À combiner avec votre vidéo." />
         <Solutions items={PLUS_LOIN} />
       </section>
 
@@ -145,7 +138,7 @@ export default function Video() {
       <Survol className="v2-survol--pose" />
 
       <Contact titre="Trente minutes pour cadrer votre vidéo.">
-        Au programme&nbsp;: ce que vous voulez montrer, à qui, et la formule qui convient. Sans engagement.
+        Sans engagement.
       </Contact>
     </>
   );

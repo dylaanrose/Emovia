@@ -4,7 +4,8 @@ import { APPEL, EMAIL, LIEN_APPEL, PAGES, SERVICES } from "@/data/site";
 import { BoutonAppel, Fleche } from "./Bouton";
 import { Logo } from "./Logo";
 
-const email = EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : "E-mail à fournir";
+// Sans adresse e-mail publiée, on envoie vers le formulaire de la page Contact.
+const email = EMAIL ? <a href={`mailto:${EMAIL}`}>{EMAIL}</a> : <Link href="/contact">Écrire un message</Link>;
 
 // Le bandeau de contact ferme chaque page : c'est la cible de tous les liens « #contact ».
 // Sans propriété, il porte le texte de l'accueil ; chaque page service donne le sien.
@@ -12,8 +13,14 @@ type ContactProps = { titre?: string; children?: ReactNode; action?: ReactNode }
 
 export function Contact({
   titre = "Trente minutes pour faire le point.",
-  children = <>Au programme&nbsp;: votre activité, ce que vous voulez montrer ou gagner, et la formule qui convient. Sans engagement.</>,
-  action = <span className="em-corps-s">{email}</span>,
+  children = <>Votre activité, votre objectif et la formule qui convient. Sans engagement.</>,
+  action = EMAIL ? (
+    <span className="em-corps-s">{email}</span>
+  ) : (
+    <Link className="em-lien" href="/contact">
+      Écrire un message <Fleche />
+    </Link>
+  ),
 }: ContactProps) {
   return (
     <section id="contact" className="v2-conteneur v2-contact" aria-labelledby="contact-titre">
@@ -56,9 +63,6 @@ export function PiedDePage() {
               <Link href={href}>{nom}</Link>
             </li>
           ))}
-          <li>
-            <a href="#contact">Contact</a>
-          </li>
         </ul>
       </nav>
       <div>
