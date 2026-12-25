@@ -28,6 +28,7 @@ Tout le reste de `public/exemples/`. `accueil/etabli.webp` est un recadrage de `
 | `ceremonia-page.webp` | ceremonia-rooftop.com, en français | De l'ouverture, feuilles écartées, à « Sur la rue principale d'Ubud » |
 | `crescendeau-page.webp`, `crescendeau.webp` | crescendeau.fr, capturé le 24 décembre 2026 | Toute la page, cookies refusés. Une bande vide de 1 650 px sous l'ouverture (animation du site au défilement) est retirée |
 | `crescendeau-travail.webp`, `crescendeau-contact.webp` (page Sites web) | Recadrages 16/10 de `crescendeau-page.webp` : la section « Avant, après » (à 2 360 px) et le formulaire de devis (à 4 440 px) | |
+| `mur-sombre.webp` (accueil, fond du panneau Sites web) | Le haut des quatre captures `*-page.webp` (Ceremonia, Crescend’eau, FITBYVAL, Eclipsia) côte à côte, floutées et assombries : un arrière-plan, pas une réalisation montrée pour elle-même | |
 
 ## Tournages d'Emovia
 

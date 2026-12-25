@@ -22,6 +22,8 @@
 /* --b : l'avancée d'une illustration en boucle (voir « Boucles »). Déclarée comme un nombre pour pouvoir être animée ;
    au repos elle vaut 1, l'état fini. */
 @property --b { syntax: "<number>"; inherits: true; initial-value: 1; }
+/* --serre : de combien l'en-tête s'est resserré (0 en haut de page, 1 après quelques pixels de défilement, voir « Verre »). */
+@property --serre { syntax: "<number>"; inherits: true; initial-value: 0; }
 
 /* ——— Ce que la V2 ajoute aux jetons ——— */
 @layer base {
@@ -129,15 +131,19 @@
   /* Panneaux (accueil, les quatre expertises) : une photo du métier, et l'illustration du service posée dessus.
      Superposition (grands écrans, voir plus bas) : chaque panneau s'arrête sous l'en-tête et le suivant vient le couvrir. */
   .v2-panneaux { display: grid; gap: var(--espace-6); margin: 0; padding: 0; list-style: none; }
-  .v2-panneau { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); text-decoration: none; }
-  .v2-panneau__texte { display: flex; flex-direction: column; justify-content: center; gap: var(--espace-4); padding: var(--espace-12); }
+  .v2-panneau { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); text-decoration: none; }
+  /* Le fond : la photo du métier sur tout le panneau, un peu assombrie du côté du texte. */
+  .v2-panneau__fond { position: absolute; inset: 0; z-index: -1; }
+  .v2-panneau__fond::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, rgb(6 20 27 / 0.5), rgb(6 20 27 / 0.1) 55%, transparent); }
+  /* Le texte : une plaque posée sur la photo. Opaque ici ; en verre quand le navigateur le permet (voir « Verre »). */
+  .v2-panneau__texte { align-self: center; display: flex; flex-direction: column; gap: var(--espace-4); margin: var(--espace-8); padding: var(--espace-8); border: 1px solid var(--trait); border-radius: var(--rayon-m); background: color-mix(in srgb, var(--nuit) 94%, transparent); }
   .v2-panneau__texte > .em-chapeau { color: var(--encre); text-wrap: balance; }
   .v2-panneau__pied { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--espace-4); margin: var(--espace-6) 0 0; padding-top: var(--espace-6); border-top: 1px solid var(--trait); font: 400 16px/1.3 var(--font-texte); color: var(--encre-douce); }
   .v2-panneau__pied strong { font: 500 17px/1 var(--font-titre); letter-spacing: -0.02em; color: var(--encre); }
   .v2-panneau__lien { display: inline-flex; align-items: center; gap: var(--espace-3); font-weight: 600; color: var(--encre); }
   .v2-panneau__lien .em-btn__puce { background: var(--puce-encre); color: var(--puce-fond); }
   .v2-panneau:is(:hover, :focus-visible) .em-btn__puce { width: calc(36px * var(--etirement)); }
-  .v2-panneau__photo { position: relative; overflow: hidden; display: grid; place-items: center; min-height: 0; padding: clamp(20px, 4vw, 56px); }
+  .v2-panneau__photo { position: relative; display: grid; place-items: center; min-height: 0; padding: clamp(20px, 4vw, 56px); }
   .v2-panneau__visuel { position: relative; width: min(100%, 560px); }
   .v2-panneau:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
   /* Bande (composant Bande, dans un composant Boucle) : des mots séparés par le o du logo.
@@ -223,7 +229,9 @@
   .v2-tete__panneau { padding-bottom: var(--espace-2); }
   .em-menu__lien:focus-visible { outline: 2px solid transparent; border-radius: var(--rayon-s); box-shadow: var(--anneau-focus); }
 
-  .v2-barre { position: fixed; inset: auto 0 0; z-index: 40; }
+  /* La barre d'appel (téléphone et tablette) : une pilule qui flotte au-dessus du contenu. Elle occupe la même hauteur
+     qu'avant (6 + 52 + 6 de haut, à 12 du bas), les marges réservées dans la page ne changent pas. */
+  .v2-barre { position: fixed; inset: auto var(--marge) calc(var(--espace-3) + env(safe-area-inset-bottom, 0px)); z-index: 40; padding: 6px; border: 1px solid var(--trait); border-radius: var(--rayon-rond); background: var(--surface); box-shadow: var(--ombre-flottante); }
 
   /* Blog : chaque bouton radio masque les articles des autres catégories. « Tous » ne masque rien. */
   .v2-blog:has([value="sites"]:checked) [data-cat]:not([data-cat="sites"]),
@@ -802,7 +810,8 @@
     .v2-chantier__ecran { position: static; order: -1; }
     .v2-panneau { grid-template-columns: minmax(0, 1fr); border-radius: var(--rayon-m); }
     .v2-panneau__photo { order: -1; }
-    .v2-panneau__texte { padding: var(--espace-8) var(--espace-6) var(--espace-6); }
+    .v2-panneau__texte { margin: 0 var(--espace-3) var(--espace-3); padding: var(--espace-6); }
+    .v2-panneau__fond::after { background: linear-gradient(transparent 30%, rgb(6 20 27 / 0.45)); }
     /* La méthode, en colonne : le trait descend à gauche et relie les ronds. */
     .v2-fil .em-etapes { grid-template-columns: minmax(0, 1fr); gap: var(--espace-12); }
     .v2-fil .em-etapes::before { inset: 0 auto 0 21px; width: 2px; height: auto; background: linear-gradient(var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
@@ -836,4 +845,80 @@
     .v2-rea > :first-child { order: 1; }
     .em-pied { margin-top: var(--espace-16); }
   }
+
+  /* ——— Verre ———
+     Une seule matière pour ce qui flotte au-dessus d'une image ou du contenu : une teinte sombre translucide, le flou de ce
+     qui passe derrière, un liseré de lumière en haut. Le flou assombrit aussi l'arrière-plan (brightness) : un texte clair
+     reste à plus de 4,5:1 même sur une photo très claire ou sur une section Jour. Sur le verre, le texte est en `encre`.
+     Sans backdrop-filter, ou avec le réglage « réduire la transparence » : les surfaces opaques définies plus haut. */
+  :root {
+    --verre-teinte: rgb(8 22 31 / 0.62);
+    --verre-flou: blur(22px) saturate(1.8) brightness(0.6);
+    --verre-voile: linear-gradient(rgb(255 255 255 / 0.07), rgb(255 255 255 / 0.01) 50%, rgb(255 255 255 / 0.04));
+    --verre-reflet: inset 0 1px 0 rgb(255 255 255 / 0.22), inset 0 0 0 1px rgb(255 255 255 / 0.07), inset 0 -1px 0 rgb(255 255 255 / 0.06);
+    --verre-filet: rgb(255 255 255 / 0.12);
+  }
+  @supports ((backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))) {
+    .v2-tete > .em-nav, .v2-tete__panneau, .v2-barre, .v2-panneau__texte, .v2-panneau .v2-cadre, .v2-panneau .v2-navig__barre, .em-bandeau, .v2-boucle__son {
+      border-color: transparent; background: var(--verre-voile), var(--verre-teinte); -webkit-backdrop-filter: var(--verre-flou); backdrop-filter: var(--verre-flou); box-shadow: var(--verre-reflet), var(--ombre-flottante);
+    }
+    .v2-tete .em-nav__lien, .v2-panneau__texte :is(.em-corps-s, .v2-panneau__pied) { color: var(--encre); }
+    .v2-tete__panneau .em-menu__lien, .v2-panneau__pied { border-color: var(--verre-filet); }
+    /* Les fenêtres posées sur la photo : la barre du haut est en verre, l'écran reste net et opaque. */
+    .v2-panneau .v2-navig { border-color: var(--verre-filet); background: none; }
+    .v2-panneau .v2-navig__barre { border-bottom-color: var(--verre-filet); box-shadow: var(--verre-reflet); }
+    .v2-panneau .v2-navig__adresse { background: rgb(6 20 27 / 0.5); }
+    .v2-panneau .v2-navig__ecran { background: var(--abysse); }
+    .v2-boucle__son { box-shadow: var(--verre-reflet); }
+    .v2-boucle__son:hover { background: var(--verre-voile), rgb(8 22 31 / 0.8); }
+    /* Le bandeau de contact : une lueur ambre et une lueur bleutée derrière lui, que le verre laisse deviner. */
+    .v2-contact { position: relative; }
+    .v2-contact::before { content: ""; position: absolute; inset: -18% 0; z-index: -1; background: radial-gradient(27% 34% at 72% 36%, rgb(74 124 150 / 0.4), transparent); pointer-events: none; }
+    .em-bandeau { --verre-teinte: rgb(13 28 38 / 0.5); box-shadow: var(--verre-reflet); }
+    .em-bandeau__anneau { color: rgb(255 255 255 / 0.07); }
+  }
+  /* Cartes (piliers, prestations, prix, liens « À combiner », articles du blog, encadré de la page Contact) : le même verre,
+     sans flou. Rien de net ne passe derrière une carte : seulement deux lueurs, posées derrière chaque groupe de cartes,
+     que la teinte translucide laisse deviner. En section Jour, le verre est clair et les lueurs aussi. */
+  :root, [data-theme="nuit"] {
+    --carte-teinte: rgb(17 33 45 / 0.5);
+    --carte-voile: var(--verre-voile);
+    --carte-reflet: var(--verre-reflet);
+    --lueur-ambre: color-mix(in srgb, var(--ambre) 24%, transparent);
+    --lueur-bleue: rgb(74 124 150 / 0.36);
+  }
+  [data-theme="jour"] {
+    --carte-teinte: rgb(255 255 255 / 0.36);
+    --carte-voile: linear-gradient(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.05) 60%);
+    --carte-reflet: inset 0 1px 0 rgb(255 255 255 / 0.9), inset 0 0 0 1px rgb(255 255 255 / 0.4), 0 18px 40px -28px rgb(6 20 27 / 0.45);
+    --lueur-ambre: color-mix(in srgb, var(--ambre) 30%, transparent);
+    --lueur-bleue: rgb(255 255 255 / 0.7);
+  }
+  .em-pilier, .em-offre, .em-solution, .v2-ecrire__cote { border-color: transparent; background: var(--carte-voile), var(--carte-teinte); box-shadow: var(--carte-reflet); }
+  .em-pilier--haute { --carte-teinte: rgb(37 55 69 / 0.62); }
+  .em-solution:hover { background: var(--carte-voile), rgb(37 55 69 / 0.7); }
+  .em-champ__saisie { background: var(--carte-teinte); }
+  /* Les lueurs : --la et --lb placent l'ambre et la bleutée (elles restent dans leur boîte, aucun bord ne se voit). */
+  .em-piliers, .em-solutions, .em-offres, .v2-deux, .v2-ecrire { position: relative; isolation: isolate; }
+  :is(.em-piliers, .em-solutions, .em-offres, .v2-deux, .v2-ecrire)::before { content: ""; position: absolute; inset: -14% calc(-1 * var(--marge)); z-index: -1; background: radial-gradient(var(--ta, 30% 34%) at var(--la, 30% 62%), var(--lueur-ambre), transparent), radial-gradient(var(--tb, 28% 32%) at var(--lb, 72% 38%), var(--lueur-bleue), transparent); pointer-events: none; }
+  .em-piliers { --la: 70% 38%; --lb: 30% 62%; }
+  .em-solutions { --la: 68% 60%; --lb: 30% 40%; }
+  /* Sur téléphone, les groupes de cartes sont hauts et étroits : des lueurs larges et basses, sinon elles font des bandes verticales. */
+  @media (max-width: 768px) {
+    .em-piliers, .em-solutions, .em-offres, .v2-deux, .v2-ecrire { --ta: 75% 20%; --tb: 70% 18%; --la: 35% 72%; --lb: 65% 26%; }
+  }
+  @media (prefers-reduced-transparency: reduce) {
+    .v2-tete > .em-nav, .v2-tete__panneau, .v2-barre, .v2-panneau__texte, .v2-panneau .v2-cadre, .v2-panneau .v2-navig__barre, .em-bandeau, .v2-boucle__son { background: var(--nuit); -webkit-backdrop-filter: none; backdrop-filter: none; }
+    .v2-contact::before, :is(.em-piliers, .em-solutions, .em-offres, .v2-deux, .v2-ecrire)::before { content: none; }
+    .em-pilier, .em-offre, .em-solution, .v2-ecrire__cote, .em-champ__saisie { background: var(--surface); }
+    .em-pilier--haute, .em-solution:hover { background: var(--surface-haute); }
+  }
+  /* L'en-tête se resserre dès qu'on quitte le haut de la page : un peu moins haut, un peu moins large, un peu plus transparent.
+     --serre va de 0 à 1 sur les 160 premiers pixels de défilement. Sans animation liée au défilement : il garde sa taille. */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .v2-tete > .em-nav { --verre-teinte: rgb(8 22 31 / calc(0.68 - 0.06 * var(--serre))); height: calc(var(--tete-h) - 10px * var(--serre)); max-width: calc(var(--largeur-contenu) - 96px * var(--serre)); animation: v2-serre linear both; animation-timeline: scroll(root); animation-range: 0 160px; }
+    }
+  }
+  @keyframes v2-serre { to { --serre: 1; } }
 }

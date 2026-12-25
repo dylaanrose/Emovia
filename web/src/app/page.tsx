@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
 import { BoutonAppel, Fleche } from "@/components/ds/Bouton";
@@ -20,9 +21,10 @@ import { typo } from "@/lib/typo";
 // Accueil. Le nom en grand ouvre seul la page ; au défilement, on entre dans son o et les expertises sont au bout (Portail).
 // Après elles viennent les engagements et les réalisations ; l'accroche (titre, chapeau, boutons) vient après la FAQ. Les textes viennent de la V1.
 
-// `photo` : le métier d'exemple du service. `visuel`, posé dessus : l'illustration qui ouvre la page du service, en miniature.
+// `photo` : le métier d'exemple du service, en fond de tout le panneau. Le texte est posé dessus, sur une plaque de verre.
+// `visuel`, posé dessus aussi : l'illustration qui ouvre la page du service, en miniature.
 // Elle est à l'arrêt (sans composant Boucle) et joue sa boucle au survol du panneau (« Panneaux » dans globals.css).
-// Sites web n'a pas de photo : une vraie réalisation (Eclipsia) parle mieux qu'un métier d'exemple.
+// Sites web n'a pas de photo de métier : son fond est le mur des quatre sites livrés (realisations/mur-sombre.webp), flou.
 type Expertise = { href: string; nom: string; series: CleSerie[]; periode?: string; accroche: string; texte: string; photo?: string; visuel: ReactNode };
 
 const EXPERTISES: Expertise[] = [
@@ -120,6 +122,13 @@ export default function Accueil() {
           {EXPERTISES.map((e, i) => (
             <li key={e.href} style={{ "--i": i } as CSSProperties}>
               <Link className="v2-panneau" href={e.href}>
+                <div className="v2-panneau__fond">
+                  {e.photo ? (
+                    <Exemple src={e.photo} sizes="(max-width: 1440px) 92vw, 1312px" />
+                  ) : (
+                    <Image src="/realisations/mur-sombre.webp" alt="" fill sizes="(max-width: 1440px) 92vw, 1312px" style={{ objectFit: "cover" }} />
+                  )}
+                </div>
                 <div className="v2-panneau__texte">
                   <h3 className="em-titre-2">{e.nom}</h3>
                   <p className="em-chapeau">{e.accroche}</p>
@@ -137,7 +146,6 @@ export default function Accueil() {
                   </p>
                 </div>
                 <div className="v2-panneau__photo">
-                  {e.photo && <Exemple src={e.photo} sizes="(max-width: 1080px) 92vw, 58vw" />}
                   <div className="v2-panneau__visuel">{e.visuel}</div>
                 </div>
               </Link>
