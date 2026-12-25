@@ -119,10 +119,11 @@
     .v2-grandlogo :is(.v2-logo__barre, .v2-logo__suite) { animation: v2-etire var(--duree-longue) var(--courbe) 400ms backwards; transition-duration: var(--duree-longue); }
   }
   @keyframes v2-etire { from { transform: var(--rond); } }
-  /* Passage (accueil, composant Portail) : le grand logo, la bande « Pour qui », puis le titre des expertises, l'un sous l'autre.
+  /* Passage (accueil, composant Portail) : le grand logo, la promesse et la bande des gains, puis le titre des expertises, l'un sous l'autre.
      Avec JavaScript, on entre dans le o au défilement (voir le bloc « Avec JavaScript » plus bas). */
   .v2-logo__rideau { display: none; fill: var(--fond); }
   .v2-passage__bande { margin-top: clamp(32px, 5vw, 80px); }
+  .v2-passage__promesse { margin: 0 0 var(--espace-6); text-align: center; text-wrap: balance; }
   .v2-passage__suite { margin-block: var(--espace-16) var(--espace-12); }
   #services { scroll-margin-top: calc(22lvh + 110px); } /* le titre, dans le passage, reste visible au-dessus des panneaux */
   /* Panneaux (accueil, les quatre expertises) : une photo du métier, et l'illustration du service posée dessus.
@@ -715,12 +716,11 @@
       .v2-passage__bande { animation-name: v2-efface; }
       .v2-passage .v2-ouverture__logo { animation-name: v2-sourd; }
       /* Sur téléphone (portrait), le logo seul laisserait un grand vide autour de lui. Le composant Portail mesure l'écran
-         et regroupe sous l'en-tête le logo, la bande et le titre (--dy-*, attribut data-place). Au premier pas, le titre
-         et la bande s'effacent et le logo glisse au centre de l'écran, puis on entre dans le o comme sur ordinateur. */
-      .v2-passage__cadre[data-place] { --glisse: min(var(--p, 0) * 2, 1); --avant: clamp(0, 1 - var(--p, 0) * 10, 1); --apres: clamp(0, (var(--p, 0) - 0.1) * 1000, 1); }
+         et regroupe sous l'en-tête le logo et la bande avec la promesse (--dy-*, attribut data-place). Au premier pas, la bande
+         s'efface et le logo glisse au centre de l'écran, puis on entre dans le o comme sur ordinateur. */
+      .v2-passage__cadre[data-place] { --glisse: min(var(--p, 0) * 2, 1); }
       .v2-passage__cadre[data-place] > .v2-ouverture { translate: 0 calc(var(--dy-logo) * (1 - var(--glisse))); }
       .v2-passage__cadre[data-place] > .v2-passage__bande { align-self: center; margin-block: 0; translate: 0 var(--dy-bande); }
-      .v2-passage__cadre[data-place] > .v2-passage__suite { z-index: calc(2 - 2 * var(--apres)); translate: 0 calc(var(--dy-suite) * (1 - var(--apres))); opacity: max(var(--avant), clamp(0, (var(--p, 0) - 0.22) * 5, 1)); scale: pow(var(--zoom, 1), (var(--p, 0) - 1) * 0.5 * var(--apres)); }
 
       /* La visite (page Vidéo) : la scène reste en place. Le drone avance vers la baie (--vol) ; le séjour s'y ouvre (--r), d'abord petit
          et lointain, puis il remplit l'écran. Le tout suit le défilement (--p). */

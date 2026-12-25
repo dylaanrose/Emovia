@@ -68,8 +68,8 @@ const EXPERTISES: Expertise[] = [
   },
 ];
 
-// Le bandeau sous le logo : les deux bénéfices, puis les quatre services.
-const ATOUTS = ["Gagner en visibilité", "Gagner du temps", "Sites web", "Vidéo", "Réseaux sociaux", "Automatisation IA"];
+// Le premier écran : la promesse et, dans le bandeau, ce que le client y gagne. Le titre qui l'attend dans le o la prolonge.
+const GAINS = ["+ de temps", "+ de visibilité", "+ de bénéfices"];
 
 const ENGAGEMENTS = [
   { titre: "Un seul interlocuteur.", texte: "Dylan suit votre projet du premier appel à la mise en ligne." },
@@ -106,12 +106,13 @@ export default function Accueil() {
       <Portail>
         <Ouverture logo />
         <div className="v2-conteneur v2-passage__bande">
+          <p className="v2-passage__promesse em-titre-2">Votre visibilité à 360°.</p>
           <Boucle>
-            <Bande titre="Ce que fait Emovia" items={ATOUTS} />
+            <Bande titre="Ce que vous y gagnez" items={GAINS} />
           </Boucle>
         </div>
         <div className="v2-conteneur v2-passage__suite">
-          <Entete titre="Quatre métiers pour être vu et gagner du temps." />
+          <Entete titre="Grâce à quatre axes de développement." />
         </div>
       </Portail>
       <section id="services" className="v2-conteneur" aria-label="Nos expertises">

@@ -14,12 +14,12 @@ const [, , L, H] = viewBox.split(" ").map(Number);
 // Le centre du o dans le logo : c'est le point vers lequel on avance.
 const centre = { "--ox": `${((o.x + o.l / 2) / L) * 100}%`, "--oy": `${((o.y + o.h / 2) / H) * 100}%` } as CSSProperties;
 
-// Sur téléphone (portrait), le logo, la bande et le titre sont regroupés au milieu de l'écran visible, entre l'en-tête et la
+// Sur téléphone (portrait), le logo et la bande (avec la promesse) sont regroupés au milieu de l'écran visible, entre l'en-tête et la
 // barre d'appel, au lieu d'être espacés sur toute la hauteur. --dy-* : le décalage de chacun depuis sa place d'origine
 // (voir « Passage » dans globals.css) ; au défilement, tout revient à cette place d'origine et l'entrée dans le o est la même.
-const ECARTS = [32, 48]; // logo → bande, bande → titre
+const ECART = 32; // logo → bande
 function placer(el: HTMLElement) {
-  const blocs = [".v2-ouverture", ".v2-passage__bande", ".v2-passage__suite"].map((c) => el.querySelector<HTMLElement>(`:scope > ${c}`));
+  const blocs = [".v2-ouverture", ".v2-passage__bande"].map((c) => el.querySelector<HTMLElement>(`:scope > ${c}`));
   if (!matchMedia("(max-width: 768px) and (orientation: portrait)").matches || blocs.some((b) => !b)) {
     el.removeAttribute("data-place");
     return;
@@ -28,11 +28,11 @@ function placer(el: HTMLElement) {
   const haut = document.querySelector(".v2-tete")?.getBoundingClientRect().bottom ?? 0;
   const barre = document.querySelector(".v2-barre")?.getBoundingClientRect();
   const bas = barre && barre.height ? barre.top : innerHeight;
-  const total = blocs.reduce((t, b) => t + b!.offsetHeight, 0) + ECARTS[0] + ECARTS[1];
+  const total = blocs.reduce((t, b) => t + b!.offsetHeight, 0) + ECART;
   let y = haut + Math.max(24, (bas - haut - total) / 2);
   blocs.forEach((b, n) => {
-    el.style.setProperty(["--dy-logo", "--dy-bande", "--dy-suite"][n], `${Math.round(y - b!.offsetTop)}px`);
-    y += b!.offsetHeight + (ECARTS[n] ?? 0);
+    el.style.setProperty(["--dy-logo", "--dy-bande"][n], `${Math.round(y - b!.offsetTop)}px`);
+    y += b!.offsetHeight + ECART;
   });
 }
 
@@ -52,7 +52,7 @@ export function Portail({ children }: { children: ReactNode }) {
       placer(el);
     });
     veille.observe(el);
-    document.fonts.ready.then(() => placer(el)); // la hauteur du titre dépend de sa police
+    document.fonts.ready.then(() => placer(el)); // la hauteur de la promesse dépend de sa police
     return () => veille.disconnect();
   }, []);
 
