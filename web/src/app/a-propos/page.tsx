@@ -88,7 +88,7 @@ export default function APropos() {
       </section>
 
       <section id="expertises" className="v2-conteneur v2-bloc">
-        <Entete titre="Quatre métiers." />
+        <Entete titre="Quatre axes de développement." />
         <ul className="em-solutions">
           {EXPERTISES.map((e) => (
             <li key={e.href}>
