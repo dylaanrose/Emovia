@@ -1,6 +1,7 @@
 "use server";
 
 import { SERVICES } from "../../data/site.ts";
+import { confirmation, notification } from "./emails.ts";
 
 export type Etat = {
   ok?: boolean;
@@ -12,7 +13,8 @@ export type Etat = {
 
 const LIMITES = { nom: 120, email: 200, telephone: 40, entreprise: 120, message: 5000 };
 
-// Le message part par l'API de Resend (resend.com), sans dépendance. Réglages, sur Vercel et dans web/.env.local :
+// Deux e-mails partent par l'API de Resend (resend.com), sans dépendance : le message pour l'agence, puis une confirmation
+// pour la personne (modèles dans emails.ts). Réglages, sur Vercel et dans web/.env.local :
 // RESEND_API_KEY (la clé Resend) et CONTACT_EMAIL (l'adresse qui reçoit les messages). CONTACT_FROM est facultatif :
 // tant qu'aucun domaine n'est vérifié chez Resend, l'expéditeur de test n'écrit qu'à l'adresse du compte Resend.
 // ponytail: seul un champ piège arrête les robots ; ajouter une limite par adresse IP si des messages indésirables arrivent.
@@ -38,32 +40,28 @@ export async function envoyer(_: Etat, donnees: FormData): Promise<Etat> {
     return echec;
   }
 
-  const lignes = [
-    `Nom : ${valeurs.nom}`,
-    `E-mail : ${valeurs.email}`,
-    ...(valeurs.telephone ? [`Téléphone : ${valeurs.telephone}`] : []),
-    ...(valeurs.entreprise ? [`Entreprise : ${valeurs.entreprise}`] : []),
-    ...(sujets.length ? [`Intéressé par : ${sujets.join(", ")}`] : []),
-    "",
-    valeurs.message,
-  ];
-  try {
+  const poster = async (corps: object) => {
     const reponse = await fetch("https://api.resend.com/emails", {
       method: "POST",
       headers: { Authorization: `Bearer ${cle}`, "Content-Type": "application/json" },
-      body: JSON.stringify({
-        from: expediteur,
-        to: destinataire,
-        reply_to: valeurs.email, // « Répondre » écrit directement à la personne
-        subject: `Nouveau message de ${valeurs.nom}`,
-        text: lignes.join("\n"),
-      }),
+      body: JSON.stringify(corps),
       signal: AbortSignal.timeout(10_000),
     });
     if (!reponse.ok) throw new Error(`Resend a répondu ${reponse.status} : ${await reponse.text()}`);
+  };
+
+  // « Répondre » écrit directement à la personne.
+  try {
+    await poster({ from: expediteur, to: destinataire, reply_to: valeurs.email, ...notification(valeurs, sujets) });
   } catch (e) {
     console.error("Formulaire de contact :", e);
     return echec;
+  }
+  // La confirmation part ensuite, signée « Emovia ». Si elle échoue, le message est tout de même arrivé : le formulaire réussit.
+  try {
+    await poster({ from: expediteur.replace(/^[^<]*</, "Emovia <"), to: valeurs.email, reply_to: destinataire, ...confirmation(valeurs.nom, sujets) });
+  } catch (e) {
+    console.error("Formulaire de contact, confirmation :", e);
   }
   return { ok: true };
 }

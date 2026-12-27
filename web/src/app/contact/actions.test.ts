@@ -45,3 +45,36 @@ test("le message part à CONTACT_EMAIL, la réponse va à la personne", async (t
   assert.match(corps.text, /Intéressé par : Sites web/);
   assert.doesNotMatch(corps.text, /Téléphone/);
 });
+
+test("la confirmation part à la personne, sans rien reprendre de ce qu'elle a écrit", async (t) => {
+  Object.assign(process.env, { RESEND_API_KEY: "cle-test", CONTACT_EMAIL: "boite@exemple.fr", CONTACT_FROM: "Site Emovia <site@exemple.fr>" });
+  t.after(() => {
+    for (const cle of ["RESEND_API_KEY", "CONTACT_EMAIL", "CONTACT_FROM"]) delete process.env[cle];
+  });
+  const fetch = t.mock.method(globalThis, "fetch", async () => new Response("{}"));
+  const saisie = { ...VALIDE, nom: "<b>Promo</b> https://piege.example", message: "Texte <script>alert(1)</script> libre." };
+  assert.deepEqual(await envoyer({}, formulaire(saisie)), { ok: true });
+  const [pourAgence, pourPersonne] = fetch.mock.calls.map((c) => JSON.parse(String((c.arguments[1] as RequestInit).body)));
+
+  assert.match(pourAgence.html, /Texte &lt;script&gt;alert\(1\)&lt;\/script&gt; libre\./);
+  assert.doesNotMatch(pourAgence.html, /<script|<b>Promo/);
+
+  assert.equal(pourPersonne.to, "camille@exemple.fr");
+  assert.equal(pourPersonne.reply_to, "boite@exemple.fr");
+  assert.equal(pourPersonne.from, "Emovia <site@exemple.fr>");
+  assert.match(pourPersonne.html, /Bonjour,/);
+  assert.doesNotMatch(pourPersonne.html + pourPersonne.text, /Promo|piege|libre/);
+});
+
+test("si la confirmation échoue, le formulaire réussit quand même", async (t) => {
+  Object.assign(process.env, { RESEND_API_KEY: "cle-test", CONTACT_EMAIL: "boite@exemple.fr" });
+  t.after(() => {
+    delete process.env.RESEND_API_KEY;
+    delete process.env.CONTACT_EMAIL;
+  });
+  t.mock.method(console, "error", () => {});
+  let appels = 0;
+  t.mock.method(globalThis, "fetch", async () => (++appels === 1 ? new Response("{}") : new Response("refus", { status: 422 })));
+  assert.deepEqual(await envoyer({}, formulaire(VALIDE)), { ok: true });
+  assert.equal(appels, 2);
+});
