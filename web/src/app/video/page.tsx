@@ -47,10 +47,7 @@ const FABRICATION = [
   ["Intention", "Le message, le public et l’endroit où la vidéo sera vue. Tout part de ce que vous expliquez pendant l’appel."],
   ["Script", "Le texte de la vidéo, rédigé à partir de vos éléments. Vous le relisez et vous le validez."],
   ["Storyboard", "La vidéo dessinée plan par plan. Vous validez le déroulé et le rythme avant la première animation."],
-  [
-    "Direction artistique",
-    "Vos couleurs, vos typographies, le style des pictogrammes. Quelques images dans leur rendu final vous montrent l’allure de la vidéo.",
-  ],
+  ["Direction artistique", "Vos couleurs, vos typographies, le style des pictogrammes."],
   ["Animation", "Chaque plan est mis en mouvement. Vous recevez une première version et vous la corrigez."],
   ["Son", "Une musique, et des bruitages selon la formule, calés sur l’image. La voix off est en option."],
   ["Livraison", "Vos fichiers en paysage et en portrait, sous-titrés, prêts pour votre site et vos réseaux."],
