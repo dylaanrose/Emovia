@@ -492,12 +492,14 @@
   .v2-formats > span:nth-child(2) img { object-position: 52% 50%; }
   .v2-formats small { position: absolute; left: 2cqi; bottom: 2cqi; padding: 0.9cqi 2cqi; border-radius: var(--rayon-rond); background: rgb(6 20 27 / 0.72); font: 500 clamp(10px, 2.2cqi, 14px)/1.2 var(--font-texte); color: var(--givre); }
   .v2-formats > .em-etiquette { position: absolute; top: 3cqi; left: 6cqi; min-height: 0; padding: 0.6cqi 1.8cqi; font-size: clamp(10px, 2cqi, 13px); }
-  /* Le film de présentation d'Emovia (composant Film) : toujours en 16/9, sans recadrage. Là où son cadre a une autre forme
-     (carte « Motion design », panneau de l'accueil), le reste du cadre prend la couleur des bords du film. */
+  /* Le film de présentation d'Emovia (composant Film) : toujours en 16/9, sans recadrage. Dans la carte « Motion design », plus
+     haute que lui, le reste du cadre prend la couleur des bords du film ; sur l'accueil, sa fenêtre prend sa forme. */
   .v2-film figure { position: relative; overflow: hidden; margin: 0; aspect-ratio: 16 / 9; }
   .em-offre > .v2-film { display: grid; align-content: center; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--rayon-m); background: #02080b; }
-  .v2-panneau--film { grid-template-columns: minmax(0, 1fr); place-items: center; background: #02080b; }
-  .v2-panneau--film > .v2-film { width: min(100%, var(--h, 9999px) * 16 / 9); }
+  .v2-navig__ecran:has(> .v2-film) { aspect-ratio: 16 / 9; }
+  /* Le panneau qui n'est pas un lien d'un seul bloc : son lien « Voir les formules » se signale seul au clavier. */
+  a.v2-panneau__lien { text-decoration: none; border-radius: var(--rayon-rond); }
+  a.v2-panneau__lien:focus-visible { outline: 2px solid transparent; box-shadow: var(--anneau-focus); }
   /* 1. Le brief : les réponses s'inscrivent l'une après l'autre (--n). */
   .v2-brief { display: flex; flex-direction: column; justify-content: center; padding: 4cqi 7cqi; background: var(--nuit); font: 400 2.1cqi/1.4 var(--font-texte); color: var(--encre-douce); }
   .v2-brief p { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 2cqi; margin: 0; padding: 2.4cqi 0; border-bottom: 1px solid var(--trait); }

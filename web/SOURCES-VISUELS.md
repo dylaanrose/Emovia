@@ -40,7 +40,7 @@ Page Vidéo : `film.mp4` est le film entier (18 s, 960 px, sans le son), joué d
 
 ## Film de présentation
 
-`public/exemples/emovia/presentation.*` (accueil, panneau entre Vidéo et Communication ; page Vidéo, carte « Motion design ») : le film de présentation d'Emovia en motion design, fourni par Dylan le 27 décembre 2026 (`Emovia-film-presentation.mp4`, 1920 × 1080, 50 s, 52 Mo, gardé hors du dépôt). `presentation.mp4` : 1280 × 720, avec le son. `presentation-m.mp4` : 854 × 480, pour le téléphone. `presentation.webp` : l'image à 9 s (le logo et « L'émotion en mouvement. »), affichée avant la lecture et en mouvement réduit. Vraie réalisation : pas d'étiquette « Exemple ». Son : produit avec Claude, d'après Dylan (27 décembre 2026).
+`public/exemples/emovia/presentation.*` (accueil, panneau « Motion design » entre Vidéo et Communication ; page Vidéo, carte « Motion design ») : le film de présentation d'Emovia en motion design, fourni par Dylan le 27 décembre 2026 (`Emovia-film-presentation.mp4`, 1920 × 1080, 50 s, 52 Mo, gardé hors du dépôt). `presentation.mp4` : 1280 × 720, avec le son. `presentation-m.mp4` : 854 × 480, pour le téléphone. `presentation.webp` : l'image à 9 s (le logo et « L'émotion en mouvement. »), affichée avant la lecture et en mouvement réduit. `ouverture.webp` : la première image du film (à 0,2 s, 1600 × 900), fond du panneau « Motion design » de l'accueil. Vraie réalisation : pas d'étiquette « Exemple ». Son : produit avec Claude, d'après Dylan (27 décembre 2026).
 
 ## Portrait
 
