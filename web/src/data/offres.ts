@@ -1,4 +1,4 @@
-// Offres Emovia : seule source des prix et du contenu des formules. Prix en euros HT.
+// Offres Emovia : seule source des prix et du contenu des formules. Prix en euros, sans TVA (franchise en base, art. 293 B du CGI).
 // Porté tel quel de site/assets/data/offres.js (V1) ; src/lib/prix.test.ts vérifie que les deux restent identiques.
 // Les pages n'écrivent aucun prix en dur : elles passent par src/lib/prix.ts.
 
@@ -249,7 +249,7 @@ export const OFFRES: Offres = {
     onglet: 'Automatisation IA',
     aPartirDe: true,
     compris: 'Compris dans chaque formule : le diagnostic, le schéma validé par vous, la mise en place, les tests et la prise en main.',
-    note: ['Non compris : les abonnements aux outils.', 'Option : suivi et ajustements à partir de 49 € HT par mois.'],
+    note: ['Non compris : les abonnements aux outils.', 'Option : suivi et ajustements à partir de 49 € par mois.'],
     offres: [
       { nom: 'Automatisation simple', prix: 250,
         accroche: 'Une tâche répétitive en moins dans votre semaine.',

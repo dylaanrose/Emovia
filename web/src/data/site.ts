@@ -18,3 +18,12 @@ export const PAGES = [
   { href: "/a-propos", nom: "À propos" },
   { href: "/blog", nom: "Blog" }, { href: "/contact", nom: "Contact" },
 ];
+
+// Éditeur du site : mentions reprises de l'ancien site agoria.io, inchangées (Dylan, 27 décembre 2026).
+export const EDITEUR = {
+  siret: "88120338400030",
+  adresse: "60 rue François Ier, 75008 Paris",
+  directeur: "Dylan Rosé",
+  telephone: "06 27 80 33 39",
+  email: "studio@emoviagence.com",
+};

@@ -221,7 +221,7 @@ window.EMOVIA_OFFRES = {
     onglet: 'Automatisation IA',
     aPartirDe: true,
     compris: 'Compris dans chaque formule : le diagnostic, le schéma validé par vous, la mise en place, les tests et la prise en main.',
-    note: ['Non compris : les abonnements aux outils.', 'Option : suivi et ajustements à partir de 49 € HT par mois.'],
+    note: ['Non compris : les abonnements aux outils.', 'Option : suivi et ajustements à partir de 49 € par mois.'],
     offres: [
       { nom: 'Automatisation simple', prix: 250,
         accroche: 'Une tâche répétitive en moins dans votre semaine.',

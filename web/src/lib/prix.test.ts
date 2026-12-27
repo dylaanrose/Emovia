@@ -4,7 +4,7 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { OFFRES } from "../data/offres.ts";
-import { combinaison, euros, eurosSeuls, forfait, minimum, nombre } from "./prix.ts";
+import { combinaison, euros, forfait, minimum, nombre } from "./prix.ts";
 
 test("les offres sont identiques à celles de la V1", () => {
   const fenetre: { EMOVIA_OFFRES?: unknown } = {};
@@ -15,8 +15,8 @@ test("les offres sont identiques à celles de la V1", () => {
 test("mise en forme des prix", () => {
   assert.equal(nombre(1500), "1\u00a0500");
   assert.equal(nombre(298.3333), "298,33");
-  assert.equal(euros(1500), "1\u00a0500\u00a0€\u00a0HT");
-  assert.equal(eurosSeuls(90), "90\u00a0€");
+  assert.equal(euros(1500), "1\u00a0500\u00a0€");
+  assert.equal(euros(90), "90\u00a0€");
 });
 
 test("prix minimum", () => {
@@ -39,7 +39,7 @@ test("forfaits drone", () => {
   assert.deepEqual([f3.parBien, f3.economie, f3.pourcentage], [330, 210, "17,5\u00a0%"]);
   assert.equal(f3.remplir(trois.accroche), "Trois biens, 210\u00a0€ d'économie.");
   const f6 = forfait(six, OFFRES.drone);
-  assert.deepEqual([eurosSeuls(f6.parBien), f6.economie, f6.pourcentage], ["298,33\u00a0€", 610, "25,4\u00a0%"]);
+  assert.deepEqual([euros(f6.parBien), f6.economie, f6.pourcentage], ["298,33\u00a0€", 610, "25,4\u00a0%"]);
   // Une offre sans forfait ne déclenche aucun calcul.
   assert.equal(forfait(OFFRES.vitrine.offres[0], OFFRES.vitrine).economie, 0);
 });

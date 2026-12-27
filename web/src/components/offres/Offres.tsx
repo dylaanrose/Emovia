@@ -1,7 +1,7 @@
 import { Coche } from "@/components/ds/Bouton";
 import { OFFRES, type CleSerie, type Offre, type Serie } from "@/data/offres";
 import { APPEL, LIEN_APPEL } from "@/data/site";
-import { euros, eurosSeuls, forfait } from "@/lib/prix";
+import { euros, forfait } from "@/lib/prix";
 
 // Typographie française des textes de données : apostrophe courbe, espace insécable avant : ; ? ! € %.
 const typo = (s: string) => s.replace(/'/g, "’").replace(/ ([:;?!€%])/g, "\u00a0$1");
@@ -26,7 +26,7 @@ function Carte({ o, s }: { o: Offre; s: Serie }) {
       <div className="em-offre__prix">
         {(o.aPartirDe || s.aPartirDe) && <span className="em-legende">À partir de</span>}
         <p className="em-chiffre">{euros(o.prix)}</p>
-        {parBien > 0 && <span className="em-legende">soit {eurosSeuls(parBien)} par bien</span>}
+        {parBien > 0 && <span className="em-legende">soit {euros(parBien)} par bien</span>}
         {o.periode && <span className="em-legende">{o.periode}</span>}
       </div>
       <div>

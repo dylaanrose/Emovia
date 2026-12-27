@@ -1,63 +1,88 @@
 import type { Metadata } from "next";
-import { Contact } from "@/components/ds/Pied";
+import Link from "next/link";
+import { Article, PageLegale } from "@/components/ds/PageLegale";
+import { EDITEUR } from "@/data/site";
 
 export const metadata: Metadata = { title: "Mentions légales" };
 
-const AFournir = ({ quoi }: { quoi: string }) => (
-  <p className="em-corps flex flex-wrap items-center gap-3">
-    {quoi} <span className="em-etiquette em-etiquette--etat">à fournir</span>
-  </p>
-);
-
 export default function MentionsLegales() {
   return (
-    <>
-      <article className="v2-conteneur flex flex-col gap-12">
-        <header className="v2-ouverture">
-          <h1 className="v2-ouverture__titre">Mentions légales</h1>
-        </header>
+    <PageLegale titre="Mentions légales">
+      <Article titre="1. Éditeur du site">
+        <p className="em-corps">
+          Ce site est édité par Emovia, micro-entreprise immatriculée au Registre du Commerce et des Sociétés (RCS) de Paris.
+        </p>
+        <p className="em-corps">
+          SIRET&nbsp;: {EDITEUR.siret}
+          <br />
+          TVA non applicable, article 293 B du CGI
+          <br />
+          Siège social&nbsp;: {EDITEUR.adresse}
+          <br />
+          Directeur de la publication&nbsp;: {EDITEUR.directeur}
+          <br />
+          Téléphone&nbsp;:{" "}
+          <a className="em-lien" href={`tel:+33${EDITEUR.telephone.replaceAll(" ", "").slice(1)}`}>
+            {EDITEUR.telephone}
+          </a>
+          <br />
+          E-mail&nbsp;:{" "}
+          <a className="em-lien" href={`mailto:${EDITEUR.email}`}>
+            {EDITEUR.email}
+          </a>
+        </p>
+      </Article>
 
-        {/* Le texte, en colonne de lecture sous le titre centré. */}
-        <div className="v2-lecture flex flex-col gap-12">
-          <section className="flex flex-col gap-3">
-            <h2 className="em-titre-3">Éditeur du site</h2>
-            <p className="em-corps">Emovia Agency</p>
-            <AFournir quoi="Raison sociale" />
-            <AFournir quoi="Forme juridique" />
-            <AFournir quoi="Siret" />
-            <AFournir quoi="Adresse" />
-            <AFournir quoi="E-mail" />
-          </section>
+      <Article titre="2. Hébergement et nom de domaine">
+        <p className="em-corps">
+          Ce site est hébergé par&nbsp;:
+          <br />
+          Vercel Inc.
+          <br />
+          440 N Barranca Avenue #4133
+          <br />
+          Covina, CA 91723, États-Unis
+          <br />
+          vercel.com
+        </p>
+        <p className="em-corps">
+          Son nom de domaine est enregistré auprès de&nbsp;:
+          <br />
+          IONOS SARL
+          <br />
+          7, place de la Gare, BP 70109
+          <br />
+          57200 Sarreguemines Cedex
+          <br />
+          Téléphone&nbsp;: 0970 808 911
+        </p>
+      </Article>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="em-titre-3">Directeur de la publication</h2>
-            <p className="em-corps">Dylan Rosé</p>
-          </section>
+      <Article titre="3. Propriété intellectuelle">
+        <p className="em-corps">
+          L’ensemble du contenu de ce site (textes, images, vidéos, etc.) est protégé par le droit d’auteur. Toute reproduction ou représentation,
+          totale ou partielle, par quelque procédé que ce soit, sans l’autorisation expresse d’Emovia est interdite et constituerait une
+          contrefaçon.
+        </p>
+      </Article>
 
-          <section className="flex flex-col gap-3">
-            <h2 className="em-titre-3">Hébergement</h2>
-            <AFournir quoi="Hébergeur" />
-          </section>
-
-          <section className="flex flex-col gap-3">
-            <h2 className="em-titre-3">Propriété intellectuelle</h2>
-            <p className="em-corps">
-              L’ensemble du contenu de ce site (textes, images, graphismes, logo) est la propriété exclusive d’Emovia Agency. Toute reproduction,
-              représentation ou diffusion sans autorisation préalable est interdite.
-            </p>
-          </section>
-
-          <section className="flex flex-col gap-3">
-            <h2 className="em-titre-3">Données personnelles</h2>
-            <p className="em-corps">
-              Ce site ne collecte pas de données personnelles en dehors des informations transmises volontairement via le formulaire de contact. Ces
-              données ne sont utilisées qu’à des fins de réponse à votre demande et ne sont pas cédées à des tiers. Conformément au RGPD, vous
-              disposez d’un droit d’accès, de rectification et de suppression de vos données.
-            </p>
-          </section>
-        </div>
-      </article>
-      <Contact />
-    </>
+      <Article titre="4. Données personnelles et cookies">
+        <p className="em-corps">
+          Le traitement de vos données est décrit dans la{" "}
+          <Link className="em-lien" href="/confidentialite">
+            politique de confidentialité
+          </Link>
+          , et l’usage des cookies dans la{" "}
+          <Link className="em-lien" href="/cookies">
+            politique des cookies
+          </Link>
+          . Les prestations sont régies par les{" "}
+          <Link className="em-lien" href="/cgv">
+            conditions générales de vente
+          </Link>
+          .
+        </p>
+      </Article>
+    </PageLegale>
   );
 }

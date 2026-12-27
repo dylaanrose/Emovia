@@ -56,7 +56,7 @@ const FAQ = [
   ["Combien coûtent les outils ?", "Leur abonnement reste à votre charge. Son montant vous est indiqué avant la mise en place."],
   [
     "Que deviennent mes données ?",
-    "Ils vous sont présentés avant la mise en place. Rien n’est installé sans votre accord.",
+    "Leur usage vous est présenté avant la mise en place : quels outils les reçoivent, et pour quoi faire. Rien n’est installé sans votre accord.",
   ],
   [
     "Et si l’automatisation s’arrête de fonctionner ?",

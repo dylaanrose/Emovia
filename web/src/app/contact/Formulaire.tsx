@@ -112,8 +112,8 @@ export function Formulaire() {
         </button>
         <p className="em-corps-s">
           Vos coordonnées servent uniquement à vous répondre.{" "}
-          <Link className="em-lien" href="/mentions-legales">
-            Lire les mentions légales
+          <Link className="em-lien" href="/confidentialite">
+            Lire la politique de confidentialité
           </Link>
         </p>
         {etat.message && (

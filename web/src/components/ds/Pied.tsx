@@ -92,6 +92,15 @@ export function PiedDePage() {
           <li>
             <Link href="/mentions-legales">Mentions légales</Link>
           </li>
+          <li>
+            <Link href="/cgv">CGV</Link>
+          </li>
+          <li>
+            <Link href="/confidentialite">Confidentialité</Link>
+          </li>
+          <li>
+            <Link href="/cookies">Cookies</Link>
+          </li>
         </ul>
       </div>
     </footer>

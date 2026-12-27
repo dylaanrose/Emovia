@@ -8,8 +8,7 @@ export function nombre(n: number) {
   const p = (Math.round(n * 100) / 100).toFixed(n % 1 ? 2 : 0).split(".");
   return p[0].replace(/\B(?=(\d{3})+(?!\d))/g, "\u00a0") + (p[1] ? "," + p[1] : "");
 }
-export const euros = (n: number) => nombre(n) + "\u00a0€\u00a0HT";
-export const eurosSeuls = (n: number) => nombre(n) + "\u00a0€";
+export const euros = (n: number) => nombre(n) + "\u00a0€";
 
 // Plus petit prix des séries données (toutes, par défaut).
 export const minimum = (series: CleSerie[] = SERIES) => Math.min(...series.flatMap((k) => OFFRES[k].offres.map((o) => o.prix)));
@@ -32,6 +31,6 @@ export function forfait(o: Offre, s: Serie) {
     parBien: o.biens && o.biens > 1 ? o.prix / o.biens : 0,
     economie,
     pourcentage,
-    remplir: (txt: string) => txt.replace("{economie}", eurosSeuls(economie)).replace("{pourcentage}", pourcentage),
+    remplir: (txt: string) => txt.replace("{economie}", euros(economie)).replace("{pourcentage}", pourcentage),
   };
 }
