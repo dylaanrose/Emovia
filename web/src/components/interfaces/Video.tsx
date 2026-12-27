@@ -242,27 +242,12 @@ export const Formats = () => (
   </figure>
 );
 
-// Le visuel de la carte « Motion design » : une animation et sa ligne de temps. Les formes vont d'une image clé à l'autre
-// pendant que la tête de lecture avance, en boucle (composant Boucle). Tout est dessiné : rien ici n'est une réalisation.
-const CLES: [string, number[]][] = [
-  ["Position", [0, 0.55, 1]],
-  ["Échelle", [0.2, 0.8]],
-  ["Opacité", [0, 0.35]],
-];
-
-export const ImagesCles = () => (
-  <figure className="em-media em-media--m v2-cles" aria-hidden="true">
-    <Plan />
-    <figcaption>
-      {CLES.map(([nom, temps]) => (
-        <p key={nom}>
-          <small>{nom}</small>
-          {temps.map((x) => (
-            <i key={x} style={{ "--x": x } as CSSProperties} />
-          ))}
-        </p>
-      ))}
-      <span className="v2-cles__tete" />
-    </figcaption>
-  </figure>
+// Le film de présentation d'Emovia, en motion design (50 s, avec sa musique) : une vraie réalisation, donc pas d'étiquette
+// « Exemple ». Il joue en muet tant qu'il est à l'écran ; un bouton active le son (composant Boucle).
+export const Film = ({ sizes }: { sizes?: string }) => (
+  <Boucle son className="v2-film">
+    <figure role="img" aria-label="Film de présentation d’Emovia, en motion design.">
+      <Clip src="emovia/presentation" sizes={sizes} leger />
+    </figure>
+  </Boucle>
 );

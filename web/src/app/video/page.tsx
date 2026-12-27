@@ -4,7 +4,7 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { Boucle } from "@/components/interfaces/Boucle";
-import { Formats, ImagesCles, Montage, RegieMeinau, Survol, Visite } from "@/components/interfaces/Video";
+import { Film, Formats, Montage, RegieMeinau, Survol, Visite } from "@/components/interfaces/Video";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
@@ -23,18 +23,14 @@ const SITUATIONS = [
   { titre: "Votre lieu se raconte mal en photo.", texte: "Un tournage au drone montre l’ensemble : un bâtiment, un chantier, un domaine, un stade." },
 ];
 
-// Motion design : une animation dessinée en CSS, pas une réalisation. Drone : une image du vrai tournage de la Meinau.
+// Motion design : le film de présentation d'Emovia. Drone : une image du vrai tournage de la Meinau.
 const PRESTATIONS: Prestation[] = [
   {
     nom: "Motion design",
     pour: "Pour expliquer ce qui ne se filme pas.",
     points: ["Une idée par vidéo, dite simplement", "À vos couleurs, avec votre ton", "Sous-titrée, lisible sans le son"],
     choix: "Pour un service, une méthode, une offre nouvelle.",
-    visuel: (
-      <Boucle>
-        <ImagesCles />
-      </Boucle>
-    ),
+    visuel: <Film sizes="(max-width: 768px) 92vw, 45vw" />,
   },
   {
     nom: "Drone immobilier",

@@ -38,6 +38,10 @@ Tout le reste de `public/exemples/`. `accueil/etabli.webp` est un recadrage de `
 
 Page Vidéo : `film.mp4` est le film entier (18 s, 960 px, sans le son), joué dans le moniteur du banc de montage, avec `film.webp` (image à 0,15 s). `survol.*` (de 2,35 à 4,55 s) et `terrain.*` (de 15,05 à 17,95 s) sont les deux boucles de la visite en plein écran, lues à l'endroit puis à l'envers pour boucler sans saut ; les fichiers « -m » sont recadrés au centre, en portrait, pour le téléphone. Les plans du banc, la carte « Drone immobilier » et l'étape « Diffusion » reprennent les images ci-dessus. Des images et boucles générées de `video/`, seule `ciel-grand.webp` sert encore (photo d'un article du blog).
 
+## Film de présentation
+
+`public/exemples/emovia/presentation.*` (accueil, panneau entre Vidéo et Communication ; page Vidéo, carte « Motion design ») : le film de présentation d'Emovia en motion design, fourni par Dylan le 27 décembre 2026 (`Emovia-film-presentation.mp4`, 1920 × 1080, 50 s, 52 Mo, gardé hors du dépôt). `presentation.mp4` : 1280 × 720, avec le son. `presentation-m.mp4` : 854 × 480, pour le téléphone. `presentation.webp` : l'image à 9 s (le logo et « L'émotion en mouvement. »), affichée avant la lecture et en mouvement réduit. Vraie réalisation : pas d'étiquette « Exemple ». Son : produit avec Claude, d'après Dylan (27 décembre 2026).
+
 ## Portrait
 
 `public/dylan.webp` : recadrage au format 4:5 de la photo `Dylan.JPG` (racine du dépôt), fournie par Dylan le 24 décembre 2026. Elle remplace l'ancien portrait tiré de `IMG_0188.webp`.

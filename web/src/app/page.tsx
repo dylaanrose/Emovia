@@ -1,6 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import type { CSSProperties, ReactNode } from "react";
+import { Fragment, type CSSProperties, type ReactNode } from "react";
 import { BoutonAppel, Fleche } from "@/components/ds/Bouton";
 import { Bande, Etapes, Faq, Piliers, Portrait } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
@@ -11,7 +11,7 @@ import { Boucle } from "@/components/interfaces/Boucle";
 import { Fil } from "@/components/interfaces/Communication";
 import { Capture, Exemple, Navigateur } from "@/components/interfaces/Navigateur";
 import { Realisations } from "@/components/interfaces/Realisations";
-import { RegieMeinau } from "@/components/interfaces/Video";
+import { Film, RegieMeinau } from "@/components/interfaces/Video";
 import { Portail } from "@/components/scroll/Portail";
 import { Scene } from "@/components/scroll/Scene";
 import type { CleSerie } from "@/data/offres";
@@ -70,6 +70,10 @@ const EXPERTISES: Expertise[] = [
   },
 ];
 
+// Le film de présentation d'Emovia a son panneau, entre Vidéo et Communication : FILM est le rang de ce panneau.
+const FILM = 2;
+const rang = (i: number) => ({ "--i": i }) as CSSProperties;
+
 // Le premier écran : la promesse et, dans le bandeau, ce que le client y gagne. Le titre qui l'attend dans le o la prolonge.
 const GAINS = ["+ de temps", "+ de visibilité", "+ de bénéfices"];
 
@@ -120,36 +124,45 @@ export default function Accueil() {
       <section id="services" className="v2-conteneur" aria-label="Nos expertises">
         <ul className="v2-panneaux">
           {EXPERTISES.map((e, i) => (
-            <li key={e.href} style={{ "--i": i } as CSSProperties}>
-              <Link className="v2-panneau" href={e.href}>
-                <div className="v2-panneau__fond">
-                  {e.photo ? (
-                    <Exemple src={e.photo} sizes="(max-width: 1440px) 92vw, 1312px" />
-                  ) : (
-                    <Image src="/realisations/mur-sombre.webp" alt="" fill sizes="(max-width: 1440px) 92vw, 1312px" style={{ objectFit: "cover" }} />
-                  )}
-                </div>
-                <div className="v2-panneau__texte">
-                  <h3 className="em-titre-2">{e.nom}</h3>
-                  <p className="em-chapeau">{e.accroche}</p>
-                  <p className="em-corps-s">{e.texte}</p>
-                  <p className="v2-panneau__pied">
-                    <span>
-                      À partir de <strong>{euros(minimum(e.series))}</strong> {e.periode}
-                    </span>
-                    <span className="v2-panneau__lien">
-                      Voir les formules
-                      <span className="em-btn__puce">
-                        <Fleche />
+            <Fragment key={e.href}>
+              {i === FILM && (
+                <li style={rang(FILM)}>
+                  <div className="v2-panneau v2-panneau--film">
+                    <Film sizes="(max-width: 1440px) 92vw, 1312px" />
+                  </div>
+                </li>
+              )}
+              <li style={rang(i < FILM ? i : i + 1)}>
+                <Link className="v2-panneau" href={e.href}>
+                  <div className="v2-panneau__fond">
+                    {e.photo ? (
+                      <Exemple src={e.photo} sizes="(max-width: 1440px) 92vw, 1312px" />
+                    ) : (
+                      <Image src="/realisations/mur-sombre.webp" alt="" fill sizes="(max-width: 1440px) 92vw, 1312px" style={{ objectFit: "cover" }} />
+                    )}
+                  </div>
+                  <div className="v2-panneau__texte">
+                    <h3 className="em-titre-2">{e.nom}</h3>
+                    <p className="em-chapeau">{e.accroche}</p>
+                    <p className="em-corps-s">{e.texte}</p>
+                    <p className="v2-panneau__pied">
+                      <span>
+                        À partir de <strong>{euros(minimum(e.series))}</strong> {e.periode}
                       </span>
-                    </span>
-                  </p>
-                </div>
-                <div className="v2-panneau__photo">
-                  <div className="v2-panneau__visuel">{e.visuel}</div>
-                </div>
-              </Link>
-            </li>
+                      <span className="v2-panneau__lien">
+                        Voir les formules
+                        <span className="em-btn__puce">
+                          <Fleche />
+                        </span>
+                      </span>
+                    </p>
+                  </div>
+                  <div className="v2-panneau__photo">
+                    <div className="v2-panneau__visuel">{e.visuel}</div>
+                  </div>
+                </Link>
+              </li>
+            </Fragment>
           ))}
         </ul>
       </section>

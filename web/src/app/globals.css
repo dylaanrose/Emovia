@@ -492,16 +492,12 @@
   .v2-formats > span:nth-child(2) img { object-position: 52% 50%; }
   .v2-formats small { position: absolute; left: 2cqi; bottom: 2cqi; padding: 0.9cqi 2cqi; border-radius: var(--rayon-rond); background: rgb(6 20 27 / 0.72); font: 500 clamp(10px, 2.2cqi, 14px)/1.2 var(--font-texte); color: var(--givre); }
   .v2-formats > .em-etiquette { position: absolute; top: 3cqi; left: 6cqi; min-height: 0; padding: 0.6cqi 1.8cqi; font-size: clamp(10px, 2cqi, 13px); }
-  /* Les images clés (carte « Motion design ») : les formes vont d'une image clé à l'autre pendant que la tête de lecture avance
-     (--u, linéaire ; --t, adoucie), puis tiennent la pose jusqu'à la fin du tour. Le rond ambre s'étire en avançant. */
-  .v2-cles { container-type: inline-size; display: grid; grid-template-rows: minmax(0, 1fr) auto; --u: clamp(0, var(--b) / 0.6, 1); }
-  .v2-cles .v2-plan { --t: calc(var(--u) * var(--u) * (3 - 2 * var(--u))); height: 100%; aspect-ratio: auto; border-radius: 0; }
-  .v2-cles .v2-plan i:nth-child(1) { width: calc(12cqi + var(--t) * 22cqi); }
-  .v2-cles figcaption { position: relative; display: flex; flex-direction: column; gap: 1.8cqi; padding: 3.2cqi 4cqi 3.6cqi 22cqi; border-top: 1px solid var(--trait); background: var(--abysse); font: 400 clamp(9px, 2.3cqi, 13px)/1 var(--font-texte); color: var(--encre-douce); }
-  .v2-cles p { position: relative; height: 2.4cqi; margin: 0; background: linear-gradient(var(--trait-fort) 0 0) 0 50% / 100% 1px no-repeat; }
-  .v2-cles p small { position: absolute; right: calc(100% + 2.4cqi); top: 50%; translate: 0 -50%; font-size: inherit; }
-  .v2-cles p i { position: absolute; top: 50%; left: calc(var(--x) * 100%); width: 1.8cqi; aspect-ratio: 1; translate: -50% -50%; rotate: 45deg; border-radius: 0.3cqi; background: color-mix(in srgb, var(--ambre) calc(clamp(0, (var(--u) - var(--x)) * 40 + 1, 1) * 100%), var(--givre)); }
-  .v2-cles__tete { position: absolute; top: 1.6cqi; bottom: 1.6cqi; left: calc(22cqi + (100% - 26cqi) * var(--u)); width: 2px; margin-left: -1px; background: var(--ambre); }
+  /* Le film de présentation d'Emovia (composant Film) : toujours en 16/9, sans recadrage. Là où son cadre a une autre forme
+     (carte « Motion design », panneau de l'accueil), le reste du cadre prend la couleur des bords du film. */
+  .v2-film figure { position: relative; overflow: hidden; margin: 0; aspect-ratio: 16 / 9; }
+  .em-offre > .v2-film { display: grid; align-content: center; overflow: hidden; aspect-ratio: 16 / 10; border-radius: var(--rayon-m); background: #02080b; }
+  .v2-panneau--film { grid-template-columns: minmax(0, 1fr); place-items: center; background: #02080b; }
+  .v2-panneau--film > .v2-film { width: min(100%, var(--h, 9999px) * 16 / 9); }
   /* 1. Le brief : les réponses s'inscrivent l'une après l'autre (--n). */
   .v2-brief { display: flex; flex-direction: column; justify-content: center; padding: 4cqi 7cqi; background: var(--nuit); font: 400 2.1cqi/1.4 var(--font-texte); color: var(--encre-douce); }
   .v2-brief p { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: baseline; gap: 2cqi; margin: 0; padding: 2.4cqi 0; border-bottom: 1px solid var(--trait); }
@@ -749,7 +745,7 @@
        l'en-tête pendant que les suivants arrivent. Un panneau couvert recule et s'assombrit, au rythme de l'arrivée du suivant
        (repère --suite-i, posé au sommet de la ligne suivante). Au clavier, le panneau actif repasse devant. */
     @media (min-width: 1081px) and (min-height: 700px) {
-      .v2-panneaux { --h: clamp(480px, 100svh - 190px, 680px); grid-template-rows: repeat(4, var(--h)); timeline-scope: --suite-1, --suite-2, --suite-3; }
+      .v2-panneaux { --h: clamp(480px, 100svh - 190px, 680px); grid-template-rows: repeat(5, var(--h)); timeline-scope: --suite-1, --suite-2, --suite-3, --suite-4; }
       .v2-panneaux > li { position: relative; grid-area: calc(var(--i) + 1) / 1 / -1; pointer-events: none; }
       .v2-panneaux > li:focus-within { z-index: 1; }
       .v2-panneau { position: sticky; top: calc(var(--tete-haut) + var(--tete-h) + var(--espace-6) + var(--i) * 14px); height: var(--h); transform-origin: 50% 0; pointer-events: auto; }
@@ -758,11 +754,13 @@
         .v2-panneaux > li:nth-child(2) { --repere: --suite-1; }
         .v2-panneaux > li:nth-child(3) { --repere: --suite-2; }
         .v2-panneaux > li:nth-child(4) { --repere: --suite-3; }
+        .v2-panneaux > li:nth-child(5) { --repere: --suite-4; }
         .v2-panneaux > li:not(:last-child) .v2-panneau { animation: v2-recule linear both; animation-range: cover 35% cover 88%; }
         .v2-panneaux > li:not(:last-child) .v2-panneau:focus-visible { animation: none; } /* au clavier : devant, et en pleine lumière */
         .v2-panneaux > li:nth-child(1) .v2-panneau { animation-timeline: --suite-1; }
         .v2-panneaux > li:nth-child(2) .v2-panneau { animation-timeline: --suite-2; }
         .v2-panneaux > li:nth-child(3) .v2-panneau { animation-timeline: --suite-3; }
+        .v2-panneaux > li:nth-child(4) .v2-panneau { animation-timeline: --suite-4; }
       }
     }
     @keyframes v2-recule { to { scale: 0.94; filter: brightness(0.5); } }
