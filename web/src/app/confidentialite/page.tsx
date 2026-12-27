@@ -50,7 +50,8 @@ export default function Confidentialite() {
 
       <Article titre="4. Cookies">
         <p className="em-corps">
-          Ce site ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le détail figure dans la{" "}
+          Le site lui-même ne dépose aucun cookie et n’utilise aucun outil de mesure d’audience. Le calendrier de rendez-vous de la page
+          d’accueil, fourni par Calendly, peut déposer les siens. Le détail figure dans la{" "}
           <Link className="em-lien" href="/cookies">
             politique des cookies
           </Link>

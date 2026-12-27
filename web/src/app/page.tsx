@@ -7,7 +7,6 @@ import { Bande, Etapes, Faq, Piliers, Portrait } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
 import { Accroche, Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
-import { RendezVous } from "@/components/ds/RendezVous";
 import { Demande } from "@/components/interfaces/Automatisation";
 import { Boucle } from "@/components/interfaces/Boucle";
 import { Fil } from "@/components/interfaces/Communication";
@@ -17,6 +16,7 @@ import { Film, RegieMeinau } from "@/components/interfaces/Video";
 import { Portail } from "@/components/scroll/Portail";
 import { Scene } from "@/components/scroll/Scene";
 import type { CleSerie } from "@/data/offres";
+import { RESERVATION } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
@@ -255,10 +255,16 @@ export default function Accueil() {
 
       <Contact />
 
-      {/* Le rendez-vous sans quitter la page : dernière section, juste au-dessus du pied de page. */}
+      {/* Le rendez-vous sans quitter le site : le calendrier Calendly, dernière section avant le pied de page.
+          loading="lazy" : Calendly (service tiers, avec ses cookies) n'est appelé qu'à l'approche du bas de la page. */}
       <section id="rendez-vous" className="v2-conteneur v2-bloc">
         <Entete titre="Choisissez votre créneau." />
-        <RendezVous />
+        <div className="em-carte v2-rdv">
+          <iframe loading="lazy" src={RESERVATION} title="Calendrier de prise de rendez-vous, fourni par Calendly" />
+        </div>
+        <p className="em-legende v2-rdv__secours">
+          Le calendrier ne s’affiche pas&nbsp;? <a href={RESERVATION}>Ouvrir la page de rendez-vous</a>
+        </p>
       </section>
     </>
   );

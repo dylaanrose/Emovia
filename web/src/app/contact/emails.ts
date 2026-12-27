@@ -1,7 +1,7 @@
 // Les deux e-mails du formulaire de contact : la notification reçue par l'agence, la confirmation reçue par la personne.
 // HTML d'e-mail : tableaux et styles en ligne, seule mise en page lue partout (Gmail, Outlook, Apple Mail).
 // Couleurs de tokens.css, écrites en dur : un e-mail ne lit pas les variables CSS.
-import { EDITEUR, SITE } from "../../data/site.ts";
+import { EDITEUR, RESERVATION, SITE } from "../../data/site.ts";
 
 const C = { abysse: "#06141b", nuit: "#11212d", ardoise: "#253745", brume: "#9ba8ab", givre: "#ccd0cf", ambre: "#ff9a1f" };
 const POLICE = "-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif";
@@ -101,6 +101,7 @@ const SUITE = ["Dylan vous propose un appel de 30 min.", "Vous expliquez votre a
 export function confirmation(nom: string, sujets: string[]) {
   const bonjour = prenom(nom) ? `Bonjour ${prenom(nom)},` : "Bonjour,";
   const merci = "Merci d’avoir écrit à Emovia. Dylan lit votre message et vous répond par e-mail, à cette adresse.";
+  const creneau = "Vous pouvez aussi choisir dès maintenant le créneau de cet appel.";
   const etape = (texte: string, i: number) =>
     `<tr><td valign="top" width="40" style="padding:0 0 14px"><div style="width:28px;height:28px;border:1px solid ${C.ardoise};border-radius:999px;font:600 13px/28px ${POLICE};color:${C.ambre};text-align:center">${i + 1}</div></td><td valign="top" style="padding:3px 0 14px;font:400 15px/1.55 ${POLICE};color:${C.givre}">${soigner(texte)}</td></tr>`;
 
@@ -111,7 +112,8 @@ ${sujets.length ? `<div style="margin:0 0 22px">${etiquettes(sujets)}</div>` : "
 <div style="margin:0 0 16px;font:600 15px/1.3 ${POLICE};color:${C.givre}">Et ensuite</div>
 <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0">${SUITE.map(etape).join("")}</table>
 </div>
-${bouton(SITE, "Voir les services et leurs prix")}
+${p(soigner(creneau), "margin-bottom:20px")}
+${bouton(RESERVATION, "Réserver un appel de 30&nbsp;min")}
 ${p(`${echapper(EDITEUR.directeur)}<br><span style="color:${C.brume}">Emovia</span>`, "margin:28px 0 0")}`;
 
   const adresse = `<a href="mailto:${EDITEUR.email}" style="color:${C.brume};text-decoration:underline">${EDITEUR.email}</a>`;
@@ -123,6 +125,6 @@ ${p(`${echapper(EDITEUR.directeur)}<br><span style="color:${C.brume}">Emovia</sp
       corps,
       pied: `Vous recevez cet e&#8209;mail parce qu’un message a été envoyé avec votre adresse depuis le formulaire de contact de <a href="${SITE}" style="color:${C.brume};text-decoration:underline">www.emoviagence.com</a>. Si ce n’est pas vous, ignorez-le.<br><br>Emovia, ${echapper(EDITEUR.adresse)}. ${adresse}`,
     }),
-    text: [bonjour, "", merci, "", "Et ensuite :", ...SUITE.map((s, i) => `${i + 1}. ${s}`), "", EDITEUR.directeur, "Emovia", SITE, "", "Vous recevez cet e-mail parce qu’un message a été envoyé avec votre adresse depuis le formulaire de contact de www.emoviagence.com. Si ce n’est pas vous, ignorez-le."].join("\n"),
+    text: [bonjour, "", merci, "", "Et ensuite :", ...SUITE.map((s, i) => `${i + 1}. ${s}`), "", creneau, RESERVATION, "", EDITEUR.directeur, "Emovia", SITE, "", "Vous recevez cet e-mail parce qu’un message a été envoyé avec votre adresse depuis le formulaire de contact de www.emoviagence.com. Si ce n’est pas vous, ignorez-le."].join("\n"),
   };
 }

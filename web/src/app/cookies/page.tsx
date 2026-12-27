@@ -16,21 +16,21 @@ export default function Cookies() {
 
       <Article titre="2. Les cookies que nous utilisons">
         <p className="em-corps">
-          Ce site ne dépose aucun cookie sur votre terminal&nbsp;: ni cookie de mesure d’audience, ni cookie publicitaire, ni cookie de réseau
-          social. Les polices, les images et les vidéos sont servies par le site lui-même, sans service tiers. C’est pourquoi aucun bandeau de
-          consentement ne s’affiche.
+          Le site lui-même ne dépose aucun cookie sur votre terminal&nbsp;: ni cookie de mesure d’audience, ni cookie publicitaire, ni cookie de
+          réseau social. Les polices, les images et les vidéos sont servies par le site lui-même.
         </p>
         <p className="em-corps">
-          Une seule exception, à votre demande&nbsp;: en bas de la page d’accueil, le calendrier de prise de rendez-vous est fourni par Calendly.
-          Il ne se charge que si vous cliquez sur «&nbsp;Afficher les créneaux&nbsp;». Calendly peut alors déposer ses propres cookies et vous
-          présente son propre choix.
+          Une exception&nbsp;: en bas de la page d’accueil, le calendrier de prise de rendez-vous est fourni par Calendly, un service tiers. Il se
+          charge quand vous approchez du bas de la page. Calendly dépose alors les cookies nécessaires à son fonctionnement et vous demande votre
+          accord, dans le calendrier, pour ses cookies facultatifs. Le site n’affiche donc pas de bandeau de consentement à lui&nbsp;: celui de
+          Calendly s’affiche dans le calendrier.
         </p>
       </Article>
 
       <Article titre="3. Gestion des cookies">
         <p className="em-corps">
-          Vous pouvez à tout moment configurer votre navigateur pour bloquer ou supprimer les cookies. Ce réglage ne change rien à l’utilisation
-          de ce site.
+          Vous pouvez à tout moment configurer votre navigateur pour bloquer ou supprimer les cookies. Le site reste lisible sans
+          cookie.
         </p>
       </Article>
 

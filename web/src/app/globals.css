@@ -929,10 +929,9 @@
   }
   @keyframes v2-serre { to { --serre: 1; } }
 
-  /* Rendez-vous (bas de l'accueil) : une carte de verre qui présente l'appel, puis le calendrier Calendly une fois demandé. */
-  .v2-rdv { display: flex; flex-direction: column; align-items: center; gap: var(--espace-4); width: min(100%, 720px); margin-inline: auto; padding: var(--espace-12) var(--espace-6); text-align: center; border-color: transparent; background: var(--carte-voile), var(--carte-teinte); box-shadow: var(--carte-reflet); }
-  .v2-rdv > .em-btn { margin-block: var(--espace-2); }
-  .v2-rdv--ouvert { width: min(100%, 1060px); padding: 0; overflow: hidden; background: #fff; }
-  .v2-rdv iframe { display: block; width: 100%; height: 760px; border: 0; }
-  @media (max-width: 768px) { .v2-rdv iframe { height: 1000px; } }
+  /* Rendez-vous (bas de l'accueil) : le calendrier Calendly dans une carte. Fond blanc, comme la page Calendly qu'elle encadre. */
+  .v2-rdv { width: min(100%, 860px); margin-inline: auto; overflow: hidden; border-color: transparent; background: #fff; }
+  .v2-rdv iframe { display: block; width: 100%; height: 1080px; border: 0; }
+  .v2-rdv__secours { margin-top: calc(-1 * var(--espace-8)); text-align: center; }
+  @media (max-width: 768px) { .v2-rdv iframe { height: 1040px; } }
 }
