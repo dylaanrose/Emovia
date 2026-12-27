@@ -128,7 +128,7 @@
   .v2-passage__promesse { margin: 0 0 var(--espace-6); text-align: center; text-wrap: balance; }
   .v2-passage__suite { margin-block: var(--espace-16) var(--espace-12); }
   #services { scroll-margin-top: calc(22lvh + 110px); } /* le titre, dans le passage, reste visible au-dessus des panneaux */
-  /* Panneaux (accueil, les quatre expertises) : une photo du métier, et l'illustration du service posée dessus.
+  /* Panneaux (accueil, les quatre expertises et le motion design) : une photo du métier, et l'illustration du service posée dessus.
      Superposition (grands écrans, voir plus bas) : chaque panneau s'arrête sous l'en-tête et le suivant vient le couvrir. */
   .v2-panneaux { display: grid; gap: var(--espace-6); margin: 0; padding: 0; list-style: none; }
   .v2-panneau { position: relative; isolation: isolate; display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); overflow: hidden; border: 1px solid var(--trait); border-radius: var(--rayon-l); background: var(--surface); color: var(--encre); text-decoration: none; }

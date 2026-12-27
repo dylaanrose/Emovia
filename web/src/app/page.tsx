@@ -191,7 +191,7 @@ export default function Accueil() {
           </Boucle>
         </div>
         <div className="v2-conteneur v2-passage__suite">
-          <Entete titre="Grâce à quatre axes de développement." />
+          <Entete titre="Grâce à cinq axes de développement." />
         </div>
       </Portail>
       <section id="services" className="v2-conteneur" aria-label="Nos expertises">
