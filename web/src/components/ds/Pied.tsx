@@ -14,9 +14,7 @@ type ContactProps = { titre?: string; children?: ReactNode; action?: ReactNode }
 export function Contact({
   titre = "Trente minutes pour faire le point.",
   children = <>Votre activité, votre objectif et la formule qui convient. Sans engagement.</>,
-  action = EMAIL ? (
-    <span className="em-corps-s">{email}</span>
-  ) : (
+  action = (
     <Link className="em-lien" href="/contact">
       Écrire un message <Fleche />
     </Link>

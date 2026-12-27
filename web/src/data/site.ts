@@ -1,7 +1,7 @@
 // Coordonnées et navigation : lues par l'en-tête, le pied de page et les pages.
 
 export const RESERVATION = ""; // lien de prise de rendez-vous, à fournir
-export const EMAIL = ""; // à fournir
+export const EMAIL = "studio@emoviagence.com";
 
 // Tant que le lien de réservation manque, le bouton mène au bandeau de contact de la page.
 export const LIEN_APPEL = RESERVATION || "#contact";
@@ -25,5 +25,5 @@ export const EDITEUR = {
   adresse: "60 rue François Ier, 75008 Paris",
   directeur: "Dylan Rosé",
   telephone: "06 27 80 33 39",
-  email: "studio@emoviagence.com",
+  email: EMAIL,
 };
