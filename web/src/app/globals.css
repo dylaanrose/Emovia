@@ -180,6 +180,13 @@
   .v2-fil .em-etapes::before { content: ""; position: absolute; inset: 21px 0 auto; height: 2px; border-radius: 2px; background: linear-gradient(90deg, var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
   .v2-fil .em-etape { --on: clamp(0, (var(--p, 1) * var(--n) - var(--i)) * 5, 1); position: relative; padding: 0; border: 0; background: none; }
   .v2-fil .em-etape::before { width: calc(44px * (1 + (var(--etirement) - 1) * var(--on))); min-width: 0; height: 44px; margin-bottom: var(--espace-4); background: color-mix(in srgb, var(--ambre) calc(var(--on) * 100%), var(--surface-haute)); font-size: 15px; color: var(--abysse); }
+  /* Le même trait, en colonne à toutes les largeurs (page Vidéo, les sept étapes du motion design) : il descend à gauche.
+     Sur fond Nuit, le numéro d'une étape éteinte est clair ; il passe au sombre quand son rond s'allume. */
+  .v2-fil--colonne .em-etapes { grid-template-columns: minmax(0, 1fr); gap: var(--espace-12); width: min(100%, 720px); margin-inline: auto; }
+  .v2-fil--colonne .em-etapes::before { inset: 0 auto 0 21px; width: 2px; height: auto; background: linear-gradient(var(--ambre) calc(var(--p, 1) * 100%), var(--trait) 0); }
+  .v2-fil--colonne .em-etape { min-height: 44px; padding-left: 100px; gap: var(--espace-2); }
+  .v2-fil--colonne .em-etape::before { position: absolute; top: 0; left: 0; color: color-mix(in srgb, var(--abysse) calc(var(--on) * 100%), var(--encre)); }
+  .v2-fil--colonne .em-etape .em-titre-3 { padding-top: 8px; }
   /* Accueil, portrait : la photo s'ouvre depuis la forme du o (--f, ce qu'il reste à ouvrir). */
   .v2-portrait { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); align-items: center; gap: var(--espace-24); margin-top: var(--espace-40); }
   .v2-portrait__image { --f: calc(1 - var(--p, 1)); overflow: hidden; aspect-ratio: 4 / 5; clip-path: inset(calc(var(--f) * 14%) calc(var(--f) * 12%) calc(var(--f) * 50%) round calc(var(--rayon-l) + var(--f) * 300px)); }

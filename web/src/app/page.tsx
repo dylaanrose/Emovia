@@ -55,9 +55,9 @@ const EXPERTISES: Expertise[] = [
   {
     href: "/video",
     nom: "Vidéo",
-    series: ["motion", "drone"],
+    series: ["drone"],
     accroche: "Ce que vous faites mérite d’être vu.",
-    texte: "Vidéo animée et drone immobilier. Montage et formats pour vos réseaux compris.",
+    texte: "Prise de vue au drone et caméra stabilisée. Montage et formats pour vos réseaux compris.",
     photo: "meinau/facade-nuit",
     visuel: <RegieMeinau />,
   },
