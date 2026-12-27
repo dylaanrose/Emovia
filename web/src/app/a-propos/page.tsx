@@ -21,7 +21,7 @@ const REPERES = [
 
 const EXPERTISES = [
   { href: "/sites-web", nom: "Sites web", texte: "Site vitrine et tunnel de vente." },
-  { href: "/video", nom: "Vidéo", texte: "Motion design et prise de vue drone." },
+  { href: "/video", nom: "Vidéo", texte: "Prise de vue au drone et caméra stabilisée." },
   { href: "/video#offres", nom: "Motion design", texte: "Pour expliquer ce qui ne se filme pas." },
   { href: "/communication", nom: "Communication digitale", texte: "Des contenus réguliers sur vos canaux." },
   { href: "/automatisation-ia", nom: "Automatisation IA", texte: "Les tâches répétitives confiées à des outils d’IA." },
