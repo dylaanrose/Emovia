@@ -12,6 +12,7 @@ import { euros, minimum } from "@/lib/prix";
 const prixMin = euros(minimum(["comm"]));
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/communication" },
   title: "Communication digitale et réseaux sociaux dans le Bas-Rhin",
   description: `Vos publications créées et programmées chaque mois, à partir de ${prixMin}. Sujets, textes, visuels et tournage chez vous selon la formule.`,
 };

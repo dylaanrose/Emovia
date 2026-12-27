@@ -5,6 +5,7 @@ import { EMAIL, RESERVATION } from "@/data/site";
 import { Formulaire } from "./Formulaire";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/contact" },
   title: "Contact",
   description:
     "Écrivez à Emovia Agency : quelques lignes sur votre projet de site web, de vidéo, de communication digitale ou d’automatisation IA. Dylan Rosé vous répond par e-mail.",

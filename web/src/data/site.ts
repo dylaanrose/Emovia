@@ -1,5 +1,8 @@
 // Coordonnées et navigation : lues par l'en-tête, le pied de page et les pages.
 
+// Adresse publique du site : base des canoniques, du plan du site et des aperçus de partage.
+export const SITE = "https://www.emoviagence.com";
+
 export const RESERVATION = ""; // lien de prise de rendez-vous, à fournir
 export const EMAIL = "studio@emoviagence.com";
 

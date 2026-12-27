@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
 
-export const metadata: Metadata = { title: "Conditions générales de vente" };
+export const metadata: Metadata = { title: "Conditions générales de vente", alternates: { canonical: "/cgv" } };
 
 // Reprises des CGV d'agoria.io. Ajouts : vidéo, communication digitale, et les conditions déjà écrites sur les pages de service.
 export default function Cgv() {

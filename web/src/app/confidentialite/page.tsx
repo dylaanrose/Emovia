@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
 import { EDITEUR } from "@/data/site";
 
-export const metadata: Metadata = { title: "Politique de confidentialité" };
+export const metadata: Metadata = { title: "Politique de confidentialité", alternates: { canonical: "/confidentialite" } };
 
 const Email = () => (
   <a className="em-lien" href={`mailto:${EDITEUR.email}`}>

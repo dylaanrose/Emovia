@@ -18,7 +18,7 @@ const trouver = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const a = trouver((await params).slug);
-  return a ? { title: a.titre, description: a.texte } : {};
+  return a ? { title: a.titre, description: a.texte, alternates: { canonical: `/blog/${a.slug}` } } : {};
 }
 
 export default async function Article({ params }: PageProps<"/blog/[slug]">) {

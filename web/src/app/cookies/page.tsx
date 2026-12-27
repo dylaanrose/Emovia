@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
 
-export const metadata: Metadata = { title: "Politique des cookies" };
+export const metadata: Metadata = { title: "Politique des cookies", alternates: { canonical: "/cookies" } };
 
 // Reprise de la page d'agoria.io, ramenée à la réalité de ce site : aucun cookie déposé, donc aucun bandeau.
 export default function Cookies() {

@@ -17,6 +17,7 @@ import { typo } from "@/lib/typo";
 const prixMin = euros(minimum(["vitrine", "tunnel"]));
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/sites-web" },
   title: "Création de site vitrine et tunnel de vente dans le Bas-Rhin",
   description: `Site vitrine ou tunnel de vente à partir de ${prixMin} : image de marque, maquette, développement, mise en ligne et référencement compris. Audit de votre site offert.`,
 };

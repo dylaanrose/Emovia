@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
 import { EDITEUR } from "@/data/site";
 
-export const metadata: Metadata = { title: "Mentions légales" };
+export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
 
 export default function MentionsLegales() {
   return (

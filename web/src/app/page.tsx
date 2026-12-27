@@ -1,3 +1,4 @@
+import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import type { CSSProperties, ReactNode } from "react";
@@ -17,6 +18,9 @@ import { Scene } from "@/components/scroll/Scene";
 import type { CleSerie } from "@/data/offres";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
+
+// Titre et description viennent du layout ; la page ne déclare que sa propre adresse.
+export const metadata: Metadata = { alternates: { canonical: "/" } };
 
 // Accueil. Le nom en grand ouvre seul la page ; au défilement, on entre dans son o et les expertises sont au bout (Portail).
 // Après elles viennent les engagements et les réalisations ; l'accroche (titre, chapeau, boutons) vient après la FAQ. Les textes viennent de la V1.

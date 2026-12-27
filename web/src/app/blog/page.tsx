@@ -9,6 +9,7 @@ import { ARTICLES, CATEGORIES } from "@/data/articles";
 import { typo } from "@/lib/typo";
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/blog" },
   title: "Blog",
   description:
     "Articles sur le digital, la création de sites web, la vidéo, la communication digitale et l’automatisation IA pour les PME et indépendants.",

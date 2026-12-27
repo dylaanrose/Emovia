@@ -13,6 +13,7 @@ import { typo } from "@/lib/typo";
 const prixMin = euros(minimum(["motion", "drone"]));
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/video" },
   title: "Vidéo motion design et drone immobilier dans le Bas-Rhin",
   description: `Vidéo animée à partir de ${euros(minimum(["motion"]))}, photos et vidéo immobilières au drone à partir de ${euros(minimum(["drone"]))} le bien. Retouche, montage et formats pour vos réseaux compris.`,
 };

@@ -12,6 +12,7 @@ import { euros, minimum } from "@/lib/prix";
 const prixMin = euros(minimum(["ia"]));
 
 export const metadata: Metadata = {
+  alternates: { canonical: "/automatisation-ia" },
   title: "Automatisation IA pour TPE et artisans dans le Bas-Rhin",
   description: `Demandes, relances et saisie automatisées à partir de ${prixMin}. Diagnostic, mise en place, tests et prise en main compris.`,
 };
