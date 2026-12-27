@@ -934,4 +934,12 @@
   .v2-rdv iframe { display: block; width: 100%; height: 1080px; border: 0; }
   .v2-rdv__secours { margin-top: calc(-1 * var(--espace-8)); text-align: center; }
   @media (max-width: 768px) { .v2-rdv iframe { height: 1040px; } }
+  /* La barre d'appel mène à ce calendrier : tant qu'il est à l'écran, elle s'efface pour ne pas le recouvrir.
+     Sans animation liée au défilement, elle reste affichée comme avant. */
+  @supports (animation-timeline: view()) {
+    body:has(.v2-rdv) { timeline-scope: --rdv; }
+    .v2-rdv { view-timeline: --rdv; }
+    .v2-barre { animation: v2-barre-efface linear both; animation-timeline: --rdv; }
+    @keyframes v2-barre-efface { 4%, 96% { opacity: 0; visibility: hidden; } }
+  }
 }

@@ -6,8 +6,8 @@ export const SITE = "https://www.emoviagence.com";
 export const RESERVATION = "https://calendly.com/emovia/decouverte"; // prise de rendez-vous, sur Calendly
 export const EMAIL = "studio@emoviagence.com";
 
-// Tous les boutons « Réserver un appel » mènent à la prise de rendez-vous ; sans lien, au bandeau de contact de la page.
-export const LIEN_APPEL = RESERVATION || "#contact";
+// Tous les boutons « Réserver un appel » mènent au calendrier en bas de l'accueil (section #rendez-vous), pour réserver sans quitter le site.
+export const LIEN_APPEL = "/#rendez-vous";
 export const APPEL = "Réserver un appel de 30\u00a0min";
 
 export const SERVICES = [
