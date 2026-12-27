@@ -3,10 +3,10 @@
 // Adresse publique du site : base des canoniques, du plan du site et des aperçus de partage.
 export const SITE = "https://www.emoviagence.com";
 
-export const RESERVATION = ""; // lien de prise de rendez-vous, à fournir
+export const RESERVATION = "https://calendly.com/emovia/decouverte"; // prise de rendez-vous, sur Calendly
 export const EMAIL = "studio@emoviagence.com";
 
-// Tant que le lien de réservation manque, le bouton mène au bandeau de contact de la page.
+// Tous les boutons « Réserver un appel » mènent à la prise de rendez-vous ; sans lien, au bandeau de contact de la page.
 export const LIEN_APPEL = RESERVATION || "#contact";
 export const APPEL = "Réserver un appel de 30\u00a0min";
 

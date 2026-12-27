@@ -30,6 +30,10 @@ export default function Confidentialite() {
           Vos informations servent à répondre à votre demande de contact et, si vous devenez client, à suivre la relation commerciale. Elles ne
           servent ni à de la publicité, ni à l’envoi d’une newsletter.
         </p>
+        <p className="em-corps">
+          La prise de rendez-vous se fait sur Calendly, un service tiers&nbsp;: les informations que vous y saisissez sont traitées selon sa
+          propre politique de confidentialité.
+        </p>
       </Article>
 
       <Article titre="3. Protection des données">

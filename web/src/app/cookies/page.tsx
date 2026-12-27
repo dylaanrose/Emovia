@@ -20,6 +20,11 @@ export default function Cookies() {
           social. Les polices, les images et les vidéos sont servies par le site lui-même, sans service tiers. C’est pourquoi aucun bandeau de
           consentement ne s’affiche.
         </p>
+        <p className="em-corps">
+          Une seule exception, à votre demande&nbsp;: en bas de la page d’accueil, le calendrier de prise de rendez-vous est fourni par Calendly.
+          Il ne se charge que si vous cliquez sur «&nbsp;Afficher les créneaux&nbsp;». Calendly peut alors déposer ses propres cookies et vous
+          présente son propre choix.
+        </p>
       </Article>
 
       <Article titre="3. Gestion des cookies">

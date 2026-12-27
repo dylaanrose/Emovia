@@ -7,6 +7,7 @@ import { Bande, Etapes, Faq, Piliers, Portrait } from "@/components/ds/Blocs";
 import { Entete } from "@/components/ds/Entete";
 import { Accroche, Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
+import { RendezVous } from "@/components/ds/RendezVous";
 import { Demande } from "@/components/interfaces/Automatisation";
 import { Boucle } from "@/components/interfaces/Boucle";
 import { Fil } from "@/components/interfaces/Communication";
@@ -253,6 +254,12 @@ export default function Accueil() {
       </section>
 
       <Contact />
+
+      {/* Le rendez-vous sans quitter la page : dernière section, juste au-dessus du pied de page. */}
+      <section id="rendez-vous" className="v2-conteneur v2-bloc">
+        <Entete titre="Choisissez votre créneau." />
+        <RendezVous />
+      </section>
     </>
   );
 }
