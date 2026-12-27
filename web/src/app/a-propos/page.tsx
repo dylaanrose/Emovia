@@ -16,12 +16,13 @@ export const metadata: Metadata = {
 const REPERES = [
   ["30 min", "Un appel pour faire le point", "Un premier échange pour comprendre votre activité et vos objectifs."],
   ["1", "Un seul interlocuteur", "Dylan suit votre projet du premier appel à la mise en ligne."],
-  ["4", "Quatre expertises réunies", "Sites web, vidéo, communication digitale et automatisation IA, sans multiplier les prestataires."],
+  ["5", "Cinq expertises réunies", "Sites web, vidéo, motion design, communication digitale et automatisation IA, sans multiplier les prestataires."],
 ];
 
 const EXPERTISES = [
   { href: "/sites-web", nom: "Sites web", texte: "Site vitrine et tunnel de vente." },
   { href: "/video", nom: "Vidéo", texte: "Motion design et prise de vue drone." },
+  { href: "/video#offres", nom: "Motion design", texte: "Pour expliquer ce qui ne se filme pas." },
   { href: "/communication", nom: "Communication digitale", texte: "Des contenus réguliers sur vos canaux." },
   { href: "/automatisation-ia", nom: "Automatisation IA", texte: "Les tâches répétitives confiées à des outils d’IA." },
 ];
@@ -53,10 +54,10 @@ export default function APropos() {
   return (
     <>
       <Ouverture
-        titre="Un interlocuteur, quatre métiers."
+        titre="Un interlocuteur, cinq métiers."
         chapeau={
           <>
-            Emovia, c’est Dylan Rosé&nbsp;: sites web, vidéo, communication digitale et automatisation IA pour les entreprises du Bas-Rhin.
+            Emovia, c’est Dylan Rosé&nbsp;: sites web, vidéo, motion design, communication digitale et automatisation IA pour les entreprises du Bas-Rhin.
           </>
         }
         lien={{ href: "#expertises", texte: "Voir les expertises" }}
@@ -88,7 +89,7 @@ export default function APropos() {
       </section>
 
       <section id="expertises" className="v2-conteneur v2-bloc">
-        <Entete titre="Quatre axes de développement." />
+        <Entete titre="Cinq axes de développement." />
         <ul className="em-solutions">
           {EXPERTISES.map((e) => (
             <li key={e.href}>
