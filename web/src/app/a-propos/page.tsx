@@ -6,9 +6,10 @@ import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
 import { typo } from "@/lib/typo";
+import { adresse } from "@/data/site";
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/a-propos" },
+  ...adresse("/a-propos"),
   title: "À propos",
   description:
     "Dylan Rosé, votre interlocuteur unique chez Emovia Agency. Sites web, vidéo, communication digitale et automatisation IA dans le Bas-Rhin.",

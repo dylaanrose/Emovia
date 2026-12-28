@@ -54,11 +54,11 @@ export function Page({ nom, hauteur, sizes, tot }: PageProps) {
 // Les photos d'exemple (public/exemples) : celles qu'aurait le client d'exemple de la page. Origine et licence : SOURCES-VISUELS.md.
 // Toujours décoratives (alt vide) et toujours dans un cadre étiqueté « Exemple » : jamais présentées comme des réalisations.
 // tot : la photo est en haut de page, elle se charge sans attendre.
-type Photo = { src: string; sizes?: string; tot?: boolean };
+type Photo = { src: string; sizes?: string; tot?: boolean; alt?: string }; // alt : seulement pour un vrai travail d'Emovia
 
-export function Exemple({ src, sizes = "(max-width: 1080px) 92vw, 45vw", tot }: Photo) {
+export function Exemple({ src, sizes = "(max-width: 1080px) 92vw, 45vw", tot, alt = "" }: Photo) {
   return (
-    <Image src={`/exemples/${src}.webp`} alt="" fill sizes={sizes} loading={tot ? "eager" : "lazy"} fetchPriority={tot ? "high" : "auto"} style={{ objectFit: "cover" }} />
+    <Image src={`/exemples/${src}.webp`} alt={alt} fill sizes={sizes} loading={tot ? "eager" : "lazy"} fetchPriority={tot ? "high" : "auto"} style={{ objectFit: "cover" }} />
   );
 }
 

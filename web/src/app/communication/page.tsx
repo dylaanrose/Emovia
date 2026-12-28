@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
+import { ArticlesLies } from "@/components/ds/CarteArticle";
 import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
@@ -8,11 +9,12 @@ import { Calendrier, Fil, Tournage } from "@/components/interfaces/Communication
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
+import { adresse } from "@/data/site";
 
 const prixMin = euros(minimum(["comm"]));
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/communication" },
+  ...adresse("/communication"),
   title: "Communication digitale et réseaux sociaux dans le Bas-Rhin",
   description: `Vos publications créées et programmées chaque mois, à partir de ${prixMin}. Sujets, textes, visuels et tournage chez vous selon la formule.`,
 };
@@ -59,6 +61,7 @@ export default function Communication() {
   return (
     <>
       <Ouverture
+        sujet="Communication digitale et réseaux sociaux"
         titre={
           <>
             Votre <span className="whitespace-nowrap">savoir-faire</span>, visible chaque semaine.
@@ -115,6 +118,8 @@ export default function Communication() {
         <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
+
+      <ArticlesLies cat="comm" />
 
       <Contact titre="Trente minutes pour faire le point sur votre présence.">
         Sans engagement.

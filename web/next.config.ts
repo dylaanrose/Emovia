@@ -11,7 +11,20 @@ const nextConfig: NextConfig = {
       { source: "/site/:page([a-z-]+).html", destination: "/:page", permanent: true },
     ];
   },
-  /* config options here */
+  // En-têtes de sécurité. Pas de politique de contenu (CSP) : elle demanderait de lister les scripts de Next et le calendrier Calendly.
+  async headers() {
+    return [
+      {
+        source: "/:path*",
+        headers: [
+          { key: "X-Content-Type-Options", value: "nosniff" },
+          { key: "X-Frame-Options", value: "SAMEORIGIN" },
+          { key: "Referrer-Policy", value: "strict-origin-when-cross-origin" },
+          { key: "Permissions-Policy", value: "camera=(), microphone=(), geolocation=()" },
+        ],
+      },
+    ];
+  },
   cacheComponents: true,
   partialPrefetching: true,
   turbopack: {

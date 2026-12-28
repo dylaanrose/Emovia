@@ -1,9 +1,13 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
-import { EDITEUR } from "@/data/site";
+import { adresse, EDITEUR } from "@/data/site";
 
-export const metadata: Metadata = { title: "Mentions légales", alternates: { canonical: "/mentions-legales" } };
+export const metadata: Metadata = {
+  title: "Mentions légales",
+  description: "Mentions légales du site www.emoviagence.com : éditeur, hébergement, nom de domaine et propriété intellectuelle.",
+  ...adresse("/mentions-legales"),
+};
 
 export default function MentionsLegales() {
   return (

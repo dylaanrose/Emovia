@@ -5,7 +5,8 @@ import { ViewTransition } from "react";
 import { Coche, Fleche } from "@/components/ds/Bouton";
 import { Contact } from "@/components/ds/Pied";
 import { Exemple } from "@/components/interfaces/Navigateur";
-import { ARTICLES, CATEGORIES, PAGES, minutes } from "@/data/articles";
+import { ARTICLES, CATEGORIES, PAGES, jour, minutes } from "@/data/articles";
+import { adresse } from "@/data/site";
 import { typo } from "@/lib/typo";
 
 // Une page par article de data/articles.ts, toutes produites à la construction du site.
@@ -18,7 +19,7 @@ const trouver = (slug: string) => ARTICLES.find((a) => a.slug === slug);
 
 export async function generateMetadata({ params }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const a = trouver((await params).slug);
-  return a ? { title: a.titre, description: a.texte, alternates: { canonical: `/blog/${a.slug}` } } : {};
+  return a ? { title: a.titre, description: a.description, ...adresse(`/blog/${a.slug}`, { type: "article" as const, publishedTime: a.date }) } : {};
 }
 
 export default async function Article({ params }: PageProps<"/blog/[slug]">) {
@@ -33,7 +34,7 @@ export default async function Article({ params }: PageProps<"/blog/[slug]">) {
           <div className="v2-ouverture__suite">
             <p className="em-chapeau">{typo(a.texte)}</p>
             <p className="em-legende">
-              {CATEGORIES[a.cat]}, {minutes(a)}&nbsp;min de lecture
+              {CATEGORIES[a.cat]}, {minutes(a)}&nbsp;min de lecture. Publié le <time dateTime={a.date}>{jour(a)}</time>.
             </p>
           </div>
         </header>

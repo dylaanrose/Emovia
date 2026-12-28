@@ -85,6 +85,8 @@
      (chapeau, boutons, mention), puis l'illustration s'il y en a une. Accueil : le nom en grand ouvre seul la page. */
   .v2-ouverture { display: flex; flex-direction: column; align-items: center; gap: var(--espace-8); text-align: center; }
   .v2-ouverture__titre { max-width: 960px; margin: 0; font: 400 clamp(36px, 4.4vw, 64px)/1.04 var(--font-titre); letter-spacing: -0.035em; text-wrap: balance; }
+  /* Le métier de la page, au-dessus du titre et dans le titre principal : une étiquette, centrée. */
+  .v2-ouverture__sujet { display: flex; width: fit-content; max-width: 100%; margin: 0 auto var(--espace-6); white-space: normal; text-wrap: balance; }
   .v2-ouverture__suite { display: flex; flex-direction: column; align-items: center; gap: var(--espace-8); max-width: 720px; }
   .v2-ouverture__suite .em-ouverture__actions { justify-content: center; }
   .v2-ouverture__logo { align-self: stretch; margin: 0; text-align: start; }
@@ -249,6 +251,8 @@
   /* Même format (16/9) des deux côtés : pendant le passage, l'image s'agrandit d'un bloc, sans deux cadrages superposés. */
   .v2-article__photo { position: relative; display: block; overflow: hidden; aspect-ratio: 16 / 9; margin-bottom: var(--espace-4); border-radius: var(--rayon-m); }
   .v2-article__une { position: relative; width: min(100%, 1040px); margin: 0 auto; }
+  /* Les articles liés, au bas d'une page de service : un ou deux, centrés. */
+  @media (min-width: 769px) { .v2-lies { grid-template-columns: repeat(auto-fit, minmax(0, 400px)); justify-content: center; } }
   .v2-article__une .v2-article__photo { margin: 0; border-radius: var(--rayon-l); }
   .v2-article__une .em-etiquette { position: absolute; left: var(--espace-6); bottom: var(--espace-6); }
 

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CartePrestation, Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
+import { ArticlesLies } from "@/components/ds/CarteArticle";
 import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
@@ -10,14 +11,14 @@ import { Chantier, Parcours, Redimensionnement, SiteCrescendeau } from "@/compon
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { OFFRES } from "@/data/offres";
-import { LIEN_APPEL } from "@/data/site";
+import { adresse, LIEN_APPEL } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
 const prixMin = euros(minimum(["vitrine", "tunnel"]));
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/sites-web" },
+  ...adresse("/sites-web"),
   title: "Création de site vitrine et tunnel de vente dans le Bas-Rhin",
   description: `Site vitrine ou tunnel de vente à partir de ${prixMin} : image de marque, maquette, développement, mise en ligne et référencement compris. Audit de votre site offert.`,
 };
@@ -122,6 +123,7 @@ export default function SitesWeb() {
   return (
     <>
       <Ouverture
+        sujet="Création de site vitrine et tunnel de vente"
         titre="Un site à la hauteur de votre travail."
         chapeau={
           <>
@@ -193,6 +195,8 @@ export default function SitesWeb() {
         <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
+
+      <ArticlesLies cat="sites" />
 
       <Contact
         titre="Trente minutes pour savoir ce qu’il vous faut."

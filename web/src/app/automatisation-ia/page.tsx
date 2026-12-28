@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Etapes, Faq, Piliers, Solutions } from "@/components/ds/Blocs";
+import { ArticlesLies } from "@/components/ds/CarteArticle";
 import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
@@ -8,11 +9,12 @@ import { Boucle } from "@/components/interfaces/Boucle";
 import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
+import { adresse } from "@/data/site";
 
 const prixMin = euros(minimum(["ia"]));
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/automatisation-ia" },
+  ...adresse("/automatisation-ia"),
   title: "Automatisation IA pour TPE et artisans dans le Bas-Rhin",
   description: `Demandes, relances et saisie automatisées à partir de ${prixMin}. Diagnostic, mise en place, tests et prise en main compris.`,
 };
@@ -69,6 +71,7 @@ export default function AutomatisationIA() {
   return (
     <>
       <Ouverture
+        sujet="Automatisation IA pour TPE et artisans"
         titre="Votre temps vaut mieux que la saisie et les relances."
         chapeau={
           <>
@@ -125,6 +128,8 @@ export default function AutomatisationIA() {
         <Entete titre="Questions fréquentes." />
         <Faq items={FAQ} />
       </section>
+
+      <ArticlesLies cat="ia" />
 
       <Contact titre="Trente minutes pour repérer ce qui vous prend du temps.">
         Sans engagement.

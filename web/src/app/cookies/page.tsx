@@ -1,7 +1,12 @@
 import type { Metadata } from "next";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
+import { adresse } from "@/data/site";
 
-export const metadata: Metadata = { title: "Politique des cookies", alternates: { canonical: "/cookies" } };
+export const metadata: Metadata = {
+  title: "Politique des cookies",
+  description: "Le site d’Emovia ne dépose aucun cookie. Seul le calendrier de rendez-vous de l’accueil, fourni par Calendly, peut déposer les siens.",
+  ...adresse("/cookies"),
+};
 
 // Reprise de la page d'agoria.io, ramenée à la réalité de ce site : aucun cookie déposé, donc aucun bandeau.
 export default function Cookies() {

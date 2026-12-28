@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { CartePrestation, Etapes, Faq, Piliers, Solutions, type Prestation } from "@/components/ds/Blocs";
+import { ArticlesLies } from "@/components/ds/CarteArticle";
 import { Entete } from "@/components/ds/Entete";
 import { Ouverture } from "@/components/ds/Ouverture";
 import { Contact } from "@/components/ds/Pied";
@@ -9,11 +10,12 @@ import { Offres } from "@/components/offres/Offres";
 import { Scene } from "@/components/scroll/Scene";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
+import { adresse } from "@/data/site";
 
 const prixMin = euros(minimum(["motion", "drone"]));
 
 export const metadata: Metadata = {
-  alternates: { canonical: "/video" },
+  ...adresse("/video"),
   title: "Vidéo motion design et drone immobilier dans le Bas-Rhin",
   description: `Vidéo animée à partir de ${euros(minimum(["motion"]))}, photos et vidéo immobilières au drone à partir de ${euros(minimum(["drone"]))} le bien. Retouche, montage et formats pour vos réseaux compris.`,
 };
@@ -81,6 +83,7 @@ export default function Video() {
   return (
     <>
       <Ouverture
+        sujet="Vidéo motion design et drone immobilier"
         titre="Ce que vous faites mérite d’être vu."
         chapeau={
           <>
@@ -153,6 +156,8 @@ export default function Video() {
       </section>
 
       <Survol className="v2-survol--pose" />
+
+      <ArticlesLies cat="video" />
 
       <Contact titre="Trente minutes pour cadrer votre vidéo.">
         Sans engagement.

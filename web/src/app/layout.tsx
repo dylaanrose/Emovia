@@ -3,7 +3,7 @@ import localFont from "next/font/local";
 import { Navigation } from "@/components/ds/Navigation";
 import { BarreActionMobile, PiedDePage } from "@/components/ds/Pied";
 import { Mouvement } from "@/components/scroll/Mouvement";
-import { SITE } from "@/data/site";
+import { PARTAGE, SITE } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
 import "./globals.css";
 
@@ -15,7 +15,7 @@ export const metadata: Metadata = {
   // Base des liens absolus : aperçu de partage (opengraph-image.jpg) et canoniques.
   // Pas de canonique ici : chaque page déclare la sienne, sinon toutes pointeraient vers l'accueil.
   metadataBase: new URL(SITE),
-  openGraph: { siteName: "Emovia Agency", locale: "fr_FR", type: "website" },
+  openGraph: PARTAGE,
   twitter: { card: "summary_large_image" },
   title: {
     default: "Emovia Agency — Sites web, vidéo et communication dans le Bas-Rhin",

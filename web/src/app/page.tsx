@@ -16,12 +16,12 @@ import { Film, RegieMeinau } from "@/components/interfaces/Video";
 import { Portail } from "@/components/scroll/Portail";
 import { Scene } from "@/components/scroll/Scene";
 import type { CleSerie } from "@/data/offres";
-import { RESERVATION } from "@/data/site";
+import { adresse, RESERVATION } from "@/data/site";
 import { euros, minimum } from "@/lib/prix";
 import { typo } from "@/lib/typo";
 
 // Titre et description viennent du layout ; la page ne déclare que sa propre adresse.
-export const metadata: Metadata = { alternates: { canonical: "/" } };
+export const metadata: Metadata = adresse("/");
 
 // Accueil. Le nom en grand ouvre seul la page ; au défilement, on entre dans son o et les expertises sont au bout (Portail).
 // Après elles viennent les engagements et les réalisations ; l'accroche (titre, chapeau, boutons) vient après la FAQ. Les textes viennent de la V1.

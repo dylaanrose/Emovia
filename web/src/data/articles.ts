@@ -9,10 +9,15 @@ export type Article = {
   slug: string;
   cat: Categorie;
   titre: string;
-  texte: string; // résumé : carte du blog, chapeau de l'article, description pour les moteurs de recherche
+  date: string; // mise en ligne, AAAA-MM-JJ : affichée sous le titre, reprise dans le plan du site et l'aperçu de partage
+  texte: string; // résumé : carte du blog, chapeau de l'article
+  description: string; // pour les moteurs de recherche et l'aperçu de partage : 130 à 155 caractères
   photo: string; // image d'illustration, dans public/exemples (sans .webp) : carte du blog et en-tête de l'article
   sections: { titre?: string; blocs: (string | string[])[] }[]; // un bloc : un paragraphe, ou une liste
 };
+
+// « 27 décembre 2026 »
+export const jour = (a: Article) => new Intl.DateTimeFormat("fr-FR", { dateStyle: "long", timeZone: "UTC" }).format(new Date(a.date));
 
 // Temps de lecture, à 200 mots par minute.
 export const minutes = (a: Article) => Math.ceil(a.sections.flatMap((s) => s.blocs).flat().join(" ").split(/\s+/).length / 200);
@@ -20,6 +25,8 @@ export const minutes = (a: Article) => Math.ceil(a.sections.flatMap((s) => s.blo
 export const ARTICLES: Article[] = [
   {
     slug: "site-vitrine-ou-tunnel-de-vente",
+    date: "2026-12-27",
+    description: "Le site vitrine présente votre activité, le tunnel de vente vend une offre précise. Trois questions pour choisir le format adapté à votre besoin.",
     cat: "sites",
     photo: "sites-web/atelier-grand",
     titre: "Site vitrine ou tunnel de vente : lequel choisir ?",
@@ -74,6 +81,8 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "a-quoi-sert-une-video-en-motion-design",
+    date: "2026-12-27",
+    description: "Le motion design, c’est de l’image animée sans caméra. Ses trois usages courants, la durée à choisir, et les cas où filmer vaut mieux.",
     cat: "video",
     photo: "blog/tour",
     titre: "À quoi sert une vidéo en motion design ?",
@@ -128,6 +137,8 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "trois-taches-a-automatiser-en-premier",
+    date: "2026-12-27",
+    description: "Répondre à une nouvelle demande, relancer un devis, arrêter de recopier : trois tâches simples à automatiser dans une petite entreprise.",
     cat: "ia",
     photo: "ia/jardin",
     titre: "Trois tâches à automatiser en premier",
@@ -187,6 +198,8 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "construire-un-calendrier-de-publication",
+    date: "2026-12-27",
+    description: "Canaux, rubriques, rythme : comment décider une fois par mois de ce qui sera publié, remplir le calendrier et garder de la place pour l’imprévu.",
     cat: "comm",
     photo: "communication/croissants",
     titre: "Construire un calendrier de publication",
@@ -246,6 +259,8 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "preparer-une-prise-de-vue-drone",
+    date: "2026-12-27",
+    description: "Ce qui se prépare avant un vol de drone : ce qu’on veut montrer, le repérage du lieu, les autorisations, le créneau et le lieu le jour du tournage.",
     cat: "video",
     photo: "video/ciel-grand",
     titre: "Préparer une prise de vue drone",
@@ -306,6 +321,8 @@ export const ARTICLES: Article[] = [
   },
   {
     slug: "cinq-points-a-verifier-avant-la-mise-en-ligne",
+    date: "2026-12-27",
+    description: "Contenus, affichage sur mobile, formulaires, liens, mentions légales : cinq vérifications à faire dans l’ordre avant de mettre un site en ligne.",
     cat: "sites",
     photo: "blog/finition",
     titre: "Cinq points à vérifier avant la mise en ligne",

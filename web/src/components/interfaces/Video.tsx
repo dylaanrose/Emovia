@@ -204,7 +204,7 @@ export function Visite() {
       <Boucle className="v2-visite__cadre">
         <div className="v2-visite__plan v2-visite__ciel">
           <figure role="img" aria-label="Tournage au drone d’Emovia : le stade de la Meinau, à Strasbourg, vu du ciel la nuit.">
-            <Clip src="meinau/survol" sizes="100vw" leger />
+            <Clip src="meinau/survol" sizes="100vw" leger alt="Tournage au drone d’Emovia : le stade de la Meinau, à Strasbourg, vu du ciel la nuit." />
             <figcaption className="v2-vol" aria-hidden="true">
               <span className="v2-vol__rec">REC</span>
               <span className="v2-vol__batterie">86&nbsp;%</span>
@@ -219,7 +219,7 @@ export function Visite() {
         </div>
         <div className="v2-visite__plan v2-visite__suite">
           <figure role="img" aria-label="Le même stade, filmé à la verticale du terrain.">
-            <Clip src="meinau/terrain" sizes="100vw" leger />
+            <Clip src="meinau/terrain" sizes="100vw" leger alt="Tournage au drone d’Emovia : le stade de la Meinau, à Strasbourg, filmé à la verticale du terrain." />
           </figure>
           <span className="em-etiquette">Tournage Emovia</span>
           <p>Puis au-dessus du terrain.</p>

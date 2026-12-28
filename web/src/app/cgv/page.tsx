@@ -1,8 +1,14 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Article, PageLegale } from "@/components/ds/PageLegale";
+import { adresse } from "@/data/site";
 
-export const metadata: Metadata = { title: "Conditions générales de vente", alternates: { canonical: "/cgv" } };
+export const metadata: Metadata = {
+  title: "Conditions générales de vente",
+  description:
+    "Conditions générales de vente d’Emovia : services, commande et devis, paiement, délais, validation des livrables, garanties et protection des données.",
+  ...adresse("/cgv"),
+};
 
 // Reprises des CGV d'agoria.io. Ajouts : vidéo, communication digitale, et les conditions déjà écrites sur les pages de service.
 export default function Cgv() {
